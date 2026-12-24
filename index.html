@@ -1097,7 +1097,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v27-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v28-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -4865,7 +4865,7 @@ render();
 <ol class="done-steps">
 <li><span class="step-no">1</span><span>カーリースのご説明</span></li>
 <li><span class="step-no">2</span><span>お見積り</span></li>
-<li><span class="step-no">3</span><span>リースが可能か調べます<span class="step-note">（仮審査・契約ではありません）</span></span></li>
+<li><span class="step-no">3</span><span>リース可能かお調べ<span class="step-note">（仮審査）</span></span></li>
 </ol>
 <p class="done-next">→ お見積書を持ち帰ってご検討ください</p>
 <ul class="done-notes">
@@ -5299,6 +5299,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v27-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v28-static / 2026-12-24</div>
 </body>
 </html>
