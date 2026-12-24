@@ -116,6 +116,12 @@ padding-top:6px; max-height:20px; overflow:hidden;
 transition:max-height 340ms ease, padding-top 340ms ease, opacity 220ms ease, visibility 0s;
 }
 .view-chips.all-card{ visibility:hidden;}
+/* 写真の下の空きに置く小さい「車種を選ぶ」。写真には重ねない。
+   最初から見え、写真が縮む（is-compact）タイミングで消え、上に戻れば出る */
+.car-pick-row{ display:flex; justify-content:center; padding-top:6px; max-height:44px; overflow:hidden; transition:max-height 340ms ease, padding-top 340ms ease, opacity 220ms ease, visibility 0s; }
+.car-pick-btn{ font:inherit; font-size:13px; font-weight:600; color:var(--ink); background:#fff; border:1px solid var(--opt-line); border-radius:999px; padding:6px 18px; min-height:32px; cursor:pointer; }
+.car-pick-btn:active{ background:var(--soft); }
+.stage.is-compact .car-pick-row{ max-height:0; padding-top:0; opacity:0; visibility:hidden; pointer-events:none; transition:max-height 340ms ease, padding-top 340ms ease, opacity 180ms ease, visibility 0s linear 340ms; }
 .view-chip{
 width:8px; height:8px; min-width:8px; min-height:8px; padding:0;
 border-radius:50%; background:#d4d4d8; color:transparent; font-size:0;
@@ -809,6 +815,7 @@ html{ scroll-behavior:auto;}
 </div>
 </div>
 <div class="view-chips" id="view-chips" role="radiogroup" aria-label="写真を切り替える"></div>
+<div class="car-pick-row"><button class="car-pick-btn" id="car-pick-btn" type="button" aria-haspopup="dialog">車種を選ぶ</button></div>
 </div>
 
 <!-- 車名・納期・価格詳細 -->
@@ -1104,7 +1111,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v34-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v35-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -4613,6 +4620,8 @@ allCarsChip.innerHTML =
 '<span class="cc-main"><span class="cc-name">他の車も見る</span>' +
 '<span class="cc-price">全メーカーから相談できます</span></span>';
 allCarsChip.addEventListener("click", openCatalog);
+var carPickBtn = document.getElementById("car-pick-btn");
+if (carPickBtn) carPickBtn.addEventListener("click", openCatalog);
 carChipsEl.appendChild(allCarsChip);
 
 function toKatakana(s){
@@ -5294,6 +5303,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v34-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v35-static / 2026-12-24</div>
 </body>
 </html>
