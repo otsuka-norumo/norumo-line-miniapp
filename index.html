@@ -1097,7 +1097,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v18-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v19-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm +
@@ -3956,82 +3956,13 @@ var text = messageText();
 var key = "line-consult-" + Date.now() + "-" + Math.random().toString(36).slice(2,10);
 recordConsultPhase(key, "start");
 function openTalkPrefilled(){
-/* sendMessagesが使えない場合のフォールバック。
-   JSで location.href 遷移すると、LINE外ブラウザ（Museアプリ等）では
-   line.me への遷移がアプリ起動に横取りされ、元の画面が白画面のまま戻れない。
-   そのため遷移はせず、案内シートを表示してユーザーのタップで開く。 */
-var talkUrl = "https://line.me/R/oaMessage/%40456mglsb/";
-var shortText = "見積もりの相談です。";
-var shortUrl = talkUrl + "?" + encodeURIComponent(shortText);
-var url = talkUrl + "?" + encodeURIComponent(text);
-var inClient = !!(window.liff && window.__lineAuth && window.__lineAuth.inClient);
-var old = document.getElementById("consult-fallback");
-if (old) old.remove();
-var wrap = document.createElement("div");
-wrap.id = "consult-fallback";
-wrap.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center";
-var card = document.createElement("div");
-card.style.cssText = "background:#fff;width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:22px 22px 30px;box-sizing:border-box;font-family:inherit";
-var h = document.createElement("div");
-h.textContent = "LINEで相談";
-h.style.cssText = "font-size:19px;font-weight:600;text-align:center;margin-bottom:10px";
-var note = document.createElement("p");
-note.textContent = "大塚店トークの開き方を選んでください。③は見積もり内容が入力済みなので、送信ボタンを押すだけです。";
-note.style.cssText = "font-size:14px;color:#5c5e62;line-height:1.6;margin:0 0 14px";
-var pre = document.createElement("pre");
-pre.textContent = text;
-pre.style.cssText = "white-space:pre-wrap;background:#f4f4f4;border-radius:6px;padding:12px 14px;font-size:13px;line-height:1.6;margin:0 0 16px;font-family:inherit";
-function talkLink(href, label, primary, diagSuffix){
-var el = document.createElement("a");
-el.href = href;
-el.textContent = label;
-el.style.cssText = primary
-  ? "display:block;text-align:center;background:#171a20;color:#fff;text-decoration:none;font-size:16px;font-weight:600;padding:15px;border-radius:6px;margin-bottom:10px"
-  : "display:block;text-align:center;background:#fff;color:#171a20;border:1.5px solid #d0d2d6;text-decoration:none;font-size:15px;font-weight:600;padding:13px;border-radius:6px;margin-bottom:10px";
-el.addEventListener("click", function(){
-recordConsultPhase(key, "talk_open", diagSuffix);
-  /* LINE内でも通常遷移に任せる。openWindow(external:true) は
-     「LINEアプリを開く」中間画面で止まるため使わない。
-     oaMessage URLはLINE内ブラウザからトークへ直接遷移する。 */
-});
-return el;
-}
-var a1 = talkLink(talkUrl, "① 大塚店トークを開く（本文なし）", false, "fb1");
-var a2 = talkLink(shortUrl, "② 短文を入力して開く", false, "fb2");
-var a = talkLink(url, "③ 見積もり本文を入力して開く", true, "fb3");
-window.__recordDiag("consult_fallback", "sheet");
-var copyBtn = document.createElement("button");
-copyBtn.type = "button";
-copyBtn.textContent = "本文をコピー";
-copyBtn.style.cssText = "display:block;width:100%;background:#fff;color:#171a20;border:1.5px solid #d0d2d6;font-size:15px;font-weight:600;padding:13px;border-radius:6px;margin-bottom:10px";
-copyBtn.addEventListener("click", function(){
-  function done(){ copyBtn.textContent = "コピーしました"; }
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done).catch(function(){});
-  } else {
-    var ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); done(); }catch(_e){}
-    ta.remove();
-  }
-});
-var close = document.createElement("button");
-close.type = "button";
-close.textContent = "閉じる";
-close.style.cssText = "display:block;width:100%;background:#fff;color:#171a20;border:1.5px solid #171a20;font-size:15px;font-weight:600;padding:13px;border-radius:6px";
-close.addEventListener("click", function(){ wrap.remove(); });
-var diag = document.createElement("div");
-diag.style.cssText = "font-size:11px;color:#b9bbbf;text-align:center;margin-top:12px";
-var _a = window.__lineAuth || {};
-diag.textContent = "v18-static view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " inClient:" + !!_a.inClient + " ctx:" + (_a.contextType || "-") + " env:" + (_a.liffEnv || "-") +
-  " scope:" + window.__diag.scope + " perm:" + window.__diag.perm + " sendErr:" + window.__diag.sendErr +
-  ((_a.initErrors && _a.initErrors.length) ? " initErr:" + _a.initErrors.join(",") : "");
-card.appendChild(h); card.appendChild(note); card.appendChild(pre);
-card.appendChild(a); card.appendChild(a2); card.appendChild(a1);
-card.appendChild(copyBtn); card.appendChild(close); card.appendChild(diag);
-wrap.appendChild(card);
-wrap.addEventListener("click", function(ev){ if (ev.target === wrap) wrap.remove(); });
-document.body.appendChild(wrap);
+/* 直接送信が使えない環境では、選択肢シートを出さず、
+   公式oaMessage形式の入力済みトークを自動で直接開く。
+   お客様は送信ボタンを押すだけ。 */
+var talkUrl = "https://line.me/R/oaMessage/%40456mglsb/?" + encodeURIComponent(text);
+window.__recordDiag("consult_fallback", "oa");
+recordConsultPhase(key, "talk_open", "oa");
+window.location.href = talkUrl;
 }
 /* LINE内から開かれた場合は確認シートなしで1タップ直接送信。
    初期化完了前に押された場合も、初期化を待ってから判定する（シートに落とさない）。
@@ -4044,44 +3975,50 @@ recordConsultPhase(key, "sent", "ok");
 setTimeout(function(){ try{ liff.closeWindow(); }catch(_e){} }, 600);
 });
 }
-function tryDirectSend(retried){
+function tryDirectSend(){
 directSend().catch(function(err){
 window.__diag.sendErr = (err && (err.code || err.message)) || "error";
 window.__recordDiag("consult_direct_fail", "e" + String(window.__diag.sendErr).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8));
 window.__updateDiag();
-if (!retried && liff.permission && liff.permission.query && liff.permission.requestAll){
-window.__refreshScope().then(function(){
-if (window.__diag.perm === "prompt"){
-return liff.permission.requestAll().then(function(){ return window.__refreshScope(); }).then(function(){ tryDirectSend(true); });
-}
 openTalkPrefilled();
-}).catch(function(){ openTalkPrefilled(); });
-} else {
-openTalkPrefilled();
-}
 });
 }
 var readyWait = window.__lineAuthReady || Promise.resolve();
 Promise.race([readyWait, new Promise(function(res){ setTimeout(res, 4000); })]).then(function(){
 var a = window.__lineAuth || {};
-/* API可否判定では止めない。LINE内で開かれていれば、context typeに
-   かかわらず直接sendMessagesを試み、失敗したらfallbackシート（3択）へ落とす。
-   判定値（inClient/context/scope/成否・エラー）は計測APIへ記録する。 */
-if (window.liff && a.inClient){
-  /* 未同意なら先に同意画面を出してから送る（失敗→同意の往復を減らす） */
-  Promise.race([
-    window.__refreshScope(),
-    new Promise(function(res){ setTimeout(res, 800); })
-  ]).then(function(){
-    if (window.__diag.perm === "prompt" && liff.permission && liff.permission.requestAll){
-      return liff.permission.requestAll().then(function(){ return window.__refreshScope(); }).then(function(){ tryDirectSend(true); });
-    }
-    tryDirectSend(false);
-  }).catch(function(){ tryDirectSend(false); });
-} else {
-window.__recordDiag("consult_fallback", "ext");
+/* 公式条件: sendMessagesは1対1/グループ/複数人トークから起動した場合のみ。
+   ctx:none（リッチメニュー等トーク画面以外）では同意があっても使えず
+   FORBIDDENになるため、試行せず入力済みトークを直接開く。 */
+var canDirect = !!(window.liff && a.inClient &&
+  (a.contextType === "utou" || a.contextType === "group" || a.contextType === "room"));
+if (!canDirect){
+window.__recordDiag("consult_fallback", "ctx");
 openTalkPrefilled();
+return;
 }
+Promise.race([
+  window.__refreshScope(),
+  new Promise(function(res){ setTimeout(res, 800); })
+]).then(function(){
+  if (window.__diag.perm === "granted"){ tryDirectSend(); return; }
+  if (window.__diag.perm === "prompt" && liff.permission && liff.permission.requestAll){
+    /* requestAllはChannel consent simplification有効時のみ動作。
+       無効だとFORBIDDENで同意画面が出ないため、その場合は入力済みトークへ。 */
+    return liff.permission.requestAll()
+      .then(function(){ return window.__refreshScope(); })
+      .then(function(){
+        if (window.__diag.perm === "granted") tryDirectSend();
+        else openTalkPrefilled();
+      })
+      .catch(function(err){
+        window.__diag.sendErr = "perm:" + ((err && (err.code || err.message)) || "error");
+        window.__recordDiag("consult_direct_fail", "perm");
+        window.__updateDiag();
+        openTalkPrefilled();
+      });
+  }
+  openTalkPrefilled();
+}).catch(function(){ openTalkPrefilled(); });
 });
 }
 document.getElementById("cta-line").addEventListener("click", function(){
@@ -5348,6 +5285,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v18-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v19-static / 2026-12-24</div>
 </body>
 </html>
