@@ -743,6 +743,14 @@ border:1px solid var(--opt-line); font-weight:600; font-size:15px;
 flex:1.4; min-height:52px; border-radius:6px; background:var(--ink); color:#fff;
 font-weight:600; font-size:15px;
 }
+.send-status{ position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.45); padding:24px;}
+.send-status.open{ display:flex;}
+.send-status-card{ width:100%; max-width:340px; background:#fff; border-radius:14px; padding:26px 22px 22px; text-align:center; animation:rise 200ms ease;}
+.send-status-icon{ width:52px; height:52px; margin:0 auto 14px; border-radius:50%; background:#06c755; color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700;}
+.send-status-icon.warn{ background:var(--ink);}
+.send-status-title{ margin:0; font-size:19px; font-weight:700;}
+.send-status-sub{ margin:8px 0 0; font-size:13.5px; line-height:1.7; color:var(--sub);}
+.send-status .actions{ display:flex; gap:10px; margin-top:18px;}
 .copied{ text-align:center; font-size:12.5px; font-weight:700; color:var(--brand); min-height:20px; margin-top:10px;}
 
 @media (max-width:380px){
@@ -983,6 +991,19 @@ LINEで相談
 </div>
 </div>
 
+<!-- 送信状態表示 -->
+<div class="send-status" id="send-status" role="dialog" aria-modal="true" aria-labelledby="send-status-title">
+<div class="send-status-card">
+<div class="send-status-icon" id="send-status-icon" aria-hidden="true">✓</div>
+<h3 class="send-status-title" id="send-status-title" aria-live="polite"></h3>
+<p class="send-status-sub" id="send-status-sub"></p>
+<div class="actions" id="send-status-actions" style="display:none">
+<button class="btn-ghost" id="send-status-talk" type="button">トークで送る</button>
+<button class="btn-dark" id="send-status-retry" type="button">もう一度送る</button>
+</div>
+</div>
+</div>
+
 <!-- 他の車も見る：一覧シート（下から出る） -->
 <div class="overlay" id="catalog-overlay" role="dialog" aria-modal="true" aria-labelledby="catalog-title">
 <div class="sheet catalog-sheet">
@@ -1083,7 +1104,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v33-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v34-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -3928,6 +3949,17 @@ estimate: lineGenericConsult ? null : estimatePayload()
 }
 }catch(_e){}
 }
+function showSendStatus(title, sub, warn, actions){
+var box=document.getElementById("send-status");
+document.getElementById("send-status-title").textContent=title;
+document.getElementById("send-status-sub").textContent=sub||"";
+var icon=document.getElementById("send-status-icon");
+icon.textContent=warn?"!":"✓";
+icon.classList.toggle("warn",!!warn);
+document.getElementById("send-status-actions").style.display=actions?"flex":"none";
+box.classList.add("open");
+}
+function hideSendStatus(){ document.getElementById("send-status").classList.remove("open"); }
 function sendConsult(){
 if (consultSending) return;
 consultSending = true;
@@ -3945,10 +3977,14 @@ window.__recordDiag("consult_fallback", "oa");
 recordConsultPhase(key, "talk_open", "oa");
 /* LIFF内WebViewでは location.href の line.me 遷移が止まる場合があるため、
    LINE内では liff.openWindow（external:false）でトークを開く。 */
+showSendStatus("トーク画面を開きます","入力済みの内容が入っています。送信ボタンを押してください。");
+setTimeout(function(){
+hideSendStatus();
 if (window.liff && liff.isInClient && liff.isInClient() && liff.openWindow){
   try{ liff.openWindow({ url: talkUrl, external: false }); return; }catch(_e){}
 }
 window.location.href = talkUrl;
+}, 1100);
 }
 /* LINE内から開かれた場合は確認シートなしで1タップ直接送信。
    初期化完了前に押された場合も、初期化を待ってから判定する（シートに落とさない）。
@@ -3958,7 +3994,8 @@ function directSend(){
 return liff.sendMessages([{ type:"text", text:text }]).then(function(){
 window.__recordDiag("consult_direct_ok", "ok");
 recordConsultPhase(key, "sent", "ok");
-setTimeout(function(){ try{ liff.closeWindow(); }catch(_e){} }, 600);
+showSendStatus("送信しました","トーク画面に戻ります。");
+setTimeout(function(){ try{ liff.closeWindow(); }catch(_e){ hideSendStatus(); } }, 1300);
 });
 }
 function tryDirectSend(){
@@ -3966,7 +4003,10 @@ directSend().catch(function(err){
 window.__diag.sendErr = (err && (err.code || err.message)) || "error";
 window.__recordDiag("consult_direct_fail", "e" + String(window.__diag.sendErr).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8));
 window.__updateDiag();
-openTalkPrefilled();
+consultSending = false;
+showSendStatus("送信できませんでした","もう一度お試しください。", true, true);
+document.getElementById("send-status-retry").onclick=function(){ hideSendStatus(); consultSending=true; tryDirectSend(); };
+document.getElementById("send-status-talk").onclick=function(){ hideSendStatus(); openTalkPrefilled(); };
 });
 }
 var readyWait = window.__lineAuthReady || Promise.resolve();
@@ -5254,6 +5294,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v33-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v34-static / 2026-12-24</div>
 </body>
 </html>
