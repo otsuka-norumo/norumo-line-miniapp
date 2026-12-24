@@ -1093,15 +1093,28 @@ window.__CURRENT_VIEW__ = window.__INITIAL_PAGE__ === "reserve" ? "reserve" : "e
 window.__lineAuth = { userId:"", idToken:"", displayName:"", inClient:false, contextType:"", liffEnv:"", initDone:false, initErrors:[] };
 window.__lineAuthReady = new Promise(function(resolve){ window.__lineAuthResolve = resolve; });
 window.__assetCache = {};
-window.__diag = { perm:"-", scope:"-", sendErr:"-" };
+window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v21-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v22-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
-    " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm +
+    " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
     (window.__diag.sendErr !== "-" ? " / sendErr:" + window.__diag.sendErr : "");
+};
+window.__scrollTopInstant = function(){
+  try{
+    var de = document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    window.scrollTo({ top:0, left:0, behavior:"instant" });
+    de.scrollTop = 0; if (document.body) document.body.scrollTop = 0;
+    requestAnimationFrame(function(){
+      window.scrollTo({ top:0, left:0, behavior:"instant" });
+      de.scrollTop = 0; if (document.body) document.body.scrollTop = 0;
+      de.style.scrollBehavior = prev;
+    });
+  }catch(_e){ try{ window.scrollTo(0,0); }catch(_e2){} }
 };
 window.__assetPending = {};
 window.__resolveAsset = function(src, cb){
@@ -1229,6 +1242,34 @@ window.__diagFrom = function(suffix){
 window.__recordDiag = function(event, suffix){
   window.__metric(event, window.__diagFrom(suffix));
 };
+window.__fetchLineProfile = function(){
+  if (!window.liff || !liff.getProfile) return Promise.resolve(false);
+  function apply(p){
+    if (!p) return false;
+    window.__lineAuth.userId = p.userId || window.__lineAuth.userId || "";
+    if (p.displayName) window.__lineAuth.displayName = p.displayName;
+    window.__diag.profile = window.__lineAuth.displayName ? "ok" : "noname";
+    window.dispatchEvent(new Event("norumo-line-auth"));
+    if (window.__updateDiag) window.__updateDiag();
+    return !!window.__lineAuth.displayName;
+  }
+  function fromIdToken(){
+    try{
+      var t = liff.getIDToken && liff.getIDToken();
+      if (!t) return false;
+      var payload = JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
+      return apply({ userId: payload.sub || "", displayName: payload.name || "" });
+    }catch(_e){ return false; }
+  }
+  /* ミニアプリ内では isLoggedIn() が false でも getProfile が使える場合があるため、
+     ログイン状態で門前払いせず、まず取得を試みる。失敗時はIDトークンのnameで補う。 */
+  return liff.getProfile().then(apply).catch(function(err){
+    window.__diag.profile = "err:" + ((err && err.code) || "error");
+    if (fromIdToken()) return true;
+    if (window.__updateDiag) window.__updateDiag();
+    return false;
+  });
+};
 window.__refreshScope = function(){
   try{
     if (window.liff && liff.permission && liff.permission.query){
@@ -1297,13 +1338,7 @@ window.__refreshScope = function(){
           new Promise(function(res){ setTimeout(res, 800); })
         ]).then(function(){
           finishInit(); window.__updateDiag();
-          if (liff.isLoggedIn()){
-            return liff.getProfile().then(function(p){
-              window.__lineAuth.userId = p.userId || "";
-              window.__lineAuth.displayName = p.displayName || "";
-              window.dispatchEvent(new Event("norumo-line-auth"));
-            });
-          }
+          return window.__fetchLineProfile();
         });
       }).catch(function(err){
         window.__lineAuth.initErrors.push(candidates[i].env + ":" + ((err && err.code) || "error"));
@@ -4110,12 +4145,12 @@ document.getElementById("r-when").textContent =
 (when.getMonth() + 1) + "月" + when.getDate() + "日（" + WEEKDAYS[when.getDay()] + "）11:00（初期選択）";
 reserveScrollY = window.scrollY;
 document.body.classList.add("reserve-open");
-window.scrollTo(0, 0);
+window.__scrollTopInstant();
 document.getElementById("reserve-back").focus();
 }
 function closeReserve(){
 document.body.classList.remove("reserve-open");
-window.scrollTo(0, reserveScrollY);
+window.__scrollTopInstant();
 document.getElementById("cta-reserve").focus();
 }
 document.getElementById("cta-reserve").addEventListener("click", function(){
@@ -5206,7 +5241,7 @@ $("reserveBtn").addEventListener("click", function(){
       $("bookFoot").classList.add("hidden");
       $("scrDone").classList.remove("hidden");
       $("doneFoot").classList.remove("hidden");
-      window.scrollTo(0,0);
+      window.__scrollTopInstant();
     })
     .withFailureHandler(function(err){ fail("予約できませんでした。時間をおいてお試しください。"); })
     .bookReservation(payload);
@@ -5247,7 +5282,8 @@ window.__norumoOpenReserve = function(estimate){
   $("doneFoot").classList.add("hidden");
   document.getElementById("estimate-app").classList.add("hidden-app");
   document.getElementById("reserve-app").classList.add("open");
-  window.scrollTo(0,0);
+  window.__scrollTopInstant();
+  applyLineName();
   renderSlots(); refresh();
   loadAvailability(false);
 };
@@ -5256,7 +5292,7 @@ window.__norumoCloseReserve = function(){
   window.__initialReserveOpened = false;
   document.getElementById("reserve-app").classList.remove("open");
   document.getElementById("estimate-app").classList.remove("hidden-app");
-  window.scrollTo(0,0);
+  window.__scrollTopInstant();
 };
 $("backEstimate").addEventListener("click", window.__norumoCloseReserve);
 $("againBtn").addEventListener("click", window.__norumoCloseReserve);
@@ -5264,6 +5300,8 @@ function applyLineName(){
   if (window.__lineAuth && window.__lineAuth.displayName && !$("fName").value){
     $("fName").value = window.__lineAuth.displayName;
     refresh();
+  } else if (!$("fName").value && window.__fetchLineProfile && window.__lineAuth && window.__lineAuth.initDone && window.__lineAuth.liffEnv){
+    window.__fetchLineProfile();
   }
 }
 window.addEventListener("norumo-line-auth", applyLineName);
@@ -5285,6 +5323,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v21-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v22-static / 2026-12-24</div>
 </body>
 </html>
