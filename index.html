@@ -1097,7 +1097,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v24-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v25-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5160,7 +5160,7 @@ function refresh(){
     $("eCond").textContent = ESTIMATE.cond;
     $("ePrice").innerHTML = ESTIMATE.monthly ? ESTIMATE.monthly.replace("円", '<span>円</span>') : "相談で確認";
   }
-  $("cfEstimate").textContent = state.hasEstimate ? "見積もり：" + estimateLine() : "来店して、実車を見ながら相談できます";
+  $("cfEstimate").textContent = state.hasEstimate ? "見積もり：" + estimateLine() : (state.purposeId === "keiyaku" ? "ご契約のお手続きを行います" : "来店して、実車を見ながら相談できます");
   $("cfWhen").textContent = when;
   // Bottom bar: gray purpose/store line + big date/time, like the
   // estimate screen's price line. Button always enabled.
@@ -5315,6 +5315,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v24-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v25-static / 2026-12-24</div>
 </body>
 </html>
