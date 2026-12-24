@@ -70,7 +70,7 @@ padding:2px 10px 3px;
 transition:padding 340ms ease, box-shadow 340ms ease;
 }
 .stage-frame{
-position:relative; width:min(94%,420px); margin:0 auto;
+position:relative; width:min(100%,560px); margin:0 auto;
 transition:width 340ms ease;
 }
 /* 全車種の色別画像は840×672の共通キャンバスに正規化済み
@@ -79,7 +79,7 @@ transition:width 340ms ease;
    大きさと位置がずれない。車の横幅はそのままに、キャンバス上下の
    白余白だけを少し切り詰めて（840×648）、選ぶ欄を広げている。 */
 .stage-car{
-display:block; position:relative; width:100%; margin:0;
+display:block; position:relative; width:74%; margin:0 auto;
 aspect-ratio:840/648; overflow:hidden;
 }
 .stage-car img{
@@ -111,21 +111,20 @@ box-shadow:0 1px 6px rgba(0,0,0,.14); pointer-events:none;
 /* 写真の下の切り替えチップ「外観｜内装｜後席｜荷室」。
    初期表示は外観で、押した人だけ写真が切り替わる */
 .view-chips{
-display:flex; justify-content:center; gap:5px;
-padding-top:2px; max-height:32px; overflow:hidden;
+display:flex; justify-content:center; align-items:center; gap:7px;
+padding-top:6px; max-height:20px; overflow:hidden;
 transition:max-height 340ms ease, padding-top 340ms ease, opacity 220ms ease, visibility 0s;
 }
 .view-chips.all-card{ visibility:hidden;}
 .view-chip{
-min-width:62px; min-height:30px; padding:4px 12px;
-border-radius:999px; background:var(--soft); color:var(--sub);
-font-size:13px; font-weight:600; letter-spacing:.03em;
-transition:background 150ms ease, color 150ms ease;
+width:8px; height:8px; min-width:8px; min-height:8px; padding:0;
+border-radius:50%; background:#d4d4d8; color:transparent; font-size:0;
+transition:background 150ms ease;
 }
-.view-chip:hover{ background:#e9e9ea; color:var(--ink);}
-.view-chip[aria-checked="true"]{ background:var(--ink); color:#fff;}
+.view-chip:hover{ background:#b9bbbf;}
+.view-chip[aria-checked="true"]{ background:var(--ink);}
 @media (max-width:380px){
-.view-chip{ min-width:58px; padding:4px 10px;}
+.view-chip{ min-width:8px; padding:0;}
 }
 .stage-car.slide-next{ animation:stage-in-next 280ms ease;}
 .stage-car.slide-prev{ animation:stage-in-prev 280ms ease;}
@@ -143,7 +142,7 @@ position:absolute; inset:0; z-index:2; pointer-events:none;
 }
 .stage-arrow{
 position:absolute; top:50%; transform:translateY(-50%);
-width:40px; height:56px; flex:none;
+width:44px; height:64px; flex:none;
 display:flex; align-items:center;
 background:none; color:#3a3d42;
 pointer-events:auto;
@@ -154,8 +153,8 @@ width:24px; height:24px; flex:none;
 filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 3px rgba(255,255,255,.95));
 }
 .stage-arrow svg path{ stroke-width:2.2;}
-#stage-prev{ left:-2px; justify-content:flex-start; padding-left:3px;}
-#stage-next{ right:-2px; justify-content:flex-end; padding-right:3px;}
+#stage-prev{ left:2px; justify-content:flex-start; padding-left:3px;}
+#stage-next{ right:2px; justify-content:flex-end; padding-right:3px;}
 .stage-arrow:hover{ color:var(--ink);}
 .stage-arrow:active{ color:var(--ink); opacity:.55;}
 /* 黒い「他の車も見る」カード表示中は記号を白にする */
@@ -165,7 +164,7 @@ body.stage-all .stage-arrow svg{ filter:drop-shadow(0 0 3px rgba(0,0,0,.45));}
    写真と同じ大きさで出し、タップで一覧シートが開く。スライドで通り過ぎると次の車へ */
 .stage-all-card{
 display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
-width:100%; aspect-ratio:840/648;
+width:74%; margin:0 auto; aspect-ratio:840/648;
 background:var(--ink); color:#fff; border-radius:18px;
 padding:24px; text-align:center;
 transition:background 150ms ease;
@@ -188,7 +187,7 @@ font-size:clamp(26px,7vw,32px); font-weight:700; letter-spacing:.02em; line-heig
    グレード欄・カラー欄で選べる。既存6車種の表示には影響しない */
 .stage-consult-card{
 display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
-width:100%; aspect-ratio:840/648;
+width:74%; margin:0 auto; aspect-ratio:840/648;
 background:var(--soft); color:var(--ink); border-radius:18px;
 padding:24px; text-align:center;
 }
@@ -238,7 +237,7 @@ body.stage-all .detail-toggle,body.stage-all .detail-panel{ display:none !import
 padding:2px 10px 3px;
 box-shadow:0 1px 0 var(--line);
 }
-.stage.is-compact .stage-frame{ width:min(58%,240px);}
+.stage.is-compact .stage-car,.stage.is-compact .stage-all-card,.stage.is-compact .stage-consult-card{ width:min(58%,240px);}
 .stage.is-compact .view-chips{
 max-height:0; padding-top:0; opacity:0; visibility:hidden; pointer-events:none;
 transition:max-height 340ms ease, padding-top 340ms ease, opacity 180ms ease, visibility 0s linear 340ms;
@@ -247,8 +246,8 @@ transition:max-height 340ms ease, padding-top 340ms ease, opacity 180ms ease, vi
    タップ範囲は透明ボタンのまま確保する */
 .stage.is-compact .stage-arrow{ width:36px; height:48px;}
 .stage.is-compact .stage-arrow svg{ width:19px; height:19px;}
-.stage.is-compact #stage-prev{ left:-8px;}
-.stage.is-compact #stage-next{ right:-8px;}
+.stage.is-compact #stage-prev{ left:2px;}
+.stage.is-compact #stage-next{ right:2px;}
 .stage.is-compact .stage-car img.cover{ border-radius:10px;}
 .stage.is-compact .photo-caption{
 left:6px; top:6px; max-width:calc(100% - 12px);
@@ -340,15 +339,15 @@ section.final-sec{
 width:auto; margin:0 auto; padding:42px 24px 0;
 background:transparent; border-radius:0;
 }
-section h2{ margin:0; font-size:19px; font-weight:600; text-align:center;}
-.sec-note{ margin:6px 0 18px; text-align:center; font-size:13px; color:var(--sub);}
+section h2{ margin:0 0 18px; font-size:19px; font-weight:600; text-align:center;}
+.sec-note{ margin:-12px 0 18px; text-align:center; font-size:13px; color:var(--sub);}
 
 .opts{ display:grid; gap:10px;}
 .opt{
 width:100%; text-align:left;
 display:flex; align-items:center; justify-content:space-between; gap:14px;
 border:1px solid #c6c8cc; border-radius:6px;
-padding:15px 18px; min-height:58px; background:transparent;
+padding:15px 18px; min-height:72px; background:transparent;
 transition:background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 .opt:hover{ background:transparent; border-color:#9a9da3;}
@@ -359,7 +358,7 @@ box-shadow:inset 0 0 0 1px var(--ink);
 }
 .opt[aria-checked="true"]:hover{ background:#fff; border-color:var(--ink);}
 .opt .o-main{ min-width:0;}
-.opt .o-name{ display:block; font-size:15.5px; font-weight:600; line-height:1.35; word-break:break-word;}
+.opt .o-name{ display:block; font-size:16.5px; font-weight:600; line-height:1.35; word-break:break-word;}
 .opt .o-sub{ display:block; font-size:12px; color:var(--sub); margin-top:1px;}
 .opt .o-price{
 flex:none; font-size:14px; color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap;
@@ -441,10 +440,11 @@ bottom:0; width:100%; max-width:560px; z-index:30;
 background:rgba(255,255,255,.97); backdrop-filter:blur(10px);
 border-top:1px solid var(--line);
 padding:8px 16px calc(9px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+display:flex; align-items:center; gap:8px;
 }
 .cta-price{
 display:flex; align-items:center; justify-content:space-between; gap:12px;
-margin-bottom:6px; font-size:13px; color:var(--sub);
+margin-bottom:0; font-size:13px; color:var(--sub); flex:none;
 }
 /* 左側は車種・グレードと納期目安の2段。金額の高さの範囲に収めるため
    行間を詰め、バーの高さはほぼ増やさない。金額と納期がいつも並んで見える */
@@ -456,15 +456,15 @@ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 display:block; margin-top:1px; font-size:11.5px;
 overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 }
-.cta-price .v{ flex:none; font-size:22px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.cta-price .v{ flex:none; font-size:20px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap;}
 .cta-price .v small{ font-size:12px; font-weight:600; color:var(--sub);}
 /* 月々の差分（例「+1,200円」「-800円」）。金額の横に重ねて一瞬だけ出し、
    数秒で消える。常時表示にせず、レイアウトも押し広げないので、
    選ぶ欄は狭くならない。増額は黒、下がったときはブランド色 */
 .cta-amount-wrap{ position:relative; flex:none; display:inline-flex; align-items:baseline;}
 .cta-diff{
-position:absolute; right:calc(100% + 8px); top:50%;
-transform:translateY(-50%) translateX(4px);
+position:absolute; left:0; bottom:calc(100% + 14px);
+transform:translateY(4px);
 background:var(--ink); color:#fff;
 font-size:12px; font-weight:700; line-height:1; white-space:nowrap;
 padding:5px 8px; border-radius:999px;
@@ -474,12 +474,12 @@ transition:opacity 220ms ease, transform 220ms ease;
 font-variant-numeric:tabular-nums;
 }
 .cta-diff.down{ background:var(--brand);}
-.cta-diff.show{ opacity:1; transform:translateY(-50%);}
-.cta-row{ display:flex; gap:8px;}
+.cta-diff.show{ opacity:1; transform:translateY(0);}
+.cta-row{ display:flex; gap:8px; flex:1; min-width:0;}
 /* 文言が長くなったため、左（この内容でLINE相談）を少し広く取り、
    狭い画面でも1行に収める。主ボタンは黒地で目立たせる */
 .cta-btn{
-flex:1.12; min-height:50px; border-radius:6px; padding:0 6px;
+flex:1.12; min-height:44px; border-radius:6px; padding:0 6px;
 border:1.5px solid var(--ink); background:#fff; color:var(--ink);
 font-size:15px; font-weight:600; letter-spacing:.01em; white-space:nowrap;
 display:flex; align-items:center; justify-content:center; gap:6px;
@@ -770,14 +770,11 @@ html{ scroll-behavior:auto;}
 
 <div class="topbar">
 <div class="brand"><img src="data:image/jpeg;base64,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" alt="norumo" width="355" height="68" /></div>
-<div class="store">ノルモ大塚店</div>
 </div>
-<p class="lead">新車カーリース　コミコミ月額シミュレーション</p>
 
 <!-- 車種切り替え（1画面版）：見積もり画面内の横スクロールチップ -->
 <div class="car-switch">
-<div class="car-switch-label" id="car-switch-label">車種を選ぶ</div>
-<div class="car-chips" id="car-chips" role="radiogroup" aria-labelledby="car-switch-label"></div>
+<div class="car-chips" id="car-chips" role="radiogroup" aria-label="車種"></div>
 </div>
 
 <!-- 車両ステージ：大きい写真を横にスライド（スワイプ）すると車種が切り替わる。
@@ -795,10 +792,10 @@ html{ scroll-behavior:auto;}
 <span class="scc-consult">月々は聞いてみて</span>
 </div><div class="photo-caption" id="photo-caption" aria-live="polite" hidden></div></div>
 <div class="stage-nav">
-<button class="stage-arrow" id="stage-prev" type="button" aria-label="前の車種へ">
+<button class="stage-arrow" id="stage-prev" type="button" aria-label="前の写真へ">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
-<button class="stage-arrow" id="stage-next" type="button" aria-label="次の車種へ">
+<button class="stage-arrow" id="stage-next" type="button" aria-label="次の写真へ">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 </div>
@@ -809,7 +806,7 @@ html{ scroll-behavior:auto;}
 <!-- 車名・納期・価格詳細 -->
 <div class="title-block">
 <div class="maker" id="maker">スズキ</div>
-<h1 id="car-title">お客様のスペーシア</h1>
+<h1 id="car-title">スペーシア</h1>
 <div class="delivery" id="delivery">納期目安：注文から1〜2か月</div>
 <button class="detail-toggle" id="detail-toggle" type="button" aria-expanded="false" aria-controls="detail-panel">
 価格詳細を見る
@@ -843,20 +840,17 @@ html{ scroll-behavior:auto;}
 <div class="sum-price" id="sum-price">月々 <span class="amount" id="amount">¥26,180</span></div>
 </div>
 <div class="sum-bonus" id="sum-bonus"></div>
-<div class="sum-cond" id="summary-cond"></div>
 </div>
 
 <!-- グレード -->
 <section id="grade-sec" aria-labelledby="h-grade">
-<h2 id="h-grade">グレードを選ぶ</h2>
-<p class="sec-note" id="grade-note">カスタム系も選べます。内装・後席の写真も、選んだグレードに合わせて切り替わります。</p>
+<h2 id="h-grade">グレード</h2>
 <div class="opts" id="grades" role="radiogroup" aria-label="グレード"></div>
 </section>
 
 <!-- カラー -->
 <section id="color-sec" aria-labelledby="h-color">
-<h2 id="h-color">カラーを選ぶ</h2>
-<p class="sec-note" id="color-note">選ぶと、上の写真がその色の外観に切り替わります。</p>
+<h2 id="h-color">カラー</h2>
 <div class="swatches" id="colors" role="radiogroup" aria-label="カラー"></div>
 <p class="color-name" id="color-name" aria-live="polite"></p>
 </section>
@@ -869,35 +863,32 @@ html{ scroll-behavior:auto;}
 
 <!-- オプション -->
 <section aria-labelledby="h-option">
-<h2 id="h-option">オプションを選ぶ</h2>
-<p class="sec-note" id="option-note">マット・バイザーは月々に含まれています。ナビが付いた状態から始めます。</p>
+<h2 id="h-option">オプション</h2>
+<p class="sec-note" id="option-note">マット・バイザーは月々に含まれています。</p>
 <div class="opts" id="options" role="group" aria-label="オプション"></div>
 </section>
 
 <!-- 期間 -->
 <section aria-labelledby="h-term">
-<h2 id="h-term">期間を選ぶ</h2>
-<p class="sec-note">期間が長いほど、月々は下がります。</p>
+<h2 id="h-term">期間</h2>
 <div class="opts" id="terms" role="radiogroup" aria-label="期間"></div>
 </section>
 
 <!-- 走行距離 -->
 <section aria-labelledby="h-mileage">
-<h2 id="h-mileage">走行距離を選ぶ</h2>
-<p class="sec-note">普段の走行距離に近いものを選んでください。</p>
+<h2 id="h-mileage">走行距離</h2>
 <div class="opts" id="mileages" role="radiogroup" aria-label="走行距離"></div>
 </section>
 
 <!-- 頭金 -->
 <section aria-labelledby="h-down">
-<h2 id="h-down">頭金を選ぶ</h2>
-<p class="sec-note">入れるほど月々は下がります。</p>
+<h2 id="h-down">頭金</h2>
 <div class="opts" id="downs" role="radiogroup" aria-label="頭金"></div>
 </section>
 
 <!-- ボーナス加算 -->
 <section aria-labelledby="h-bonus">
-<h2 id="h-bonus">ボーナス加算を選ぶ</h2>
+<h2 id="h-bonus">ボーナス加算</h2>
 <p class="sec-note">ボーナス月（年2回）に上乗せする金額です。</p>
 <div class="opts" id="bonuses" role="radiogroup" aria-label="ボーナス加算"></div>
 </section>
@@ -911,7 +902,7 @@ html{ scroll-behavior:auto;}
 <dl>
 <div class="d-row"><dt>車種</dt><dd id="f-car">スズキ スペーシア</dd></div>
 <div class="d-row"><dt id="f-grade-label">グレード</dt><dd id="f-grade">HYBRID G</dd></div>
-<div class="d-row" id="f-color-row"><dt>色</dt><dd id="f-color">ソフトベージュメタリック（WBB）</dd></div>
+<div class="d-row" id="f-color-row"><dt>色</dt><dd id="f-color">ソフトベージュメタリック</dd></div>
 <div class="d-row consult-only-row"><dt>期間</dt><dd id="f-term"></dd></div>
 <div class="d-row consult-only-row"><dt>走行距離</dt><dd id="f-mileage"></dd></div>
 <div class="d-row consult-only-row"><dt>頭金</dt><dd id="f-down-amount"></dd></div>
@@ -948,7 +939,6 @@ html{ scroll-behavior:auto;}
 
 <div class="notes" id="notes">
 <p>※ 月額は概算・税込です（新車・任意保険別）。ジムニーは4WD、その他は2WD前提です。期間3年、月1,000km以外の走行距離、有料色、頭金・ボーナス加算・オプションの付け外しによる増減は概算です。正式な月額は正式見積でご確認ください。納期は目安です。</p>
-<p>※ 写真はすべてメーカー公式HPのものです。外観は選択グレード・選択カラーの色別画像、内装・後席・荷室は選択グレードに合わせて切り替わります。撮影グレードが選択グレードと違う部位は、写真の上に撮影グレードと装備の違いを表示します。ハスラーHYBRID Gの内装色はボディカラーによって変わり、写真もそれに合わせて切り替わります。</p>
 </div>
 <div class="notes consult-notes">
 <p id="consult-note-text">※ ルーミーの写真は生成画像です。実際の車両とは細部が異なる場合があります。月々・納期・グレード・色は相談時に確認します。選んだ条件は「LINEで相談」「来店予約する」へ引き継がれます。</p>
@@ -958,10 +948,6 @@ html{ scroll-behavior:auto;}
 
 <div class="cta-bar">
 <div class="cta-price">
-<span class="cta-left">
-<span id="cta-cond">スペーシア HYBRID G／7年</span>
-<span id="cta-delivery">納期 1〜2か月</span>
-</span>
 <span class="cta-amount-wrap"><span class="cta-diff" id="cta-diff" aria-hidden="true"></span><span class="v" id="cta-amount">¥26,180<small> /月（概算）</small></span></span>
 </div>
 <div class="cta-row">
@@ -1097,7 +1083,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v29-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v30-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -3589,14 +3575,8 @@ document.getElementById("photo-caption").hidden = true;
 viewChipsEl.classList.remove("all-card");
 document.getElementById("maker").textContent =
 consultCar.maker + " ／ " + consultCar.type;
-document.getElementById("car-title").textContent = "お客様の" + consultCar.name;
+document.getElementById("car-title").textContent = consultCar.name;
 document.getElementById("delivery").textContent = "納期は相談で確認";
-document.getElementById("option-note").textContent =
-"ナビが付いた状態から始めます。ドラレコ・ETCも選べます。";
-document.getElementById("grade-note").textContent =
-"グレードを選んでください。月々は相談で確認します。";
-document.getElementById("color-note").textContent =
-"希望の色を選んでください。写真は代表画像のため、選んだ色とは異なる場合があります。";
 if (grade){
 buildConsultGrades();
 buildConsultColors();
@@ -3610,7 +3590,7 @@ o.el.setAttribute("aria-checked",
 o.colorIdx === consultColorIdxById[consultCar.id]? "true": "false");
 });
 document.getElementById("color-name").innerHTML =
-"<b>" + colorLabel(color) + "</b>";
+"<b>" + color.name + "</b>";
 } else {
 renderedConsultId = null;
 renderedConsultColorKey = null;
@@ -3647,24 +3627,13 @@ document.getElementById("sum-label").textContent = "月々コミコミ";
 document.getElementById("sum-price").textContent = "月々は聞いてみて";
 document.getElementById("sum-bonus").innerHTML = state.bonus.amount > 0?
 "ボーナス加算：<b>" + yenMan(state.bonus.amount) + "</b>（年2回）": "";
-document.getElementById("summary-cond").innerHTML =
-"<b>" + consultCar.maker + " " + consultCar.name +
-(grade? " " + grade.name: "") + "</b> ／ " +
-state.term.years + "年・" + state.term.count + "回" +
-" ／ " + mileageLabel(state.mileage) + " ／ " +
-"頭金" + yenMan(state.down.amount) + " ／ " +
-(state.bonus.amount > 0?
-"ボーナス加算" + yenMan(state.bonus.amount) + "×年2回": "ボーナス加算なし") + " ／ " +
-"オプション：" + (optNames.length? optNames.join("・"): "なし") + " ／ " +
-(grade? "希望カラー：" + colorLabel(color):
-"グレード・色は相談時に確認します");
 document.getElementById("h-final").textContent = "あなたの条件";
 document.getElementById("f-car").textContent = consultCar.maker + " " + consultCar.name;
 document.getElementById("f-grade-label").textContent = grade? "グレード": "グレード・色";
 document.getElementById("f-grade").textContent =
 grade? grade.name: "相談時に確認します";
 document.getElementById("f-color").textContent =
-color? colorLabel(color): "";
+color? color.name: "";
 document.getElementById("f-term").textContent =
 state.term.years + "年（" + state.term.count + "回）";
 document.getElementById("f-mileage").textContent = mileageLabel(state.mileage);
@@ -3686,10 +3655,6 @@ consultCar.maker + "公式HPの代表画像です。選んだグレード・色�
 (grade? "月々・納期は相談時に確認します。":
 "月々・納期・グレード・色は相談時に確認します。") +
 "選んだ条件は「LINEで相談」「来店予約する」へ引き継がれます。";
-document.getElementById("cta-cond").textContent =
-consultCar.name + (grade? " " + grade.name: "") +
-"／" + state.term.years + "年";
-document.getElementById("cta-delivery").textContent = "納期は相談で確認";
 document.getElementById("cta-amount").textContent = "聞いてみて";
 hideMonthlyDiff();
 prevMonthly = null;
@@ -3703,11 +3668,7 @@ renderedConsultColorKey = null;
 stageConsultCardEl.hidden = true;
 document.getElementById("h-final").textContent = "あなたの見積もり";
 document.getElementById("option-note").textContent =
-"マット・バイザーは月々に含まれています。ナビが付いた状態から始めます。";
-document.getElementById("grade-note").textContent =
-"カスタム系も選べます。内装・後席の写真も、選んだグレードに合わせて切り替わります。";
-document.getElementById("color-note").textContent =
-"選ぶと、上の写真がその色の外観に切り替わります。";
+"マット・バイザーは月々に含まれています。";
 document.getElementById("sum-label").innerHTML =
 '月々コミコミ<span class="tax">概算・税込</span>';
 if (!document.getElementById("amount")){
@@ -3746,7 +3707,7 @@ document.getElementById("delivery").textContent =
 "全メーカーから相談できます。タップすると一覧が開きます。";
 } else {
 document.getElementById("maker").textContent = state.car.maker + " ／ " + state.car.type;
-document.getElementById("car-title").textContent = "お客様の" + state.car.name;
+document.getElementById("car-title").textContent = state.car.name;
 document.getElementById("delivery").textContent = "納期目安：注文から1〜2か月";
 }
 /* 選択状態と各選択肢の金額 */
@@ -3759,10 +3720,8 @@ o.el.setAttribute("aria-checked",
 o.colorIdx === colorIdxByCar[state.car.id]? "true": "false");
 });
 document.getElementById("color-name").innerHTML =
-"<b>" + colorLabel(color) + "</b>" +
-(color.add > 0?
-"　有料色 +¥" + fmt(color.add) + "/月":
-"　標準色・追加なし");
+"<b>" + color.name + "</b>" +
+(color.add > 0? "　有料色 +¥" + fmt(color.add) + "/月": "");
 termOptEls.forEach(function(o, i){
 o.el.setAttribute("aria-checked", TERMS[i] === state.term? "true": "false");
 o.price.textContent = priceText(monthlyWith({ term:TERMS[i]}));
@@ -3792,16 +3751,6 @@ document.getElementById("sum-bonus").innerHTML = m == null?
 state.bonus.amount > 0?
 "ボーナス月は <b>¥" + fmt(m + state.bonus.amount) + "</b>（年2回・加算 " +
 yenMan(state.bonus.amount) + "）": "";
-document.getElementById("summary-cond").innerHTML =
-"<b>" + state.car.maker + " " + state.car.name + " " + grade.name + "</b> ／ " +
-state.term.years + "年・" + state.term.count + "回" +
-" ／ " + driveOf(state.car) + " ／ " +
-mileageLabel(state.mileage) + " ／ 任意保険別 ／ " +
-"希望カラー：" + colorLabel(color) + " ／ " +
-"頭金" + yenMan(state.down.amount) + " ／ " +
-(state.bonus.amount > 0?
-"ボーナス加算" + yenMan(state.bonus.amount) + "×年2回": "ボーナス加算なし") + " ／ " +
-"オプション：" + (optNames.length? optNames.join("・"): "なし");
 
 /* 価格詳細は上・要約カード内とも「お金の内訳」だけ（同じ分け方・同じ文言）。
    要約にある車種・グレード・色・月々・納期は繰り返さず、
@@ -3833,7 +3782,7 @@ document.getElementById("fd-cond").textContent = detailCond;
 /* 選び終わりの要約カード：「決まったもの」5つだけを連動させる */
 document.getElementById("f-car").textContent = state.car.maker + " " + state.car.name;
 document.getElementById("f-grade").textContent = grade.name;
-document.getElementById("f-color").textContent = colorLabel(color);
+document.getElementById("f-color").textContent = color.name;
 document.getElementById("f-monthly").innerHTML = m == null?
 "相談時に確認":
 "¥" + fmt(m) + "<small> /月（税込）</small>";
@@ -3842,9 +3791,6 @@ document.getElementById("f-monthly").innerHTML = m == null?
 /* 車種・グレード・期間に加え、金額の近くに納期を小さく1行常時出す
    （短い表記「納期 1〜2か月」。「他の車も見る」カード表示中も
    前の車の見積もりのまま出す） */
-document.getElementById("cta-cond").textContent =
-state.car.name + " " + grade.name + "／" + state.term.years + "年";
-document.getElementById("cta-delivery").textContent = "納期 1〜2か月";
 document.getElementById("cta-amount").innerHTML = m == null?
 "相談時に確認":
 "¥" + fmt(m) + "<small> /月（概算）</small>";
@@ -4471,13 +4417,14 @@ function labelAt(pos){
 return pos === ALL_POS? "他の車も見る": CARS[pos].name;
 }
 function updateStageNav(){
-stagePrevBtn.setAttribute("aria-label", "前へ（" + labelAt(posAtOffset(-1)) + "）");
-stageNextBtn.setAttribute("aria-label", "次へ（" + labelAt(posAtOffset(1)) + "）");
-/* 次にスライドしてくる車の、好みを引き継いだ画像を先読みしておく（カードは画像なし） */
+stagePrevBtn.setAttribute("aria-label", "前の写真へ");
+stageNextBtn.setAttribute("aria-label", "次の写真へ");
+if (!consultCar && !showAllCard){
 [-1, 1].forEach(function(delta){
-var p = posAtOffset(delta);
-if (p !== ALL_POS) preloadImage(carriedImage(CARS[p]));
+var idx = (VIEWS.findIndex(function(v){ return v.id === state.view;}) + delta + VIEWS.length) % VIEWS.length;
+preloadImage(photoFor(state.car, currentGrade(), currentColor(), VIEWS[idx].id).src);
 });
+}
 }
 function animateStage(direction){
 if (reduceMotion) return;
@@ -4498,8 +4445,12 @@ selectCar(CARS[pos], { keepScroll:true });
 animateStage(direction);
 }
 function slideBy(delta){
-if (consultCar) return;
-slideToPos(posAtOffset(delta), delta);
+if (consultCar || showAllCard) return;
+var idx = VIEWS.findIndex(function(v){ return v.id === state.view;});
+state.view = VIEWS[(idx + delta + VIEWS.length) % VIEWS.length].id;
+render();
+updateStageNav();
+animateStage(delta);
 }
 
 stagePrevBtn.addEventListener("click", function(){ slideBy(-1);});
@@ -5299,6 +5250,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v29-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v30-static / 2026-12-24</div>
 </body>
 </html>
