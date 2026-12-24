@@ -110,14 +110,14 @@ box-shadow:0 1px 6px rgba(0,0,0,.14); pointer-events:none;
 .photo-caption[hidden]{ display:none;}
 /* 写真の下の切り替えチップ「外観｜内装｜後席｜荷室」。
    初期表示は外観で、押した人だけ写真が切り替わる */
-.dots-row{ position:relative; display:flex; justify-content:center; align-items:center; min-height:34px; padding-top:2px; max-height:44px; overflow:hidden; transition:max-height 340ms ease, padding-top 340ms ease, opacity 220ms ease, visibility 0s; }
+.dots-row{ position:relative; display:flex; justify-content:center; align-items:center; min-height:44px; padding-top:2px; max-height:48px; overflow:hidden; transition:max-height 340ms ease, padding-top 340ms ease, opacity 220ms ease, visibility 0s; }
 .view-chips{
 display:flex; justify-content:center; align-items:center; gap:7px;
 }
 .view-chips.all-card{ visibility:hidden;}
-/* 写真の下の空きに置く小さい「車種を選ぶ」。写真には重ねない。
+/* テスト版と同じ「車を選ぶ ›」。ドットの右側・右端に置き、写真には重ねない。
    最初から見え、写真が縮む（is-compact）タイミングで消え、上に戻れば出る */
-.car-pick-btn{ position:absolute; right:0; top:50%; transform:translateY(-50%); font:inherit; font-size:13px; font-weight:600; color:var(--ink); background:#fff; border:1px solid var(--opt-line); border-radius:999px; padding:6px 14px; min-height:32px; cursor:pointer; white-space:nowrap; }
+.car-pick-btn{ position:absolute; right:0; top:50%; transform:translateY(-50%); font:inherit; font-size:14px; font-weight:600; color:var(--ink); background:#fff; border:1.5px solid var(--ink); border-radius:999px; padding:8px 18px; min-height:40px; cursor:pointer; white-space:nowrap; }
 .car-pick-btn:active{ background:var(--soft); }
 .view-chip{
 width:8px; height:8px; min-width:8px; min-height:8px; padding:0;
@@ -811,7 +811,7 @@ html{ scroll-behavior:auto;}
 </button>
 </div>
 </div>
-<div class="dots-row"><div class="view-chips" id="view-chips" role="radiogroup" aria-label="写真を切り替える"></div><button class="car-pick-btn" id="car-pick-btn" type="button" aria-haspopup="dialog">車種を選ぶ</button></div>
+<div class="dots-row"><div class="view-chips" id="view-chips" role="radiogroup" aria-label="写真を切り替える"></div><button class="car-pick-btn" id="car-pick-btn" type="button" aria-haspopup="dialog">車を選ぶ ›</button></div>
 </div>
 
 <!-- 車名・納期・価格詳細 -->
@@ -1107,7 +1107,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v36-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v37-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5299,6 +5299,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v36-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v37-static / 2026-12-24</div>
 </body>
 </html>
