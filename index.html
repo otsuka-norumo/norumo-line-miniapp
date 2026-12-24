@@ -1083,7 +1083,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v32-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v33-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -3943,6 +3943,11 @@ function openTalkPrefilled(){
 var talkUrl = "https://line.me/R/oaMessage/%40456mglsb/?" + encodeURIComponent(text);
 window.__recordDiag("consult_fallback", "oa");
 recordConsultPhase(key, "talk_open", "oa");
+/* LIFF内WebViewでは location.href の line.me 遷移が止まる場合があるため、
+   LINE内では liff.openWindow（external:false）でトークを開く。 */
+if (window.liff && liff.isInClient && liff.isInClient() && liff.openWindow){
+  try{ liff.openWindow({ url: talkUrl, external: false }); return; }catch(_e){}
+}
 window.location.href = talkUrl;
 }
 /* LINE内から開かれた場合は確認シートなしで1タップ直接送信。
@@ -5249,6 +5254,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v32-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v33-static / 2026-12-24</div>
 </body>
 </html>
