@@ -1083,7 +1083,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v31-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v32-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -1315,7 +1315,7 @@ window.__refreshScope = function(){
           var _oa = ["richmenu","greeting","step1","step2","step3"].indexOf(window.__ENTRY_FROM__) >= 0;
           if (window.__lineAuth.inClient && (window.__lineAuth.contextType === "utou" || _oa)){
             var _btn = document.getElementById("cta-line");
-            if (_btn) _btn.lastChild.textContent = "大塚店に送る";
+            if (_btn) _btn.lastChild.textContent = "LINEで相談";
           }
         }catch(_e){}
         /* scope有無を取得してから初期化完了（open計測に判定値を載せる）。最大800msだけ待つ */
@@ -5249,6 +5249,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v31-static / 2026-12-24</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v32-static / 2026-12-24</div>
 </body>
 </html>
