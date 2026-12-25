@@ -1109,7 +1109,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v41-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v42-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -4815,8 +4815,8 @@ render();
 <div class="e-price"><small>月々概算</small><b id="ePrice"></b></div>
 </div>
 
-<div class="sec-label">来店予約</div>
-<button type="button" class="store-line" id="storeLine">ノルモ大塚店｜宮崎市大塚町祝子前1822-8　›</button>
+<button type="button" class="store-line" id="storeLine" aria-haspopup="dialog"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>ノルモ大塚店｜宮崎市大塚町祝子前1822-8<span class="chev" aria-hidden="true">›</span></button>
+<div class="sec-label after-store">来店予約</div>
 <div class="purposes" id="purposeList"></div>
 
 <div class="sec-label">日付 <small>横スクロールで30日先まで・営業 10:00–18:00</small></div>
@@ -4830,7 +4830,7 @@ render();
 <div class="flow-card">
 <div class="flow-head">手続きの流れ</div>
 <p class="flow-desc" id="flowDesc"></p>
-<button type="button" class="flow-more" id="flowMore">詳しく見る　›</button>
+<button type="button" class="flow-more" id="flowMore" aria-haspopup="dialog">詳しく見る</button>
 </div>
 
 <label class="f" for="fName">お名前</label>
@@ -4901,8 +4901,8 @@ render();
 
 </div>
 <div class="sheet-overlay hidden" id="sheetOverlay">
-<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-<button type="button" class="sheet-close" id="sheetClose" aria-label="閉じる">×</button>
+<div class="sheet" id="sheetBox" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<button type="button" class="sheet-close" id="sheetClose" aria-label="閉じる"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 <h3 class="sheet-title" id="sheetTitle"></h3>
 <div class="sheet-body" id="sheetBody"></div>
 </div>
@@ -4944,11 +4944,17 @@ render();
 #reserve-app .phone{border:none;border-radius:0;box-shadow:none;margin:0 auto}
 #reserve-app .back-estimate{display:inline-flex;align-items:center;gap:4px;background:none;border:none;color:#171a20;font-size:14px;font-weight:600;padding:8px 0;cursor:pointer}
 #reserve-app .reserve-loading{color:#5c5e62;font-size:13px;padding:8px 0}
-#reserve-app .store-line{display:block;width:100%;border:0;background:none;text-align:center;font-size:12.5px;color:#5c5e62;padding:2px 0 12px;cursor:pointer}
-#reserve-app .flow-card{background:#f4f4f4;border-radius:6px;padding:16px 18px;margin-top:22px;text-align:left}
-#reserve-app .flow-head{font-weight:700;font-size:15.5px;color:#171a20}
-#reserve-app .flow-desc{font-size:13px;color:#5c5e62;line-height:1.7;margin:6px 0 0}
-#reserve-app .flow-more{border:0;background:none;color:#171a20;font-weight:600;font-size:13.5px;padding:10px 0 0;cursor:pointer}
+#reserve-app .screen{background:#fff;width:auto;max-width:none;margin:0;border-radius:0}
+#reserve-app .store-line{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border:0;background:none;color:#5c5e62;font-size:min(12.5px,3.6vw);font-weight:600;padding:8px 4px 0;min-height:36px;white-space:nowrap;cursor:pointer}
+#reserve-app .store-line:hover{color:#171a20}
+#reserve-app .store-line svg{flex:none}
+#reserve-app .store-line .chev{color:#8e8e93;font-weight:400;margin-left:2px}
+#reserve-app .sec-label.after-store{margin-top:18px}
+#reserve-app .flow-card{background:#f4f4f4;border-radius:6px;padding:28px 24px 24px;margin-top:14px;text-align:center}
+#reserve-app .flow-head{font-size:19px;font-weight:600;line-height:1.35;margin:0;color:#171a20}
+#reserve-app .flow-desc{font-size:14px;color:#393c41;line-height:1.75;margin:10px 0 20px}
+#reserve-app .flow-more{display:block;width:100%;min-height:54px;border:0;border-radius:6px;background:#fff;color:#171a20;font-weight:600;font-size:15px;cursor:pointer;transition:background .15s}
+#reserve-app .flow-more:hover{background:#e8e8e8}
 #reserve-app .cf-address{display:block;border:0;background:none;text-align:left;padding:0;cursor:pointer;font:inherit}
 #reserve-app .sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 #reserve-app .sheet-overlay.hidden{display:none}
@@ -4960,6 +4966,15 @@ render();
 #reserve-app .sheet-body li{margin:6px 0}
 #reserve-app .sheet-note{color:#5c5e62;font-size:13px;margin-top:14px}
 #reserve-app .sheet-map{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:1px solid #171a20;border-radius:6px;background:#fff;color:#171a20;font-weight:600;font-size:14.5px;text-decoration:none;margin-top:16px}
+#reserve-app .sheet.flow-sheet{max-width:430px;border-radius:16px 16px 0 0;padding:28px 28px calc(34px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.18)}
+#reserve-app .sheet.flow-sheet .sheet-close{top:14px;right:14px;width:44px;height:44px;min-height:44px;color:#393c41;display:grid;place-items:center;border-radius:50%;padding:0}
+#reserve-app .sheet.flow-sheet .sheet-close:hover{background:#f4f4f4}
+#reserve-app .sheet.flow-sheet .sheet-title{font-size:26px;font-weight:600;line-height:1.3;margin:8px 44px 4px 0;text-align:left}
+#reserve-app .sheet-purpose{font-size:13px;color:#5c5e62;margin:0 0 10px;line-height:1.55}
+#reserve-app .sheet-list{list-style:none;margin:0;padding:0}
+#reserve-app .sheet-list li{display:flex;align-items:center;gap:20px;padding:15px 0;font-size:15.5px;line-height:1.55;color:#393c41}
+#reserve-app .sheet-list .s-icon{flex:none;width:28px;height:28px;display:grid;place-items:center;color:#171a20}
+#reserve-app .sheet.flow-sheet .sheet-note{background:#f4f4f4;border-radius:6px;padding:14px 16px;margin:12px 0 0;font-size:13.5px;font-weight:600;line-height:1.7;color:#393c41;text-align:center}
 </style>
 <script>
 
@@ -5171,24 +5186,32 @@ function selectTime(t){
 $("fName").addEventListener("input", function(){ $("formErr").textContent = ""; refresh(); });
 
 /* ---- 手続きの流れカード＋シート / 店舗シート ---- */
+var FLOW_ICONS = {
+  pin:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.7"/></svg>',
+  person:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c1.4-3.4 4.1-5 7.5-5s6.1 1.6 7.5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  doc:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  check:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 12.4l2.6 2.6 5-5.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  id:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="11" r="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M5.2 16.6c.7-1.4 1.6-2 2.8-2s2.1.6 2.8 2M14.5 9.5H19M14.5 13H19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  pen:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.5 6.5l3 3" stroke="currentColor" stroke-width="1.7"/></svg>',
+  clock:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
 var FLOW = {
   shokai: {
     desc: "カーリース専門スタッフに相談できます。お見積り・納期・下取り査定まで、その場で分かります。",
-    title: "車選び相談の流れ",
-    items: ["予約時間にお越しください","カーリースのご説明","全メーカーから車選び","お見積りと仮審査","持ち物は免許証"],
+    steps: [["pin","予約時間にお越しください"],["person","カーリースのご説明"],["doc","全メーカーから車選び"],["check","お見積りと仮審査"],["id","持ち物は免許証"]],
     note: "その場で決める必要はありません"
   },
   keiyaku: {
     desc: "当日は内容の確認だけ。用意するものは、ほぼありません。",
-    title: "ご契約の流れ",
-    items: ["予約時間にお越しください","車種・グレード・色・オプションの確認","内容が良ければ、ペーパーレスでお手続き","持ち物は認印のみ（後日でも可）","約60分"],
+    steps: [["pin","予約時間にお越しください"],["check","車種・グレード・色・オプションの確認"],["pen","内容が良ければ、ペーパーレスでお手続き"],["id","持ち物は認印のみ（後日でも可）"],["clock","約60分"]],
     note: ""
   }
 };
 var MAP_URL = "https://www.google.com/maps/search/?api=1&query=%E3%83%8E%E3%83%AB%E3%83%A2%E5%A4%A7%E5%A1%9A%E5%BA%97%20%E5%AE%AE%E5%B4%8E%E5%B8%82%E5%A4%A7%E5%A1%9A%E7%94%BA%E7%A5%9D%E5%AD%90%E5%89%8D1822-8";
-function openSheet(title, bodyHtml){
+function openSheet(title, bodyHtml, isFlow){
   $("sheetTitle").textContent = title;
   $("sheetBody").innerHTML = bodyHtml;
+  $("sheetBox").classList.toggle("flow-sheet", !!isFlow);
   $("sheetOverlay").classList.remove("hidden");
 }
 function closeSheet(){ $("sheetOverlay").classList.add("hidden"); }
@@ -5196,9 +5219,12 @@ $("sheetClose").addEventListener("click", closeSheet);
 $("sheetOverlay").addEventListener("click", function(e){ if (e.target === this) closeSheet(); });
 $("flowMore").addEventListener("click", function(){
   var f = FLOW[state.purposeId];
-  var html = "<ol>" + f.items.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</ol>";
+  var html = '<p class="sheet-purpose">' + purposeLabel() + "（" + durationLabel() + "）</p>" +
+    '<ul class="sheet-list">' + f.steps.map(function(step){
+      return '<li><span class="s-icon">' + FLOW_ICONS[step[0]] + "</span><span>" + step[1] + "</span></li>";
+    }).join("") + "</ul>";
   if (f.note) html += '<p class="sheet-note">' + f.note + "</p>";
-  openSheet(f.title, html);
+  openSheet("手続きの流れ", html, true);
 });
 function openStoreSheet(){
   openSheet("ノルモ大塚店",
@@ -5386,6 +5412,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v41-static / 2026-12-25</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v42-static / 2026-12-25</div>
 </body>
 </html>
