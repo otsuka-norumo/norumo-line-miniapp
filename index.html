@@ -308,6 +308,21 @@ padding:11px 2px; border-bottom:1px solid var(--line); font-size:13.5px;
 .detail-panel .d-row .d-static, .final-detail-panel .d-row .d-static{ color:var(--sub); font-weight:500;}
 @keyframes jump-flash{ 0%{ box-shadow:0 0 0 3px rgba(183,0,130,.45);} 100%{ box-shadow:0 0 0 3px rgba(183,0,130,0);} }
 .jump-flash{ animation:jump-flash 1.2s ease-out;}
+/* 価格詳細から設定へ飛んだ後、3秒遅れて右端に出る戻る丸ボタン。
+   選ぶ時間を邪魔しないよう文字なし・上矢印だけ。表示後10秒で消える */
+.return-btn{
+position:fixed; z-index:31;
+right:max(16px, calc((100vw - 560px)/2 + 16px));
+bottom:calc(74px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+width:44px; height:44px; border-radius:50%;
+border:1px solid var(--line); background:#fff; color:var(--ink);
+display:flex; align-items:center; justify-content:center;
+box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer; padding:0;
+opacity:0; visibility:hidden; pointer-events:none;
+transition:opacity 220ms ease, visibility 220ms ease;
+}
+.return-btn.show{ opacity:1; visibility:visible; pointer-events:auto;}
+body.reserve-open .return-btn{ display:none;}
 .includes{ padding:14px 2px 14px;}
 .includes .i-label{ font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--sub); margin-bottom:9px;}
 /* 価格詳細の最後の適用条件（月々に含まれるものの下） */
@@ -992,6 +1007,10 @@ LINEで相談
 </div>
 </div>
 
+<button class="return-btn" id="return-btn" type="button" aria-label="価格詳細へ戻る">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <!-- LINE送信プレビュー -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
 <div class="sheet">
@@ -1136,7 +1155,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v54-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v55-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -4363,17 +4382,43 @@ finalToggle.setAttribute("aria-expanded", open? "true": "false");
 finalToggle.firstChild.textContent = open? "価格詳細を閉じる ": "価格詳細を見る ";
 });
 
-/* 価格詳細の行タップ: 該当設定までスクロールして一瞬ハイライト */
+/* 価格詳細の行タップ: 該当設定までスクロールして一瞬ハイライト。
+   飛んでから3秒後に戻る丸ボタンを出し（選ぶ時間を確保）、
+   表示後10秒で消える。手スクロールでは消えない */
+var returnBtn=document.getElementById('return-btn');
+var returnY=0, returnShowTimer=null, returnHideTimer=null;
+function hideReturnBtn(){
+  if(returnShowTimer) clearTimeout(returnShowTimer);
+  if(returnHideTimer) clearTimeout(returnHideTimer);
+  returnShowTimer=null; returnHideTimer=null;
+  if(returnBtn) returnBtn.classList.remove('show');
+}
+if(returnBtn){
+  returnBtn.addEventListener('click',function(){
+    hideReturnBtn();
+    window.scrollTo({top:returnY,behavior:'smooth'});
+  });
+}
 document.querySelectorAll('.d-row[data-jump]').forEach(function(row){
   function jump(){
     var target=document.getElementById(row.getAttribute('data-jump'));
     if(!target) return;
+    returnY=window.scrollY||window.pageYOffset||0;
+    hideReturnBtn();
     var sec=target.closest('section')||target;
     sec.scrollIntoView({behavior:'smooth',block:'center'});
     sec.classList.remove('jump-flash');
     void sec.offsetWidth;
     sec.classList.add('jump-flash');
     setTimeout(function(){ sec.classList.remove('jump-flash'); },1300);
+    if(returnBtn){
+      returnShowTimer=setTimeout(function(){
+        returnBtn.classList.add('show');
+        returnHideTimer=setTimeout(function(){
+          returnBtn.classList.remove('show');
+        },10000);
+      },3000);
+    }
   }
   row.addEventListener('click',jump);
   row.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); jump(); }});
@@ -6561,6 +6606,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v54-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v55-static / 2026-12-26</div>
 </body>
 </html>
