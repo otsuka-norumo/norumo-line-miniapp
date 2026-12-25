@@ -515,7 +515,7 @@ padding:0 24px; font-size:12px; font-weight:600;
 letter-spacing:.06em; color:var(--sub);
 }
 .car-chips{
-display:flex; gap:14px; margin-top:6px;
+display:flex; gap:8px; margin-top:6px;
 padding:4px 16px 6px;
 overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-left:16px;
 scrollbar-width:none; -webkit-overflow-scrolling:touch;
@@ -528,7 +528,7 @@ width:84px; padding:2px 0 0;
 border:0; background:none; text-align:center; color:var(--ink);
 }
 .car-chip .cc-photo,.car-chip-all .cc-icon{
-width:64px; height:64px; border-radius:50%; flex:none;
+width:76px; height:76px; border-radius:50%; flex:none;
 background:#f2f3f5; overflow:hidden;
 box-shadow:0 0 0 2px #fff, 0 0 0 4px #d8dade;
 display:flex; align-items:center; justify-content:center;
@@ -536,7 +536,7 @@ pointer-events:none;
 transition:box-shadow 150ms ease;
 }
 .car-chip[aria-checked="true"] .cc-photo{
-box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--ink);
+box-shadow:0 0 0 2px #fff, 0 0 0 5px var(--ink);
 }
 .car-chip img{
 width:118%; height:118%; max-width:none; object-fit:contain;
@@ -1130,7 +1130,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v52-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v53-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5479,19 +5479,22 @@ suppressDiff = false;
 updateStageNav();
 carChipEls.forEach(function(o){
 if (o.car !== car) return;
-if (opts.keepScroll){
-/* スクロール位置はそのまま、チップ列だけ横に送って選択中を見せる */
-var target = Math.max(0, o.el.offsetLeft - 24);
+/* ページは動かさず、チップ列だけ横に送って選択中を全部見せる */
+var chipRect = o.el.getBoundingClientRect();
+var rowRect = carChipsEl.getBoundingClientRect();
+var chipLeft = carChipsEl.scrollLeft + chipRect.left - rowRect.left;
+var viewLeft = carChipsEl.scrollLeft + 16;
+var viewRight = carChipsEl.scrollLeft + carChipsEl.clientWidth - 16;
+var target = null;
+if (chipLeft < viewLeft) target = chipLeft - 16;
+else if (chipLeft + chipRect.width > viewRight)
+target = chipLeft + chipRect.width - carChipsEl.clientWidth + 16;
+if (target == null) return;
+target = Math.max(0, target);
 if (carChipsEl.scrollTo){
 carChipsEl.scrollTo({ left:target, behavior: reduceMotion? "auto": "smooth" });
 } else {
 carChipsEl.scrollLeft = target;
-}
-} else if (o.el.scrollIntoView){
-o.el.scrollIntoView({
-behavior: reduceMotion? "auto": "smooth",
-block:"nearest", inline:"nearest"
-});
 }
 });
 }
@@ -6536,6 +6539,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v52-static / 2026-12-25</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v53-static / 2026-12-26</div>
 </body>
 </html>
