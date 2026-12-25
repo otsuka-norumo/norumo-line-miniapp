@@ -515,53 +515,41 @@ padding:0 24px; font-size:12px; font-weight:600;
 letter-spacing:.06em; color:var(--sub);
 }
 .car-chips{
-display:flex; gap:8px; margin-top:6px;
-padding:2px 24px 4px;
-overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-left:24px;
+display:flex; gap:14px; margin-top:6px;
+padding:4px 16px 6px;
+overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-left:16px;
 scrollbar-width:none; -webkit-overflow-scrolling:touch;
 }
 .car-chips::-webkit-scrollbar{ display:none;}
 .car-chip{
 flex:none; scroll-snap-align:start;
-display:flex; align-items:center; gap:9px;
-min-height:52px; padding:5px 16px 5px 8px;
-border:1px solid var(--opt-line); border-radius:999px; background:#fff;
-text-align:left;
-transition:border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+display:flex; flex-direction:column; align-items:center; gap:5px;
+width:84px; padding:2px 0 0;
+border:0; background:none; text-align:center; color:var(--ink);
 }
-.car-chip:hover{ border-color:#9a9da3;}
-.car-chip[aria-checked="true"]{
-border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink);
+.car-chip .cc-photo,.car-chip-all .cc-icon{
+width:64px; height:64px; border-radius:50%; flex:none;
+background:#f2f3f5; overflow:hidden;
+box-shadow:0 0 0 2px #fff, 0 0 0 4px #d8dade;
+display:flex; align-items:center; justify-content:center;
+pointer-events:none;
+transition:box-shadow 150ms ease;
+}
+.car-chip[aria-checked="true"] .cc-photo{
+box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--ink);
 }
 .car-chip img{
-width:56px; height:auto; aspect-ratio:840/672; object-fit:contain;
-background:#fff; flex:none; pointer-events:none;
+width:118%; height:118%; max-width:none; object-fit:contain;
+mix-blend-mode:multiply; flex:none; pointer-events:none;
 }
 .car-chip .cc-main{ pointer-events:none;}
 .car-chip .cc-name{
-display:block; font-size:15px; font-weight:700; line-height:1.3; white-space:nowrap;
+display:block; font-size:12px; font-weight:500; line-height:1.3; white-space:nowrap;
 }
-.car-chip .cc-price{
-display:block; font-size:11.5px; color:var(--sub); white-space:nowrap;
-font-variant-numeric:tabular-nums; line-height:1.35;
-}
-.car-chip[aria-checked="true"] .cc-price{ color:var(--ink); font-weight:600;}
-@media (max-width:380px){
-.car-switch-label{ padding-left:16px; padding-right:16px;}
-.car-chips{ padding-left:16px; padding-right:16px; scroll-padding-left:16px;}
-}
-/* チップ列の左端：「車種一覧」。押すと一覧シートが下から出る */
-.car-chip-all{
-padding:5px 18px 5px 14px;
-background:var(--ink); border-color:var(--ink); color:#fff;
-}
-.car-chip-all:hover{ background:#2b2f36; border-color:#2b2f36;}
-.car-chip-all .cc-icon{
-width:34px; height:34px; border-radius:50%; flex:none;
-border:1px solid rgba(255,255,255,.45);
-display:flex; align-items:center; justify-content:center;
-pointer-events:none;
-}
+.car-chip[aria-checked="true"] .cc-name{ font-weight:700;}
+/* 列の左端：「車種一覧」。押すと一覧シートが下から出る */
+.car-chip-all{ color:var(--ink);}
+.car-chip-all .cc-icon{ color:var(--ink);}
 
 /* 車種一覧シート（2画面版の入口カタログを下から出るシートにしたもの） */
 .sheet.catalog-sheet{
@@ -1142,7 +1130,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v51-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v52-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5556,11 +5544,8 @@ b.setAttribute("aria-checked", car === state.car? "true": "false");
 b.setAttribute("aria-label", car.maker + " " + car.name +
 (m == null? "、月額は相談時に確認": "、月々 ¥" + fmt(m) + "から"));
 b.innerHTML =
-'<img alt="" width="840" height="672" loading="lazy" />' +
-'<span class="cc-main"><span class="cc-name">' + car.name + '</span>' +
-'<span class="cc-price">' +
-(m == null? "月々は相談時に確認": "月々 ¥" + fmt(m) + "〜") +
-'</span></span>';
+'<span class="cc-photo"><img alt="" width="840" height="672" loading="lazy" /></span>' +
+'<span class="cc-main"><span class="cc-name">' + car.name + '</span></span>';
 b.addEventListener("click", function(){
 if (state.car === car && !showAllCard && !consultCar) return;
 selectCar(car);
@@ -5748,7 +5733,7 @@ allCarsChip.setAttribute("aria-label",
 "車種一覧。一覧を開く");
 allCarsChip.innerHTML =
 '<span class="cc-icon" aria-hidden="true">' +
-'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">' +
 '<circle cx="11" cy="11" r="7"/>' +
 '<path d="m16.5 16.5 4.5 4.5"/>' +
 '</svg></span>' +
@@ -6551,6 +6536,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v51-static / 2026-12-25</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v52-static / 2026-12-25</div>
 </body>
 </html>
