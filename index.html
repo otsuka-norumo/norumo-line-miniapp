@@ -550,7 +550,7 @@ font-variant-numeric:tabular-nums; line-height:1.35;
 .car-switch-label{ padding-left:16px; padding-right:16px;}
 .car-chips{ padding-left:16px; padding-right:16px; scroll-padding-left:16px;}
 }
-/* チップ列の最後：「他の車も見る」。押すと一覧シートが下から出る */
+/* チップ列の左端：「車種一覧」。押すと一覧シートが下から出る */
 .car-chip-all{
 padding:5px 18px 5px 14px;
 background:var(--ink); border-color:var(--ink); color:#fff;
@@ -562,7 +562,6 @@ border:1px solid rgba(255,255,255,.45);
 display:flex; align-items:center; justify-content:center;
 pointer-events:none;
 }
-.car-chip-all .cc-price{ color:rgba(255,255,255,.72);}
 
 /* 車種一覧シート（2画面版の入口カタログを下から出るシートにしたもの） */
 .sheet.catalog-sheet{
@@ -1143,7 +1142,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v50-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v51-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5746,21 +5745,18 @@ allCarsChip.type = "button";
 allCarsChip.className = "car-chip car-chip-all";
 allCarsChip.setAttribute("aria-haspopup", "dialog");
 allCarsChip.setAttribute("aria-label",
-"他の車も見る。全メーカーから相談できます。一覧を開く");
+"車種一覧。一覧を開く");
 allCarsChip.innerHTML =
 '<span class="cc-icon" aria-hidden="true">' +
-'<svg width="17" height="17" viewBox="0 0 24 24" fill="none">' +
-'<rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>' +
-'<rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>' +
-'<rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>' +
-'<rect x="13" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>' +
+'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+'<circle cx="11" cy="11" r="7"/>' +
+'<path d="m16.5 16.5 4.5 4.5"/>' +
 '</svg></span>' +
-'<span class="cc-main"><span class="cc-name">他の車も見る</span>' +
-'<span class="cc-price">全メーカーから相談できます</span></span>';
+'<span class="cc-main"><span class="cc-name">車種一覧</span></span>';
 allCarsChip.addEventListener("click", openCatalog);
 var carPickBtn = document.getElementById("car-pick-btn");
 if (carPickBtn) carPickBtn.addEventListener("click", openCatalog);
-carChipsEl.appendChild(allCarsChip);
+carChipsEl.insertBefore(allCarsChip, carChipsEl.firstChild);
 
 function toKatakana(s){
 return s.replace(/[\u3041-\u3096]/g, function(ch){
@@ -6555,6 +6551,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v50-static / 2026-12-25</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v51-static / 2026-12-25</div>
 </body>
 </html>
