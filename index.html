@@ -302,6 +302,12 @@ padding:11px 2px; border-bottom:1px solid var(--line); font-size:13.5px;
 }
 .d-row dt{ color:var(--sub); flex:none;}
 .d-row dd{ margin:0; font-weight:600; text-align:right; font-variant-numeric:tabular-nums;}
+/* 価格詳細: 変えられる行は押すと該当設定へ。印・注記なし、
+   変えられる値は黒、変えられない値はグレーで分ける */
+.detail-panel .d-row[data-jump], .final-detail-panel .d-row[data-jump]{ cursor:pointer;}
+.detail-panel .d-row .d-static, .final-detail-panel .d-row .d-static{ color:var(--sub); font-weight:500;}
+@keyframes jump-flash{ 0%{ box-shadow:0 0 0 3px rgba(183,0,130,.45);} 100%{ box-shadow:0 0 0 3px rgba(183,0,130,0);} }
+.jump-flash{ animation:jump-flash 1.2s ease-out;}
 .includes{ padding:14px 2px 14px;}
 .includes .i-label{ font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--sub); margin-bottom:9px;}
 /* 価格詳細の最後の適用条件（月々に含まれるものの下） */
@@ -843,18 +849,18 @@ html{ scroll-behavior:auto;}
      上の表示と要約カードにあるので、ここでは繰り返さない -->
 <div class="detail-panel" id="detail-panel">
 <dl style="margin:0">
-<div class="d-row"><dt>支払い回数</dt><dd id="d-count">84回（7年）</dd></div>
-<div class="d-row"><dt>支払総額の目安</dt><dd id="d-total">¥2,319,240</dd></div>
-<div class="d-row"><dt>頭金</dt><dd id="d-down">0円</dd></div>
-<div class="d-row"><dt>ボーナス加算</dt><dd id="d-bonus">なし</dd></div>
-<div class="d-row"><dt>オプション</dt><dd id="d-opts">ナビ</dd></div>
+<div class="d-row" data-jump="h-term" role="button" tabindex="0"><dt>支払い回数</dt><dd id="d-count">84回（7年）</dd></div>
+<div class="d-row"><dt>支払総額の目安</dt><dd class="d-static" id="d-total">¥2,319,240</dd></div>
+<div class="d-row" data-jump="h-down" role="button" tabindex="0"><dt>頭金</dt><dd id="d-down">0円</dd></div>
+<div class="d-row" data-jump="h-bonus" role="button" tabindex="0"><dt>ボーナス加算</dt><dd id="d-bonus">なし</dd></div>
+<div class="d-row" data-jump="h-option" role="button" tabindex="0"><dt>オプション</dt><dd id="d-opts">ナビ</dd></div>
 </dl>
 <div class="includes">
 <div class="i-label">月々に含まれるもの</div>
 <div class="chips" id="chips"></div>
 </div>
 <dl class="detail-cond">
-<div class="d-row"><dt>適用条件</dt><dd id="d-cond">2WD ／ 月1,000km ／ 任意保険別</dd></div>
+<div class="d-row" data-jump="h-mileage" role="button" tabindex="0"><dt>適用条件</dt><dd id="d-cond">2WD ／ 月1,000km ／ 任意保険別</dd></div>
 </dl>
 </div>
 </div>
@@ -946,18 +952,18 @@ html{ scroll-behavior:auto;}
 </div>
 <div class="final-detail-panel" id="final-detail-panel">
 <dl>
-<div class="d-row"><dt>支払い回数</dt><dd id="fd-count">84回（7年）</dd></div>
-<div class="d-row"><dt>支払総額の目安</dt><dd id="fd-total">¥2,319,240</dd></div>
-<div class="d-row"><dt>頭金</dt><dd id="fd-down">0円</dd></div>
-<div class="d-row"><dt>ボーナス加算</dt><dd id="fd-bonus">なし</dd></div>
-<div class="d-row"><dt>オプション</dt><dd id="fd-opts">ナビ</dd></div>
+<div class="d-row" data-jump="h-term" role="button" tabindex="0"><dt>支払い回数</dt><dd id="fd-count">84回（7年）</dd></div>
+<div class="d-row"><dt>支払総額の目安</dt><dd class="d-static" id="fd-total">¥2,319,240</dd></div>
+<div class="d-row" data-jump="h-down" role="button" tabindex="0"><dt>頭金</dt><dd id="fd-down">0円</dd></div>
+<div class="d-row" data-jump="h-bonus" role="button" tabindex="0"><dt>ボーナス加算</dt><dd id="fd-bonus">なし</dd></div>
+<div class="d-row" data-jump="h-option" role="button" tabindex="0"><dt>オプション</dt><dd id="fd-opts">ナビ</dd></div>
 </dl>
 <div class="includes">
 <div class="i-label">月々に含まれるもの</div>
 <div class="chips" id="fd-chips"></div>
 </div>
 <dl class="detail-cond">
-<div class="d-row"><dt>適用条件</dt><dd id="fd-cond">2WD ／ 月1,000km ／ 任意保険別</dd></div>
+<div class="d-row" data-jump="h-mileage" role="button" tabindex="0"><dt>適用条件</dt><dd id="fd-cond">2WD ／ 月1,000km ／ 任意保険別</dd></div>
 </dl>
 </div>
 </div>
@@ -1130,7 +1136,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v53-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v54-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -4357,6 +4363,22 @@ finalToggle.setAttribute("aria-expanded", open? "true": "false");
 finalToggle.firstChild.textContent = open? "価格詳細を閉じる ": "価格詳細を見る ";
 });
 
+/* 価格詳細の行タップ: 該当設定までスクロールして一瞬ハイライト */
+document.querySelectorAll('.d-row[data-jump]').forEach(function(row){
+  function jump(){
+    var target=document.getElementById(row.getAttribute('data-jump'));
+    if(!target) return;
+    var sec=target.closest('section')||target;
+    sec.scrollIntoView({behavior:'smooth',block:'center'});
+    sec.classList.remove('jump-flash');
+    void sec.offsetWidth;
+    sec.classList.add('jump-flash');
+    setTimeout(function(){ sec.classList.remove('jump-flash'); },1300);
+  }
+  row.addEventListener('click',jump);
+  row.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); jump(); }});
+});
+
 /* 金額アニメーション */
 var shown = monthly();
 var raf = null;
@@ -6539,6 +6561,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v53-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v54-static / 2026-12-26</div>
 </body>
 </html>
