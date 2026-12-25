@@ -1015,7 +1015,7 @@ LINEで相談
 <div class="catalog-sheet-head">
 <div class="grab" aria-hidden="true"></div>
 <div class="catalog-title-row">
-<h3 id="catalog-title">他の車も見る</h3>
+<h3 id="catalog-title">車種を選ぶ</h3>
 <button class="sheet-close" id="catalog-close" type="button" aria-label="一覧を閉じる">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 </button>
@@ -1109,7 +1109,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v43-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v44-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5412,6 +5412,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v43-static / 2026-12-25</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v44-static / 2026-12-25</div>
 </body>
 </html>
