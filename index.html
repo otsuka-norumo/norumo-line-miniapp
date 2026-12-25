@@ -739,6 +739,27 @@ box-shadow:0 1px 2px rgba(0,0,0,.12); word-break:break-word;
 }
 .talk .sent-note{ text-align:right; font-size:11.5px; font-weight:600; color:#2c3e55; margin-top:8px;}
 .bubble b{ color:var(--brand-dark);}
+/* LINE相談シート（Amazon型）：送る前に内容を短く見せる */
+.confirm-card{
+margin-top:18px; border:1px solid var(--line); border-radius:10px;
+padding:14px 16px 4px; text-align:left;
+}
+.confirm-top{
+display:flex; align-items:center; gap:14px;
+padding-bottom:12px; border-bottom:1px solid var(--line);
+}
+.confirm-top img{
+width:104px; height:auto; aspect-ratio:840/672;
+object-fit:contain; background:#fff; flex:none;
+}
+.confirm-car{ font-size:16px; font-weight:700; line-height:1.4;}
+.confirm-grade{ margin-top:2px; font-size:13px; color:var(--sub); line-height:1.45;}
+.confirm-card dl{ margin:0;}
+.confirm-card .d-row:last-child{ border-bottom:0;}
+.confirm-monthly{ font-size:17px; font-weight:700; font-variant-numeric:tabular-nums;}
+.confirm-note{ margin:10px 2px 0; font-size:13px; color:var(--sub); text-align:left;}
+.confirm-note:empty{ display:none;}
+.confirm-monthly small{ font-size:12px; font-weight:600; color:var(--sub);}
 .sheet .actions{ display:flex; gap:10px; margin-top:18px;}
 .btn-ghost{
 flex:1; min-height:52px; border-radius:6px; background:#fff;
@@ -831,7 +852,7 @@ html{ scroll-behavior:auto;}
 <div class="detail-panel" id="detail-panel">
 <dl style="margin:0">
 <div class="d-row"><dt>支払い回数</dt><dd id="d-count">84回（7年）</dd></div>
-<div class="d-row"><dt>支払総額の目安</dt><dd id="d-total">¥2,199,120</dd></div>
+<div class="d-row"><dt>支払総額の目安</dt><dd id="d-total">¥2,319,240</dd></div>
 <div class="d-row"><dt>頭金</dt><dd id="d-down">0円</dd></div>
 <div class="d-row"><dt>ボーナス加算</dt><dd id="d-bonus">なし</dd></div>
 <div class="d-row"><dt>オプション</dt><dd id="d-opts">ナビ</dd></div>
@@ -850,9 +871,10 @@ html{ scroll-behavior:auto;}
 <div class="summary" aria-live="polite">
 <div class="sum-row">
 <div class="sum-label" id="sum-label">月々コミコミ<span class="tax">概算・税込</span></div>
-<div class="sum-price" id="sum-price">月々 <span class="amount" id="amount">¥26,180</span></div>
+<div class="sum-price" id="sum-price">月々 <span class="amount" id="amount">¥27,610</span></div>
 </div>
 <div class="sum-bonus" id="sum-bonus"></div>
+<div class="sum-bonus" id="sum-note"></div>
 </div>
 
 <!-- グレード -->
@@ -921,7 +943,7 @@ html{ scroll-behavior:auto;}
 <div class="d-row consult-only-row"><dt>頭金</dt><dd id="f-down-amount"></dd></div>
 <div class="d-row consult-only-row"><dt>ボーナス加算</dt><dd id="f-bonus-amount"></dd></div>
 <div class="d-row consult-only-row"><dt>オプション</dt><dd id="f-opts-consult"></dd></div>
-<div class="d-row f-monthly"><dt id="f-monthly-label">月々概算</dt><dd id="f-monthly">¥26,180<small> /月（税込）</small></dd></div>
+<div class="d-row f-monthly"><dt id="f-monthly-label">月々概算</dt><dd id="f-monthly">¥27,610<small> /月（税込）</small></dd></div>
 <div class="d-row"><dt id="f-delivery-label">納期目安</dt><dd id="f-delivery">注文から1〜2か月</dd></div>
 </dl>
 <div class="final-detail-head">
@@ -933,7 +955,7 @@ html{ scroll-behavior:auto;}
 <div class="final-detail-panel" id="final-detail-panel">
 <dl>
 <div class="d-row"><dt>支払い回数</dt><dd id="fd-count">84回（7年）</dd></div>
-<div class="d-row"><dt>支払総額の目安</dt><dd id="fd-total">¥2,199,120</dd></div>
+<div class="d-row"><dt>支払総額の目安</dt><dd id="fd-total">¥2,319,240</dd></div>
 <div class="d-row"><dt>頭金</dt><dd id="fd-down">0円</dd></div>
 <div class="d-row"><dt>ボーナス加算</dt><dd id="fd-bonus">なし</dd></div>
 <div class="d-row"><dt>オプション</dt><dd id="fd-opts">ナビ</dd></div>
@@ -951,7 +973,7 @@ html{ scroll-behavior:auto;}
 </section>
 
 <div class="notes" id="notes">
-<p>※ 月額は概算・税込です（新車・任意保険別）。ジムニーは4WD、その他は2WD前提です。期間3年、月1,000km以外の走行距離、有料色、頭金・ボーナス加算・オプションの付け外しによる増減は概算です。正式な月額は正式見積でご確認ください。納期は目安です。</p>
+<p>※ 月額は概算・税込です（新車・任意保険別、2027年1月開始前提）。ジムニーは4WD・AT、その他は2WD前提です。期間3年、月2,000km、対応データが無いグレード・色は月額を表示せず、相談時に確認します。スペーシア／スペーシアカスタムは旧仕様の残価で試算しています。正式な月額は正式見積でご確認ください。納期は目安です。</p>
 </div>
 <div class="notes consult-notes">
 <p id="consult-note-text">※ ルーミーの写真は生成画像です。実際の車両とは細部が異なる場合があります。月々・納期・グレード・色は相談時に確認します。選んだ条件は「LINEで相談」「来店予約する」へ引き継がれます。</p>
@@ -961,7 +983,7 @@ html{ scroll-behavior:auto;}
 
 <div class="cta-bar">
 <div class="cta-price">
-<span class="cta-amount-wrap"><span class="cta-diff" id="cta-diff" aria-hidden="true"></span><span class="v" id="cta-amount">¥26,180<small> /月（概算）</small></span></span>
+<span class="cta-amount-wrap"><span class="cta-diff" id="cta-diff" aria-hidden="true"></span><span class="v" id="cta-amount">¥27,610<small> /月（概算）</small></span></span>
 </div>
 <div class="cta-row">
 <button class="cta-btn" id="cta-line" type="button">
@@ -977,16 +999,23 @@ LINEで相談
 <div class="sheet">
 <div class="grab" aria-hidden="true"></div>
 <h3 id="sheet-title">LINEで相談</h3>
-<p class="s-sub" id="sheet-sub">ボタンを押すと、この見積もり内容がトークに送られた状態で相談が始まります。</p>
+<p class="s-sub" id="sheet-sub">この内容を、ノルモ大塚店のLINEに送ります。</p>
 
-<div class="talk">
-<div class="who">
-<div class="avatar" aria-hidden="true">n</div>
-<div class="who-name">ノルモ大塚店</div>
+<div class="confirm-card">
+<div class="confirm-top">
+<img id="confirm-img" alt="" width="840" height="672" />
+<div>
+<div class="confirm-car" id="confirm-car"></div>
+<div class="confirm-grade" id="confirm-grade"></div>
 </div>
-<div class="bubble" id="bubble"></div>
-<div class="sent-note">送信済み</div>
 </div>
+<dl>
+<div class="d-row"><dt>色</dt><dd id="confirm-color"></dd></div>
+<div class="d-row"><dt>期間</dt><dd id="confirm-term"></dd></div>
+<div class="d-row"><dt>月々概算</dt><dd class="confirm-monthly" id="confirm-monthly"></dd></div>
+</dl>
+</div>
+<p class="confirm-note" id="confirm-note"></p>
 
 <div class="actions">
 <button class="btn-ghost" id="close" type="button">閉じる</button>
@@ -1109,7 +1138,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v45-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v46-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -3154,34 +3183,653 @@ function selectedOptionNames(opts){
 return OPTIONS.filter(function(o){ return opts[o.id];})
 .map(function(o){ return o.name;});
 }
-/* 概算計算：基準額（月1,000km）に走行距離の概算調整・有料色加算、
-   オプション外し・頭金・ボーナス加算の概算増減を反映 */
+/* ============ リース概算計算（v2計算モジュールから抽出） ============
+   元データはオリコの新車計算シートと商談アプリ本番データ（2026-12-25版 v2）。
+   この画面の6車種（スペーシア／N-BOX／タント／ハスラー／タフト／ジムニー）で
+   金額を出すのに必要な計算とデータだけを埋め込んでいる。残価表の全セルや
+   参照専用車種のデータは入れていない。
+   価格不明・対象外・条件不一致の場合は null を返し、画面では
+   「相談時に確認」と表示する（期間3年、月2,000km、対応データが無い
+   グレード・色など）。月額は monthlyGross、ボーナス月の支払額は
+   bonusMonthGross、支払総額（頭金込み）は totalGross。いずれも税込。
+   頭金は税込、ボーナス加算は税別・年2回として渡す。 */
+const ORICO_START_MONTHS = {"2026-12":3,"2027-01":2,"2027-02":1,"2027-03":12,"2027-04":11,"2027-05":10,"2027-06":9,"2027-07":8,"2027-08":7,"2027-09":6,"2027-10":5,"2027-11":4,"2027-12":3,"2028-01":2,"2028-02":1};
+const ORICO_GUARANTEE_RATES = { "60": 0.043809, "84": 0.061387 };
+const MODEL_MAKERS = {
+"スペーシア": "スズキ", "スペーシアカスタム": "スズキ",
+"N-BOX": "ホンダ", "N-BOXカスタム": "ホンダ", "N-BOX JOY": "ホンダ",
+"タント": "ダイハツ", "タントカスタム": "ダイハツ", "タントファンクロス": "ダイハツ",
+"ハスラー": "スズキ", "タフト": "ダイハツ", "ジムニー": "スズキ"
+};
+const GROUP_KEYS = ["nav", "camera", "dashcam", "etc", "coat", "mat"];
+const NO_OPTION = { "camera": "2", "etc": "2", "coat": "1" };
+/* 基準レコード：車種・グレード・期間・距離ごとの車両価格・残価。
+   選択装備の金額は optionsGross（過去見積の付属品合計）を外して加え直す。
+   登録費用・自動車税・自賠責・車検周期など全車共通の諸費用と、
+   メンテナンス料金（5年1,800円／7年2,100円・税別）は展開時に補う。 */
+const REFERENCE_RECORDS = [
+{"model":"スペーシアカスタム","grade":"HYBRID GS","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1801800,"optionsGross":264828,"vehicleAndOptionsGross":2066628,"residualNet":661000,"recycleDeposit":7100,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1373},
+{"model":"スペーシアカスタム","grade":"HYBRID XS","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1995400,"optionsGross":364830,"vehicleAndOptionsGross":2360230,"residualNet":774000,"recycleDeposit":7100,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1371},
+{"model":"N-BOX","grade":"N-BOX","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1768800,"optionsGross":290300,"vehicleAndOptionsGross":2059100,"residualNet":564000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":798},
+{"model":"スペーシアカスタム","grade":"HYBRID XS","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1995400,"optionsGross":386428,"vehicleAndOptionsGross":2381828,"residualNet":1035000,"recycleDeposit":7100,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1371},
+{"model":"ハスラー","grade":"HYBRID G","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1599400,"optionsGross":0,"vehicleAndOptionsGross":1599400,"residualNet":546000,"recycleDeposit":8480,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1395},
+{"model":"ハスラー","grade":"HYBRID X","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1758900,"optionsGross":0,"vehicleAndOptionsGross":1758900,"residualNet":634000,"recycleDeposit":8480,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1393},
+{"model":"ハスラー","grade":"HYBRID X","drive":"2WD","months":60,"mileageMonthly":1500,"vehicleGross":1758900,"optionsGross":0,"vehicleAndOptionsGross":1758900,"residualNet":908000,"recycleDeposit":8480,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1393},
+{"model":"スペーシア","grade":"HYBRID X","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1705000,"optionsGross":0,"vehicleAndOptionsGross":1705000,"residualNet":607000,"recycleDeposit":7100,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1363},
+{"model":"タフト","grade":"G","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1622500,"optionsGross":0,"vehicleAndOptionsGross":1622500,"residualNet":820000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1431},
+{"model":"ジムニー","grade":"XC","drive":"4WD","transmission":"AT","months":84,"mileageMonthly":1000,"vehicleGross":2160400,"optionsGross":0,"vehicleAndOptionsGross":2160400,"residualNet":1368000,"recycleDeposit":7740,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1345},
+{"model":"ジムニー","grade":"XC","drive":"4WD","transmission":"AT","months":60,"mileageMonthly":1000,"vehicleGross":2160400,"optionsGross":0,"vehicleAndOptionsGross":2160400,"residualNet":1653000,"recycleDeposit":7740,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1345},
+{"model":"ジムニー","grade":"XL","drive":"4WD","transmission":"AT","months":60,"mileageMonthly":1000,"vehicleGross":2046000,"optionsGross":0,"vehicleAndOptionsGross":2046000,"residualNet":1541000,"recycleDeposit":7740,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1347},
+{"model":"ハスラー","grade":"タフワイルド","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1835900,"optionsGross":0,"vehicleAndOptionsGross":1835900,"residualNet":1013000,"recycleDeposit":8480,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1399},
+{"model":"ハスラー","grade":"HYBRID X","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1758900,"optionsGross":0,"vehicleAndOptionsGross":1758900,"residualNet":956000,"recycleDeposit":8480,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1393},
+{"model":"スペーシア","grade":"HYBRID X","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1705000,"optionsGross":0,"vehicleAndOptionsGross":1705000,"residualNet":830000,"recycleDeposit":7100,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1363},
+{"model":"タフト","grade":"X","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1435500,"optionsGross":0,"vehicleAndOptionsGross":1435500,"residualNet":691000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1433},
+{"model":"ハスラー","grade":"HYBRID G","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1599400,"optionsGross":0,"vehicleAndOptionsGross":1599400,"residualNet":837000,"recycleDeposit":8480,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1395},
+{"model":"ハスラー","grade":"HYBRID Xターボ","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1837000,"optionsGross":0,"vehicleAndOptionsGross":1837000,"residualNet":1013000,"recycleDeposit":8480,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1391},
+{"model":"ハスラー","grade":"HYBRID Xターボ","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1837000,"optionsGross":0,"vehicleAndOptionsGross":1837000,"residualNet":679000,"recycleDeposit":8480,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1391},
+{"model":"ハスラー","grade":"タフワイルド","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1835900,"optionsGross":0,"vehicleAndOptionsGross":1835900,"residualNet":679000,"recycleDeposit":8480,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1399},
+{"model":"スペーシア","grade":"HYBRID G","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1530100,"optionsGross":0,"vehicleAndOptionsGross":1530100,"residualNet":710000,"recycleDeposit":7100,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1367},
+{"model":"スペーシア","grade":"HYBRID G","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1530100,"optionsGross":0,"vehicleAndOptionsGross":1530100,"residualNet":510000,"recycleDeposit":7100,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1367},
+{"model":"スペーシアカスタム","grade":"HYBRID GS","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1801800,"optionsGross":0,"vehicleAndOptionsGross":1801800,"residualNet":897000,"recycleDeposit":7100,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1373},
+{"model":"スペーシアカスタム","grade":"HYBRID XSターボ","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":2073500,"optionsGross":0,"vehicleAndOptionsGross":2073500,"residualNet":1091000,"recycleDeposit":7100,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1369},
+{"model":"スペーシアカスタム","grade":"HYBRID XSターボ","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":2073500,"optionsGross":0,"vehicleAndOptionsGross":2073500,"residualNet":819000,"recycleDeposit":7100,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1369},
+{"model":"タフト","grade":"G","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1622500,"optionsGross":0,"vehicleAndOptionsGross":1622500,"residualNet":531000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1431},
+{"model":"ジムニー","grade":"XL","drive":"4WD","transmission":"AT","months":84,"mileageMonthly":1000,"vehicleGross":2046000,"optionsGross":0,"vehicleAndOptionsGross":2046000,"residualNet":1274000,"recycleDeposit":7740,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1347},
+{"model":"タフト","grade":"X","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1435500,"optionsGross":0,"vehicleAndOptionsGross":1435500,"residualNet":435000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1433},
+{"model":"N-BOXカスタム","grade":"CUSTOM","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1994300,"optionsGross":0,"vehicleAndOptionsGross":1994300,"residualNet":685000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":820},
+{"model":"タフト","grade":"Xターボ","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1529000,"optionsGross":0,"vehicleAndOptionsGross":1529000,"residualNet":756000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1432},
+{"model":"タフト","grade":"Xターボ","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1529000,"optionsGross":0,"vehicleAndOptionsGross":1529000,"residualNet":482000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1432},
+{"model":"タフト","grade":"Gターボ","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1705000,"optionsGross":0,"vehicleAndOptionsGross":1705000,"residualNet":878000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1430},
+{"model":"タフト","grade":"Gターボ","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1705000,"optionsGross":0,"vehicleAndOptionsGross":1705000,"residualNet":575000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1430},
+{"model":"タフト","grade":"G“ラギッド ベンチャー”","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1705000,"optionsGross":0,"vehicleAndOptionsGross":1705000,"residualNet":878000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1440},
+{"model":"タフト","grade":"G“ラギッド ベンチャー”","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1705000,"optionsGross":0,"vehicleAndOptionsGross":1705000,"residualNet":575000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1440},
+{"model":"タフト","grade":"Gターボ“ラギッド ベンチャー”","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1787500,"optionsGross":0,"vehicleAndOptionsGross":1787500,"residualNet":937000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1438},
+{"model":"タフト","grade":"Gターボ“ラギッド ベンチャー”","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1787500,"optionsGross":0,"vehicleAndOptionsGross":1787500,"residualNet":619000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1438},
+{"model":"タフト","grade":"G“アクティブモード”","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1721500,"optionsGross":0,"vehicleAndOptionsGross":1721500,"residualNet":890000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1444},
+{"model":"タフト","grade":"G“アクティブモード”","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1721500,"optionsGross":0,"vehicleAndOptionsGross":1721500,"residualNet":583000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1444},
+{"model":"タフト","grade":"Gターボ“アクティブモード”","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1804000,"optionsGross":0,"vehicleAndOptionsGross":1804000,"residualNet":949000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1442},
+{"model":"タフト","grade":"Gターボ“アクティブモード”","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1804000,"optionsGross":0,"vehicleAndOptionsGross":1804000,"residualNet":628000,"recycleDeposit":8720,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1442},
+{"model":"ジムニー","grade":"XG","drive":"4WD","transmission":"AT","months":60,"mileageMonthly":1000,"vehicleGross":1918400,"optionsGross":0,"vehicleAndOptionsGross":1918400,"residualNet":1421000,"recycleDeposit":7740,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1349},
+{"model":"ジムニー","grade":"XG","drive":"4WD","transmission":"AT","months":84,"mileageMonthly":1000,"vehicleGross":1918400,"optionsGross":0,"vehicleAndOptionsGross":1918400,"residualNet":1170000,"recycleDeposit":7740,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1349},
+{"model":"N-BOX","grade":"N-BOX","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1768800,"optionsGross":0,"vehicleAndOptionsGross":1768800,"residualNet":795000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":798},
+{"model":"N-BOX","grade":"ファッションスタイル","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1867800,"optionsGross":0,"vehicleAndOptionsGross":1867800,"residualNet":860000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":800},
+{"model":"N-BOX","grade":"ファッションスタイル","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1867800,"optionsGross":0,"vehicleAndOptionsGross":1867800,"residualNet":616000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":800},
+{"model":"N-BOXカスタム","grade":"CUSTOM","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1994300,"optionsGross":0,"vehicleAndOptionsGross":1994300,"residualNet":946000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":820},
+{"model":"N-BOXカスタム","grade":"N-BOX CUSTOM ターボ","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":2436500,"optionsGross":0,"vehicleAndOptionsGross":2436500,"residualNet":1255000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":822},
+{"model":"N-BOXカスタム","grade":"N-BOX CUSTOM ターボ","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":2436500,"optionsGross":0,"vehicleAndOptionsGross":2436500,"residualNet":936000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":822},
+{"model":"N-BOXカスタム","grade":"コーディネートスタイル","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":2481600,"optionsGross":0,"vehicleAndOptionsGross":2481600,"residualNet":1288000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":824},
+{"model":"N-BOXカスタム","grade":"コーディネートスタイル","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":2481600,"optionsGross":0,"vehicleAndOptionsGross":2481600,"residualNet":963000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":824},
+{"model":"N-BOXカスタム","grade":"ターボ コーディネートスタイル","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":2598200,"optionsGross":0,"vehicleAndOptionsGross":2598200,"residualNet":1372000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":826},
+{"model":"N-BOXカスタム","grade":"ターボ コーディネートスタイル","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":2598200,"optionsGross":0,"vehicleAndOptionsGross":2598200,"residualNet":1032000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":826},
+{"model":"N-BOX JOY","grade":"N-BOX JOY","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1981100,"optionsGross":0,"vehicleAndOptionsGross":1981100,"residualNet":938000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":804},
+{"model":"N-BOX JOY","grade":"N-BOX JOY","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1981100,"optionsGross":0,"vehicleAndOptionsGross":1981100,"residualNet":677000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":804},
+{"model":"N-BOX JOY","grade":"N-BOX JOY ターボ","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":2456300,"optionsGross":0,"vehicleAndOptionsGross":2456300,"residualNet":1270000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":806},
+{"model":"N-BOX JOY","grade":"N-BOX JOY ターボ","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":2456300,"optionsGross":0,"vehicleAndOptionsGross":2456300,"residualNet":946000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":806},
+{"model":"N-BOX JOY","grade":"BLACK STYLE","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":2385900,"optionsGross":0,"vehicleAndOptionsGross":2385900,"residualNet":1218000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":812},
+{"model":"N-BOX JOY","grade":"BLACK STYLE","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":2385900,"optionsGross":0,"vehicleAndOptionsGross":2385900,"residualNet":906000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":812},
+{"model":"N-BOX JOY","grade":"ターボ BLACK STYLE","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":2592700,"optionsGross":0,"vehicleAndOptionsGross":2592700,"residualNet":1369000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":814},
+{"model":"N-BOX JOY","grade":"ターボ BLACK STYLE","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":2592700,"optionsGross":0,"vehicleAndOptionsGross":2592700,"residualNet":1030000,"recycleDeposit":14070,"initialWeightTax":9900,"renewalWeightTax":6600,"factoryNavEtc":true,"residualRow":814},
+{"model":"タント","grade":"X","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1628000,"optionsGross":0,"vehicleAndOptionsGross":1628000,"residualNet":688000,"recycleDeposit":9150,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1451},
+{"model":"タント","grade":"X","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1628000,"optionsGross":0,"vehicleAndOptionsGross":1628000,"residualNet":466000,"recycleDeposit":9150,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1451},
+{"model":"タント","grade":"Xターボ","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1793000,"optionsGross":0,"vehicleAndOptionsGross":1793000,"residualNet":793000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1450},
+{"model":"タント","grade":"Xターボ","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1793000,"optionsGross":0,"vehicleAndOptionsGross":1793000,"residualNet":549000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1450},
+{"model":"タント","grade":"X デイリーツール","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1661000,"optionsGross":0,"vehicleAndOptionsGross":1661000,"residualNet":709000,"recycleDeposit":9150,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1457},
+{"model":"タント","grade":"X デイリーツール","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1661000,"optionsGross":0,"vehicleAndOptionsGross":1661000,"residualNet":483000,"recycleDeposit":9150,"initialWeightTax":7500,"renewalWeightTax":5000,"residualRow":1457},
+{"model":"タント","grade":"Xターボ デイリーツール","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1826000,"optionsGross":0,"vehicleAndOptionsGross":1826000,"residualNet":815000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1456},
+{"model":"タント","grade":"Xターボ デイリーツール","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1826000,"optionsGross":0,"vehicleAndOptionsGross":1826000,"residualNet":566000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1456},
+{"model":"タントカスタム","grade":"カスタム X","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1881000,"optionsGross":0,"vehicleAndOptionsGross":1881000,"residualNet":849000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1447},
+{"model":"タントカスタム","grade":"カスタム X","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1881000,"optionsGross":0,"vehicleAndOptionsGross":1881000,"residualNet":595000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1447},
+{"model":"タントカスタム","grade":"カスタム RS","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":2024000,"optionsGross":0,"vehicleAndOptionsGross":2024000,"residualNet":945000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1446},
+{"model":"タントカスタム","grade":"カスタム RS","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":2024000,"optionsGross":0,"vehicleAndOptionsGross":2024000,"residualNet":669000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1446},
+{"model":"タントファンクロス","grade":"ファンクロス","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1820500,"optionsGross":0,"vehicleAndOptionsGross":1820500,"residualNet":810000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1461},
+{"model":"タントファンクロス","grade":"ファンクロス","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1820500,"optionsGross":0,"vehicleAndOptionsGross":1820500,"residualNet":562000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1461},
+{"model":"タントファンクロス","grade":"ファンクロスターボ","drive":"2WD","months":60,"mileageMonthly":1000,"vehicleGross":1963500,"optionsGross":0,"vehicleAndOptionsGross":1963500,"residualNet":904000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1460},
+{"model":"タントファンクロス","grade":"ファンクロスターボ","drive":"2WD","months":84,"mileageMonthly":1000,"vehicleGross":1963500,"optionsGross":0,"vehicleAndOptionsGross":1963500,"residualNet":637000,"recycleDeposit":9150,"initialWeightTax":9900,"renewalWeightTax":6600,"residualRow":1460}
+].map(r => ({
+  residualVerified: true, referenceKind: 'orico', light: true,
+  registrationGross: 45000, registrationExempt: 2660,
+  managementFee: 130, fundFeeGross: 290, annualTax: 10800,
+  firstInspection: 36, inspectionInterval: 24,
+  initialInsurance: 25330, renewalInsurance: 18660,
+  maintenanceMonthlyNet: r.months === 60 ? 1800 : 2100,
+  ...r
+}));
+/* 装備価格（税込）：画面で選べるナビ・カメラ・ドラレコ・ETC・マット／
+   バイザー・通常ナンバー分だけ。 */
+const OPTION_PRICES = {
+ "commonPrices": [
+  {
+   "id": "nav-standard-aftermarket",
+   "gross": 119999,
+   "estimateAllowed": true
+  },
+  {
+   "id": "rear-camera",
+   "gross": 28000,
+   "estimateAllowed": true
+  },
+  {
+   "id": "dashcam-front-rear",
+   "gross": 55000,
+   "estimateAllowed": true
+  },
+  {
+   "id": "etc-1",
+   "gross": 19999,
+   "estimateAllowed": true
+  },
+  {
+   "id": "plate-request",
+   "gross": 15299,
+   "estimateAllowed": true
+  }
+ ],
+ "modelPrices": [
+  {
+   "id": "nbox-8-nav",
+   "models": [
+    "N-BOX",
+    "N-BOXカスタム",
+    "N-BOX JOY"
+   ],
+   "gross": 168300,
+   "estimateAllowed": true
+  }
+ ],
+ "matsAndVisors": [
+  {
+   "models": [
+    "スペーシア",
+    "スペーシアカスタム"
+   ],
+   "matGross": 26180,
+   "visorGross": 20350
+  },
+  {
+   "models": [
+    "N-BOX",
+    "N-BOXカスタム",
+    "N-BOX JOY"
+   ],
+   "matGross": 30800,
+   "visorGross": 22000
+  },
+  {
+   "models": [
+    "ジムニー"
+   ],
+   "matGross": 22770,
+   "visorGross": 10890
+  },
+  {
+   "models": [
+    "ハスラー"
+   ],
+   "matGross": 26180,
+   "visorGross": 12650
+  },
+  {
+   "models": [
+    "タフト"
+   ],
+   "matGross": 27940,
+   "visorGross": 21230
+  },
+  {
+   "models": [
+    "タントファンクロス"
+   ],
+   "matGross": 29040,
+   "visorGross": 22330
+  },
+  {
+   "models": [
+    "タント"
+   ],
+   "matGross": 29040,
+   "visorGross": 22330
+  },
+  {
+   "models": [
+    "タントカスタム"
+   ],
+   "matGross": 29040,
+   "visorGross": 22330
+  }
+ ]
+};
+/* 距離別の残価（税別）：基準レコードが参照する行の、5年・7年×
+   月500・1,000・1,500kmのセルだけ。 */
+const RESIDUAL_TABLE = [
+{"row":798,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":877000,"1000":795000,"1500":749000},"84":{"500":646000,"1000":564000,"1500":514000}}},
+{"row":800,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":947000,"1000":860000,"1500":811000},"84":{"500":702000,"1000":616000,"1500":563000}}},
+{"row":804,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1028000,"1000":938000,"1500":884000},"84":{"500":769000,"1000":677000,"1500":621000}}},
+{"row":806,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1382000,"1000":1270000,"1500":1203000},"84":{"500":1060000,"1000":946000,"1500":877000}}},
+{"row":812,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1329000,"1000":1218000,"1500":1156000},"84":{"500":1015000,"1000":906000,"1500":839000}}},
+{"row":814,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1487000,"1000":1369000,"1500":1298000},"84":{"500":1147000,"1000":1030000,"1500":954000}}},
+{"row":820,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1038000,"1000":946000,"1500":891000},"84":{"500":775000,"1000":685000,"1500":629000}}},
+{"row":822,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1366000,"1000":1255000,"1500":1189000},"84":{"500":1047000,"1000":936000,"1500":866000}}},
+{"row":824,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1400000,"1000":1288000,"1500":1220000},"84":{"500":1076000,"1000":963000,"1500":893000}}},
+{"row":826,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1492000,"1000":1372000,"1500":1303000},"84":{"500":1152000,"1000":1032000,"1500":958000}}},
+{"row":1345,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1751000,"1000":1653000,"1500":1594000},"84":{"500":1469000,"1000":1368000,"1500":1308000}}},
+{"row":1347,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1636000,"1000":1541000,"1500":1488000},"84":{"500":1368000,"1000":1274000,"1500":1216000}}},
+{"row":1349,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1510000,"1000":1421000,"1500":1370000},"84":{"500":1257000,"1000":1170000,"1500":1116000}}},
+{"row":1363,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":908000,"1000":830000,"1500":784000},"84":{"500":685000,"1000":607000,"1500":558000}}},
+{"row":1367,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":781000,"1000":710000,"1500":670000},"84":{"500":581000,"1000":510000,"1500":467000}}},
+{"row":1369,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1187000,"1000":1091000,"1500":1036000},"84":{"500":916000,"1000":819000,"1500":761000}}},
+{"row":1371,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1126000,"1000":1035000,"1500":981000},"84":{"500":865000,"1000":774000,"1500":716000}}},
+{"row":1373,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":981000,"1000":897000,"1500":850000},"84":{"500":743000,"1000":661000,"1500":610000}}},
+{"row":1391,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1098000,"1000":1013000,"1500":965000},"84":{"500":764000,"1000":679000,"1500":627000}}},
+{"row":1393,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1036000,"1000":956000,"1500":908000},"84":{"500":716000,"1000":634000,"1500":585000}}},
+{"row":1395,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":911000,"1000":837000,"1500":795000},"84":{"500":620000,"1000":546000,"1500":501000}}},
+{"row":1399,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1098000,"1000":1013000,"1500":964000},"84":{"500":764000,"1000":679000,"1500":627000}}},
+{"row":1430,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":948000,"1000":878000,"1500":838000},"84":{"500":644000,"1000":575000,"1500":531000}}},
+{"row":1431,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":887000,"1000":820000,"1500":781000},"84":{"500":597000,"1000":531000,"1500":489000}}},
+{"row":1432,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":818000,"1000":756000,"1500":718000},"84":{"500":546000,"1000":482000,"1500":443000}}},
+{"row":1433,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":751000,"1000":691000,"1500":657000},"84":{"500":494000,"1000":435000,"1500":399000}}},
+{"row":1438,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1012000,"1000":937000,"1500":895000},"84":{"500":692000,"1000":619000,"1500":573000}}},
+{"row":1440,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":948000,"1000":878000,"1500":838000},"84":{"500":644000,"1000":575000,"1500":531000}}},
+{"row":1442,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1025000,"1000":949000,"1500":906000},"84":{"500":701000,"1000":628000,"1500":582000}}},
+{"row":1444,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":962000,"1000":890000,"1500":849000},"84":{"500":654000,"1000":583000,"1500":539000}}},
+{"row":1446,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":1037000,"1000":945000,"1500":890000},"84":{"500":763000,"1000":669000,"1500":612000}}},
+{"row":1447,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":937000,"1000":849000,"1500":800000},"84":{"500":680000,"1000":595000,"1500":540000}}},
+{"row":1450,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":875000,"1000":793000,"1500":744000},"84":{"500":630000,"1000":549000,"1500":498000}}},
+{"row":1451,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":763000,"1000":688000,"1500":645000},"84":{"500":541000,"1000":466000,"1500":420000}}},
+{"row":1456,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":898000,"1000":815000,"1500":765000},"84":{"500":649000,"1000":566000,"1500":514000}}},
+{"row":1457,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":785000,"1000":709000,"1500":664000},"84":{"500":558000,"1000":483000,"1500":436000}}},
+{"row":1460,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":996000,"1000":904000,"1500":853000},"84":{"500":728000,"1000":637000,"1500":581000}}},
+{"row":1461,"bodyType":"軽乗用車","appQuoteAvailable":true,"residualNet":{"60":{"500":895000,"1000":810000,"1500":762000},"84":{"500":647000,"1000":562000,"1500":511000}}}
+];
+/* メンテナンス料金（税別月額）：軽乗用車は3年分が未確認のため、
+   3年は金額が出ない。 */
+const MAINTENANCE_NET_BY_TYPE = { "軽乗用車": { "60": 1800, "84": 2100 } };
+
+function yen(value, name) {
+  if (!Number.isSafeInteger(value) || value < 0) throw new RangeError(name + "は0以上の整数（円）で指定してください");
+  return value;
+}
+
+function defaultStartMonth() {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  return next.getFullYear() + '-' + String(next.getMonth() + 1).padStart(2, '0');
+}
+
+function calculateLeaseEstimate({
+  months, vehicleAndOptionsGross, registrationGross, registrationExempt,
+  recycleDeposit, managementFee, fundFeeGross, annualTax, initialWeightTax, renewalWeightTax,
+  initialInsurance, renewalInsurance, firstInspection, inspectionInterval, light,
+  startMonth = defaultStartMonth(), upfrontGross = 0, bonusNet = 0, residualNet,
+  maintenanceMonthlyNet, brokerageMonthlyNet = 2000
+}) {
+  const rate = ORICO_GUARANTEE_RATES[months];
+  const firstTaxMonth = ORICO_START_MONTHS[startMonth];
+  if (!rate || !firstTaxMonth) throw new RangeError('開始年月または期間が試算表の対象外です');
+  const amounts = [vehicleAndOptionsGross, registrationGross, registrationExempt, recycleDeposit,
+    managementFee, fundFeeGross, annualTax, initialWeightTax, renewalWeightTax, initialInsurance,
+    renewalInsurance, upfrontGross, bonusNet, residualNet, maintenanceMonthlyNet, brokerageMonthlyNet];
+  for (const amount of amounts) yen(amount, '試算金額');
+  if (bonusNet > 0 && bonusNet < 5000) throw new RangeError('ボーナス加算は税別5,000円以上です');
+  if (![12,24,36].includes(firstInspection) || ![12,24].includes(inspectionInterval)) {
+    throw new RangeError('車検周期を確認してください');
+  }
+
+  // 軽は翌年度から全額、登録車は開始年度と最終年度を月割り。
+  const present = (amount, elapsed) => amount / (1 + 0.0188 / 12) ** elapsed;
+  let taxPV = light ? 0 : Math.floor(annualTax / 12 * firstTaxMonth / 100) * 100;
+  for (let year = 0; year < months / 12; year++) {
+    const fraction = !light && year === months / 12 - 1 ? (12 - firstTaxMonth) / 12 : 1;
+    taxPV += present(annualTax, firstTaxMonth + 12 * year) * fraction;
+  }
+  let weightPV = initialWeightTax;
+  let insurancePV = initialInsurance;
+  // 緊急用ExcelのC22は軽貨物で1.5回・2.5回となる。満了前に来る車検をすべて計上する。
+  for (let elapsed = firstInspection; elapsed < months; elapsed += inspectionInterval) {
+    weightPV += present(renewalWeightTax, elapsed);
+    insurancePV += present(renewalInsurance, elapsed + 1);
+  }
+
+  const deposit = recycleDeposit + managementFee;
+  const upfrontNet = upfrontGross / 1.1;
+  const residualGuarantee = residualNet * 0.0027 * months / 12;
+  const principalNet = vehicleAndOptionsGross / 1.1 + registrationGross / 1.1 + registrationExempt
+    + deposit + fundFeeGross / 1.1 + brokerageMonthlyNet * months + 17800 + residualGuarantee
+    + taxPV + weightPV + insurancePV - upfrontNet;
+  const monthlyRate = 0.032 / 12;
+  const discount = (1 + monthlyRate) ** -months;
+  const financedMonthlyNet = (principalNet - (residualNet + deposit) * discount) * monthlyRate / (1 - discount);
+  const base = financedMonthlyNet + 200 + maintenanceMonthlyNet;
+  const guaranteeMonthlyNet = base * 1.1 * rate;
+  const rawNetMonthly = base + guaranteeMonthlyNet;
+  const regularNet = Math.ceil(rawNetMonthly / 100) * 100;
+  const bonusPaymentCount = bonusNet ? months / 6 : 0;
+  const redistributed = (regularNet * months - bonusNet * bonusPaymentCount) / months;
+  const monthlyNet = Math.ceil(redistributed / 100) * 100;
+  const bonusMonthNet = bonusNet ? Math.floor((redistributed + bonusNet) / 100) * 100 : 0;
+  if (monthlyNet <= 0 || financedMonthlyNet < 0) throw new RangeError('頭金またはボーナス加算が過大です');
+  const monthlyGross = monthlyNet * 11 / 10;
+  const bonusMonthGross = bonusMonthNet * 11 / 10;
+  const totalMonthlyPaymentsGross = monthlyGross * (months - bonusPaymentCount) + bonusMonthGross * bonusPaymentCount;
+  return {months, residualNet, startMonth, principalNet, financedMonthlyNet, guaranteeMonthlyNet,
+    maintenanceMonthlyNet, brokerageMonthlyNet, upfrontNet, rawNetMonthly, monthlyNet, monthlyGross,
+    bonusNet, bonusGross: Math.round(bonusNet * 1.1), bonusPaymentCount, bonusMonthNet, bonusMonthGross,
+    totalMonthlyPaymentsGross, totalGross: totalMonthlyPaymentsGross + upfrontGross,
+    label: '概算（税込・月額）', official: false};
+}
+
+function adjustOptions(quote, changeGross) {
+  return {...quote, vehicleAndOptionsGross: yen(quote.vehicleAndOptionsGross + changeGross, '車両・付属品合計')};
+}
+
+const normalize = value => String(value ?? '').normalize('NFKC').toUpperCase().replace(/[\s‐‑‒–—―−-]/g, '');
+
+function gradeMatches(record, grade) {
+  const expected = normalize(record.grade);
+  const actual = normalize(grade);
+  if (!actual) return false;
+  if (expected === actual) return true;
+  if (record.model === 'タントカスタム' && expected === 'カスタム' + actual) return true;
+  if (expected.startsWith('HYBRID') && actual === expected.slice(6)) return true;
+  if (record.model === 'N-BOXカスタム' && expected === 'CUSTOM' && ['NBOXCUSTOM', 'カスタム', 'CUSTOMFF', 'NBOXCUSTOMFF'].includes(actual)) return true;
+  if (record.model === 'N-BOX' && expected === 'NBOX' && actual === 'NBOXFF') return true;
+  return false;
+}
+
+function parseYen(key, state) {
+  const selected = String(state[key] ?? '').normalize('NFKC').replace(/[,\s]/g, '');
+  if (selected === 'その他') {
+    const raw = String(state[key + 'Other'] ?? '').normalize('NFKC').replace(/[,\s]/g, '');
+    return /^\d+$/.test(raw) ? Number(raw) : null;
+  }
+  const match = selected.match(/^(\d+)(万)?円$/);
+  return match ? Number(match[1]) * (match[2] ? 10000 : 1) : null;
+}
+
+/* 色名から有料色の加算額（税込）を判定する。価格が確認できない色は
+   null になり、月額は「相談時に確認」になる。 */
+function colorGross(state, reference) {
+  const c = normalize(state.color), model = reference.model, grade = normalize(reference.grade);
+  if (!c || /未定|不明|その他|特別色|有料色|おまかせ/.test(c)) return null;
+  const two = /2トーン|ツートーン|2TONE/.test(c), white = /白|ホワイト|ZVR|W25/.test(c), silver = /シルバー|銀|ZVC/.test(c);
+  if (model === 'ハスラー') { if (two) return /タフワイルド/.test(grade) ? null : 49500; if (white) return 27500; }
+  if (model === 'スペーシア') { if (two) return 60500; if (white) return 27500; }
+  if (model === 'スペーシアカスタム') { if (two) return white || silver ? 88000 : 60500; if (white || silver) return 27500; }
+  if (model === 'ジムニー') { if (two) return grade === 'XC' ? (/トップ/.test(c) ? 77000 : 49500) : null; if (white) return grade === 'XC' ? 27500 : 0; }
+  if (model === 'タフト') { if (two) return null; if (white || /コンパーノレッド|レーザーブルークリスタルシャイン|R75|B82/.test(c)) return 22000; if (/^(赤|レッド|青|ブルー)$/.test(c)) return null; }
+  if (['N-BOX', 'N-BOXカスタム', 'N-BOX JOY'].includes(model)) { const roof = two || /[&＆]ブラック/.test(c); if (roof) { if (model === 'N-BOX JOY') return 82500; if (/ファッション|コーディネート/.test(grade)) return 60500; return null; } if (white) return /サンライト/.test(c) ? null : (/コーディネート/.test(grade) ? 22000 : 33000); if (/プレミアム|特別/.test(c)) return null; }
+  if (['タント', 'タントカスタム', 'タントファンクロス'].includes(model)) {
+    if (two || /[×X].*メタリック/.test(c) && /ブラック/.test(c)) return 55000;
+    if (/ホワイトパール|レーザーブルー|クールバイオレット|プラムブラウン|W25|B82|P19|R59/.test(c)) return 22000;
+    if (/黒|ブラック|シルバー|グレー|アイスグリーン|ベージュ|レイクブルー|フォレストカーキ|ファイアークォーツ|^ホワイト$|標準色/.test(c)) return 0;
+    return null;
+  }
+  if (two) return null;
+  if (/黒|ブラック|グレー|灰|シルバー|銀|ベージュ|アイボリー|カーキ|グリーン|緑|青|ブルー|赤|レッド|茶|ブラウン|黄|イエロー|オレンジ|ピンク|パープル|紫|標準色/.test(c)) return 0;
+  return null;
+}
+
+function selectEstimateReference(state, records) {
+  if (!state || !String(state.car ?? '').startsWith('軽自動車') || !state.color?.trim()) return null;
+  if (!Array.isArray(state.term) || state.term.length !== 1) return null;
+  const term = String(state.term[0]).normalize('NFKC');
+  if (!/^[57]年$/.test(term)) return null;
+  const months = Number(term[0]) * 12;
+  const distance = String(state.mileage ?? '').normalize('NFKC').replace(/[,\s]/g, '');
+  if (!/^\d+km$/i.test(distance)) return null;
+  const mileageMonthly = Number.parseInt(distance, 10);
+  const head = parseYen('down', state), bonus = parseYen('bonus', state);
+  if (!Number.isSafeInteger(head) || head < 0 || !Number.isSafeInteger(bonus) || bonus < 0) return null;
+  let rows = records.filter(r =>
+    r.referenceKind === 'orico' && r.residualVerified &&
+    (r.model !== 'ジムニー' || String(state.transmission || '').startsWith(r.transmission)) &&
+    MODEL_MAKERS[r.model] === state.maker && normalize(r.model) === normalize(state.carName) &&
+    gradeMatches(r, state.gradeName) && normalize(r.drive) === normalize(state.drive) &&
+    r.months === months && r.mileageMonthly === mileageMonthly &&
+    [r.optionsGross, r.vehicleAndOptionsGross, r.residualNet, r.maintenanceMonthlyNet].every(Number.isSafeInteger));
+  if (rows.length !== 1) return null;
+  const paint = colorGross(state, rows[0]);
+  if (paint === null) return null;
+  /* グレードと明らかに矛盾するエンジンを選んだ場合は表示しない */
+  if (rows[0].model !== 'ジムニー' && /ターボ/.test(String(state.engine)) && !/ターボ|TURBO/i.test(rows[0].grade)) return null;
+  /* 既存の税込付属品合計を除き、選択された色を反映する */
+  let base = adjustOptions(rows[0], -rows[0].optionsGross + paint);
+  /* スペーシア系は現行仕様の本体価格に置き換え、残価は旧仕様の実績を使う。
+     その場合は previousSpecification が true になり、画面に明示する。 */
+  const currentPrices = {'スペーシア': {'HYBRIDG': 1557600, 'HYBRIDGリミテッド': 1612600, 'HYBRIDX': 1741300, 'HYBRIDXアップグレードパッケージ': 1856800}, 'スペーシアカスタム': {'HYBRIDGS': 1839200, 'HYBRIDXS': 2037200, 'HYBRIDXSターボ': 2131800}};
+  const current = currentPrices[base.model]?.[normalize(state.gradeName)];
+  if (current && current !== base.vehicleGross) {
+    base = adjustOptions(base, current - base.vehicleGross);
+    base = {...base, vehicleGross: current, grade: state.gradeName, residualVerified: false, referenceKind: 'prior-spec'};
+  }
+  return { ...base, colorGross: paint, upfrontNet: undefined, upfrontGross: head, bonusNet: bonus };
+}
+
+/* 画面で選べる装備だけの価格判定。OFFはキーを省略して渡す
+   （nav:'0' は純正ナビの意味になるため使わない）。 */
+function equipmentGross(state, reference, prices, group, value) {
+  if (reference.factoryNavEtc && ['nav', 'etc'].includes(group)) return 0;
+  if (value === undefined || value === null || value === '' || NO_OPTION[group] === String(value)) return 0;
+  const v = String(value);
+  const common = id => {
+    const found = prices.commonPrices.find(p => p.id === id && p.estimateAllowed === true);
+    return found && Number.isSafeInteger(found.gross) ? found.gross : null;
+  };
+  const modelPrice = id => {
+    const found = prices.modelPrices.find(p => p.id === id && p.estimateAllowed === true && p.models.includes(reference.model));
+    return found && Number.isSafeInteger(found.gross) ? found.gross : null;
+  };
+  if (group === 'nav') {
+    if (v === '1') return state.maker === 'ホンダ' ? modelPrice('nbox-8-nav') : ['スズキ', 'ダイハツ'].includes(state.maker) ? common('nav-standard-aftermarket') : null;
+    return null;
+  }
+  if (group === 'camera') return v === '1' ? common('rear-camera') : null;
+  if (group === 'dashcam') return v === '1' ? common('dashcam-front-rear') : null;
+  if (group === 'etc') return v === '1' ? common('etc-1') : null;
+  if (group === 'mat') {
+    const row = prices.matsAndVisors.find(r => r.models.includes(reference.model));
+    if (!row || !Number.isSafeInteger(row.matGross)) return null;
+    if (v === '0' && Number.isSafeInteger(row.visorGross)) return row.matGross + row.visorGross;
+    if (v === '1') return row.matGross;
+    return null;
+  }
+  if (group === 'plate') {
+    const name = v.split('|')[0];
+    if (name === '希望ナンバーなし') return 0;
+    if (name === '通常ナンバー') return common('plate-request');
+    return null;
+  }
+  return null;
+}
+
+function estimateForApp(state, records, prices, reference = selectEstimateReference(state, records)) {
+  if (!reference) return null;
+  try {
+    let total = 0;
+    const opts = state.options || {};
+    if (Object.keys(opts).some(k => !GROUP_KEYS.includes(k))) return null;
+    for (const group of GROUP_KEYS) {
+      const gross = equipmentGross(state, reference, prices, group, opts[group]);
+      if (gross === null) return null;
+      total += gross;
+    }
+    const plate = equipmentGross(state, reference, prices, 'plate', state.plate);
+    if (plate === null) return null;
+    return calculateLeaseEstimate({...adjustOptions(reference, total + plate), startMonth: state.leaseStartMonth || defaultStartMonth()});
+  } catch { return null; }
+}
+
+function quote(state) {
+  const reference = selectEstimateReference(state, REFERENCE_RECORDS);
+  if (!reference) return null;
+  const result = estimateForApp(state, REFERENCE_RECORDS, OPTION_PRICES, reference);
+  if (!result) return null;
+  return { ...result, vehicleGross: reference.vehicleGross,
+    referenceKind: reference.referenceKind, previousSpecification: reference.referenceKind === 'prior-spec',
+    navigationExcluded: reference.model === 'ライズ' && state.options?.nav === 'standard-check' };
+}
+
+function lookupResidual(row, months, mileageMonthly) {
+  const entry = RESIDUAL_TABLE.find(item => item.row === row);
+  return entry?.residualNet?.[months]?.[mileageMonthly] ?? null;
+}
+
+/* 距離500・1,500kmは、月1,000kmの基準レコードに距離別残価を
+   当てはめて試算する。月2,000kmと軽乗用の3年は残価・料金が
+   未確認のため null（相談時に確認）。 */
+function quoteExtended(state) {
+  const base = quote(state);
+  if (base) return base;
+  if (!state || !Array.isArray(state.term) || state.term.length !== 1) return null;
+  const months = {'3年': 36, '5年': 60, '7年': 84}[state.term[0]];
+  const distance = normalize(state.mileage).replace(/,/g, '');
+  if (!months || !/^\d+KM$/.test(distance)) return null;
+  const mileage = Number.parseInt(distance, 10);
+  if (![500, 1000, 1500].includes(mileage)) return null;
+  const anchor = {...state, term: [months === 36 ? '5年' : state.term[0]], mileage: '1,000km'};
+  const ref = selectEstimateReference(anchor, REFERENCE_RECORDS);
+  if (!ref) return null;
+  const record = RESIDUAL_TABLE.find(item => item.row === ref.residualRow);
+  if (!record?.appQuoteAvailable) return null;
+  const residualNet = lookupResidual(ref.residualRow, months, mileage);
+  const maintenanceMonthlyNet = MAINTENANCE_NET_BY_TYPE[record.bodyType]?.[months];
+  if (residualNet == null || maintenanceMonthlyNet == null) return null;
+  const result = estimateForApp(state, REFERENCE_RECORDS, OPTION_PRICES,
+    {...ref, months, mileageMonthly: mileage, residualNet, maintenanceMonthlyNet});
+  if (!result) return null;
+  return {...result, vehicleGross: ref.vehicleGross, referenceKind: ref.referenceKind,
+    previousSpecification: ref.referenceKind === 'prior-spec',
+    navigationExcluded: ref.model === 'ライズ' && state.options?.nav === 'standard-check',
+    extended: true};
+}
+
+/* ============ 画面の選択値 → 計算モジュールへの変換 ============
+   車種・グレード名の変換表：スペーシアカスタム／タントカスタム／
+   タントファンクロス／N-BOXカスタム／N-BOX JOYは別車種として渡す。
+   ジムニーは4WD・AT指定。対応データが無いグレード（スペーシア
+   Gリミテッド・Xアップグレードパッケージ、タント L、ハスラー
+   タフワイルドターボ）は計算結果が null になり「相談時に確認」になる。 */
+function leaseCarGrade(car, grade){
+var n = grade.name;
+if (car.id === "spacia"){
+if (n.indexOf("カスタム ") === 0) return { carName:"スペーシアカスタム", gradeName:n.slice(4)};
+return { carName:"スペーシア", gradeName:n};
+}
+if (car.id === "nbox"){
+if (n === "N-BOX CUSTOM" || n === "N-BOX CUSTOM ターボ" ||
+n.indexOf("コーディネート") >= 0) return { carName:"N-BOXカスタム", gradeName:n};
+if (n.indexOf("N-BOX JOY") === 0) return { carName:"N-BOX JOY", gradeName:n};
+if (n === "JOY BLACK STYLE") return { carName:"N-BOX JOY", gradeName:"BLACK STYLE"};
+if (n === "JOY ターボ BLACK STYLE") return { carName:"N-BOX JOY", gradeName:"ターボ BLACK STYLE"};
+return { carName:"N-BOX", gradeName:n};
+}
+if (car.id === "tanto"){
+if (n.indexOf("カスタム") === 0) return { carName:"タントカスタム", gradeName:n};
+if (n.indexOf("ファンクロス") === 0) return { carName:"タントファンクロス", gradeName:n};
+return { carName:"タント", gradeName:n};
+}
+return { carName:car.name, gradeName:n};
+}
+/* リース開始年月（試算前提）。初期表示の月27,610円はこの前提の再計算値 */
+var LEASE_START_MONTH = "2027-01";
+function leaseStateFor(car, grade, term, mileage, down, bonus, opts, color){
+var cg = leaseCarGrade(car, grade);
+/* オプション対応：ナビON=社外ナビ＋バックカメラ、ドラレコON=前後タイプ、
+   ETC ON=ETC1.0、マット・バイザーは常時込み。OFFはキーを省略する
+   （nav:"0" は純正ナビの意味になるため使わない） */
+var options = { mat:"0"};
+if (opts.navi){ options.nav = "1"; options.camera = "1";}
+if (opts.drarec) options.dashcam = "1";
+if (opts.etc) options.etc = "1";
+var s = {
+car:"軽自動車", maker:car.maker, carName:cg.carName, gradeName:cg.gradeName,
+drive:driveOf(car),
+engine:grade.name.indexOf("ターボ") >= 0? "ターボ":
+grade.name.indexOf("HYBRID") >= 0? "ハイブリッド": "ガソリン",
+color:color.name,
+term:[term.years + "年"],
+mileage:fmt(mileage.km) + "km",
+leaseStartMonth:LEASE_START_MONTH,
+/* 頭金は税込そのまま、ボーナス加算は税別・年2回として渡す */
+down:down.amount === 0? "0円": "その他", downOther:down.amount,
+bonus:bonus.amount === 0? "0円": "その他", bonusOther:bonus.amount,
+options:options,
+plate:"通常ナンバー|軽自動車"
+};
+if (car.id === "jimny") s.transmission = "AT";
+return s;
+}
+function quoteFor(car, grade, term, mileage, down, bonus, opts, color){
+return quoteExtended(leaseStateFor(car, grade, term, mileage, down, bonus, opts, color));
+}
 function monthlyFor(car, grade, term, mileage, down, bonus, opts, color){
-if (grade.m5 == null || grade.m7 == null) return null;
-var m = term.years === 3? grade.m5 + 3300:
-term.years === 5? grade.m5: grade.m7;
-m += mileage.adjust;
-m += color.add;
-OPTIONS.forEach(function(o){ if (!opts[o.id]) m -= o.delta[term.years];});
-m -= down.amount / term.count;
-m -= bonus.amount * 2 / 12;
-return Math.max(Math.round(m / 10) * 10, 1000);
+var q = quoteFor(car, grade, term, mileage, down, bonus, opts, color);
+return q? q.monthlyGross: null;
+}
+function currentQuote(){
+return quoteFor(state.car, currentGrade(), state.term, state.mileage,
+state.down, state.bonus, state.opts, currentColor());
 }
 function monthly(){
 if (consultCar) return null;
-return monthlyFor(state.car, currentGrade(), state.term, state.mileage,
-state.down, state.bonus, state.opts, currentColor());
+var q = currentQuote();
+return q? q.monthlyGross: null;
 }
-function monthlyWith(over){
-return monthlyFor(
-over.car || state.car,
-over.grade || (over.car? gradeOf(over.car): currentGrade()),
+function quoteWith(over){
+var car = over.car || state.car;
+var grade = over.grade || (over.car? gradeOf(over.car): currentGrade());
+var color = over.color;
+if (!color){
+/* グレードを変えた場合、そのグレードで選べない色は先頭色に寄せる
+   （実際に選択したときの表示とそろえる） */
+var idx = colorIdxByCar[car.id];
+if (grade.colors.indexOf(idx) < 0) idx = grade.colors[0];
+color = car.colors[idx];
+}
+return quoteFor(car, grade,
 over.term || state.term,
 over.mileage || state.mileage,
 over.down || state.down,
 over.bonus || state.bonus,
 state.opts,
-over.color || currentColor());
+color);
+}
+function monthlyWith(over){
+var q = quoteWith(over);
+return q? q.monthlyGross: null;
+}
+/* オプションの月々差額：付けた場合と外した場合の再計算の差 */
+function optionDelta(optId){
+var on = { navi:state.opts.navi, drarec:state.opts.drarec, etc:state.opts.etc};
+var off = { navi:state.opts.navi, drarec:state.opts.drarec, etc:state.opts.etc};
+on[optId] = true;
+off[optId] = false;
+var qOn = quoteFor(state.car, currentGrade(), state.term, state.mileage,
+state.down, state.bonus, on, currentColor());
+var qOff = quoteFor(state.car, currentGrade(), state.term, state.mileage,
+state.down, state.bonus, off, currentColor());
+if (!qOn || !qOff) return null;
+return qOn.monthlyGross - qOff.monthlyGross;
+}
+/* 色の注記：色加算0円の基準色（黒）との月額差で有料色を示す。
+   基準色では金額が出るのに選んだ色で出ない場合は、その旨を示す */
+function colorNote(car, grade, color){
+var base = quoteFor(car, grade, state.term, state.mileage,
+state.down, state.bonus, state.opts, { name:"黒"});
+var q = quoteFor(car, grade, state.term, state.mileage,
+state.down, state.bonus, state.opts, color);
+if (q && base){
+var diff = q.monthlyGross - base.monthlyGross;
+return diff > 0? "有料色 +¥" + fmt(diff) + "/月": "標準色・追加なし";
+}
+if (!q && base) return "この色の月額は相談時に確認";
+return "";
+}
+/* 月額近くに出す注記（旧仕様の残価／ナビ代未計上） */
+function quoteNotes(q){
+var notes = [];
+if (q && q.previousSpecification) notes.push("旧仕様の残価で試算しています。");
+if (q && q.navigationExcluded) notes.push("ナビ代は未計上です。");
+return notes;
 }
 function mileageLabel(mileage){
 return "月" + fmt(mileage.km) + "km";
@@ -3651,6 +4299,7 @@ document.getElementById("sum-label").textContent = "月々コミコミ";
 document.getElementById("sum-price").textContent = "月々は聞いてみて";
 document.getElementById("sum-bonus").innerHTML = state.bonus.amount > 0?
 "ボーナス加算：<b>" + yenMan(state.bonus.amount) + "</b>（年2回）": "";
+document.getElementById("sum-note").textContent = "";
 document.getElementById("h-final").textContent = "あなたの条件";
 document.getElementById("f-car").textContent = consultCar.maker + " " + consultCar.name;
 document.getElementById("f-grade-label").textContent = grade? "グレード": "グレード・色";
@@ -3705,7 +4354,8 @@ document.getElementById("f-delivery-label").textContent = "納期目安";
 document.getElementById("f-delivery").textContent = "注文から1〜2か月";
 if (renderedCar !== state.car) buildGrades();
 buildColors();
-var m = monthly();
+var q = currentQuote();
+var m = q? q.monthlyGross: null;
 var grade = currentGrade();
 var color = currentColor();
 
@@ -3742,10 +4392,13 @@ o.price.textContent = priceText(monthlyWith({ grade:state.car.grades[i]}));
 colorOptEls.forEach(function(o){
 o.el.setAttribute("aria-checked",
 o.colorIdx === colorIdxByCar[state.car.id]? "true": "false");
+var oNote = colorNote(state.car, grade, state.car.colors[o.colorIdx]);
+o.el.setAttribute("aria-label",
+colorLabel(state.car.colors[o.colorIdx]) + (oNote? "、" + oNote: ""));
 });
+var cNote = colorNote(state.car, grade, color);
 document.getElementById("color-name").innerHTML =
-"<b>" + color.name + "</b>" +
-(color.add > 0? "　有料色 +¥" + fmt(color.add) + "/月": "");
+"<b>" + color.name + "</b>" + (cNote? "　" + cNote: "");
 termOptEls.forEach(function(o, i){
 o.el.setAttribute("aria-checked", TERMS[i] === state.term? "true": "false");
 o.price.textContent = priceText(monthlyWith({ term:TERMS[i]}));
@@ -3764,7 +4417,9 @@ o.price.textContent = priceText(monthlyWith({ bonus:BONUSES[i]}));
 });
 optionEls.forEach(function(o, i){
 o.el.setAttribute("aria-checked", state.opts[OPTIONS[i].id]? "true": "false");
-o.price.textContent = "月々 ¥" + fmt(OPTIONS[i].delta[state.term.years]);
+var delta = optionDelta(OPTIONS[i].id);
+o.price.textContent = delta == null? "相談時に確認":
+delta === 0? "追加なし": "月々 +¥" + fmt(delta);
 });
 
 /* 概算・条件注記 */
@@ -3773,8 +4428,9 @@ var optNames = selectedOptionNames(state.opts);
 document.getElementById("sum-bonus").innerHTML = m == null?
 "この組み合わせは相談時に確認します。":
 state.bonus.amount > 0?
-"ボーナス月は <b>¥" + fmt(m + state.bonus.amount) + "</b>（年2回・加算 " +
+"ボーナス月は <b>¥" + fmt(q.bonusMonthGross) + "</b>（年2回・加算 " +
 yenMan(state.bonus.amount) + "）": "";
+document.getElementById("sum-note").textContent = quoteNotes(q).join(" ");
 
 /* 価格詳細は上・要約カード内とも「お金の内訳」だけ（同じ分け方・同じ文言）。
    要約にある車種・グレード・色・月々・納期は繰り返さず、
@@ -3783,12 +4439,11 @@ var detailCond = driveOf(state.car) + " ／ " + mileageLabel(state.mileage) + " 
 var detailOpts = optNames.length? optNames.join("・"): "なし";
 var detailCount = state.term.count + "回（" + state.term.years + "年）";
 var detailTotal = m == null? "相談時に確認":
-"¥" + fmt(m * state.term.count + state.down.amount +
-state.bonus.amount * 2 * state.term.years);
+"¥" + fmt(q.totalGross);
 var detailDown = yenMan(state.down.amount);
 var detailBonus = state.bonus.amount > 0?
 yenMan(state.bonus.amount) + "×年2回" +
-(m == null? "": "（ボーナス月 ¥" + fmt(m + state.bonus.amount) + "）"): "なし";
+(m == null? "": "（ボーナス月 ¥" + fmt(q.bonusMonthGross) + "）"): "なし";
 document.getElementById("d-count").textContent = detailCount;
 document.getElementById("d-total").textContent = detailTotal;
 document.getElementById("d-down").textContent = detailDown;
@@ -3830,7 +4485,6 @@ prevMonthly = m;
 
 /* ============ LINE送信プレビュー ============ */
 var overlay = document.getElementById("overlay");
-var bubble = document.getElementById("bubble");
 /* 一覧の一番下「気になる車が見つからない時は、LINEで相談」から来た時は、
    今の見積もりではなく、車が見つからなかった相談として送る */
 var lineGenericConsult = false;
@@ -3863,7 +4517,9 @@ yenMan(state.bonus.amount) + "（年2回）": "なし") + "\n" +
 "納期：相談で確認\n" +
 "この内容で相談したいです。";
 }
-var m = monthly();
+var q = currentQuote();
+var m = q? q.monthlyGross: null;
+var notes = quoteNotes(q).map(function(n){ return "※" + n + "\n";}).join("");
 return "【見積もり相談】\n" +
 "車種：" + state.car.maker + " " + state.car.name + "\n" +
 "グレード：" + currentGrade().name + "（" + driveOf(state.car) + "）\n" +
@@ -3874,10 +4530,11 @@ return "【見積もり相談】\n" +
 "頭金：" + yenMan(state.down.amount) + "\n" +
 "ボーナス加算：" + (state.bonus.amount > 0?
 yenMan(state.bonus.amount) + "（年2回" +
-(m == null? "": "、ボーナス月 ¥" + fmt(m + state.bonus.amount)) + "）": "なし") + "\n" +
+(m == null? "": "、ボーナス月 ¥" + fmt(q.bonusMonthGross)) + "）": "なし") + "\n" +
 (m == null?
 "月々コミコミ：この組み合わせは相談時に確認をお願いします\n":
 "月々コミコミ：¥" + fmt(m) + "（概算・税込、任意保険別）\n") +
+notes +
 "納期目安：注文から1〜2か月\n" +
 "この内容で相談したいです。";
 }
@@ -3885,15 +4542,50 @@ yenMan(state.bonus.amount) + "（年2回" +
 function openSheet(){
 lastFocus = document.activeElement;
 copied.textContent = "";
-document.getElementById("sheet-sub").textContent = lineGenericConsult?
-"ボタンを押すと、この内容がトークに送られた状態で相談が始まります。":
-consultCar?
-"ボタンを押すと、この内容がトークに送られた状態で相談が始まります。":
-"ボタンを押すと、この見積もり内容がトークに送られた状態で相談が始まります。";
-bubble.innerHTML = messageText()
-.replace(/&/g, "&amp;").replace(/</g, "&lt;")
-.replace(/(月々コミコミ：)(¥[\d,]+)/, "$1<b>$2</b>")
-.replace(/(月々：)(相談で確認)/, "$1<b>$2</b>");
+document.getElementById("sheet-sub").textContent =
+"この内容を、ノルモ大塚店のLINEに送ります。";
+var img = document.getElementById("confirm-img");
+var carEl = document.getElementById("confirm-car");
+var gradeEl = document.getElementById("confirm-grade");
+var colorEl = document.getElementById("confirm-color");
+var termEl = document.getElementById("confirm-term");
+var monthlyEl = document.getElementById("confirm-monthly");
+var noteEl = document.getElementById("confirm-note");
+noteEl.textContent = "";
+if (lineGenericConsult){
+img.hidden = true;
+carEl.textContent = "他の車も含めて相談";
+gradeEl.textContent = "気になる車が見つからなかった場合も、相談できます。";
+colorEl.textContent = "相談時に確認";
+termEl.textContent = "相談時に確認";
+monthlyEl.textContent = "相談時に確認";
+} else if (consultCar){
+var cGrade = consultGrade();
+var cColor = consultColor();
+img.hidden = !consultCar.img;
+if (consultCar.img){ img.src = consultCar.img; img.alt = consultImgAlt(consultCar); }
+carEl.textContent = consultCar.maker + " " + consultCar.name;
+gradeEl.textContent = cGrade? cGrade.name: "グレード・色は相談時に確認";
+colorEl.textContent = cGrade? colorLabel(cColor): "相談時に確認";
+termEl.textContent = state.term.years + "年（" + state.term.count + "回）";
+monthlyEl.textContent = "相談時に確認";
+} else {
+var q = currentQuote();
+var m = q? q.monthlyGross: null;
+img.hidden = false;
+(function(el, src){ window.__resolveAsset(src, function(uri){ el.src = uri; }); })(
+img, stageImageSrc(state.car, currentGrade(), currentColor()));
+img.alt = state.car.maker + " " + state.car.name + " " + currentGrade().name + " " +
+currentColor().name;
+carEl.textContent = state.car.maker + " " + state.car.name;
+gradeEl.textContent = currentGrade().name;
+colorEl.textContent = currentColor().name;
+termEl.textContent = state.term.years + "年（" + state.term.count + "回）";
+monthlyEl.innerHTML = m == null?
+"相談時に確認":
+"¥" + fmt(m) + "<small> /月（概算・税込）</small>";
+noteEl.textContent = quoteNotes(q).join(" ");
+}
 overlay.classList.add("open");
 document.body.style.overflow = "hidden";
 document.getElementById("close").focus();
@@ -4052,7 +4744,7 @@ Promise.race([
 }
 document.getElementById("cta-line").addEventListener("click", function(){
 lineGenericConsult = false;
-sendConsult();
+openSheet();
 });
 
 /* ============ 来店予約への遷移表示 ============
@@ -4773,7 +5465,7 @@ document.getElementById("catalog-close").addEventListener("click", closeCatalog)
 document.getElementById("catalog-line").addEventListener("click", function(){
 closeCatalog();
 lineGenericConsult = true;
-sendConsult();
+openSheet();
 });
 catalogOverlay.addEventListener("click", function(e){
 if (e.target === catalogOverlay) closeCatalog();
@@ -4988,7 +5680,7 @@ var DOW = ["日","月","火","水","木","金","土"];
 
 // Estimate handed over from the estimate screen's 「来店予約する」.
 // Example values matching the estimate prototype's default
-// (スペーシア HYBRID G・7年・月1,000km・月々26,180円).
+// (スペーシア HYBRID G・7年・月1,000km・月々27,610円).
 // null when the customer arrives directly from the rich menu.
 var ESTIMATE = null;
 function estimateLine(){
@@ -5410,6 +6102,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v45-static / 2026-12-25</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v46-static / 2026-12-25</div>
 </body>
 </html>
