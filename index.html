@@ -1546,7 +1546,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v66-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v67-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5704,13 +5704,11 @@ function openReasons(){
 reasonsScrollY = window.scrollY;
 document.body.classList.add("reasons-open");
 window.__scrollTopInstant();
-document.getElementById("reasons-back").focus();
 }
 function closeReasons(){
 estimateVisited = true;
 document.body.classList.remove("reasons-open");
 window.scrollTo({ top: reasonsScrollY, left: 0, behavior: "instant" });
-document.getElementById("reasons-open").focus();
 }
 document.getElementById("reasons-open").addEventListener("click", openReasons);
 document.getElementById("reasons-back").addEventListener("click", closeReasons);
@@ -5768,7 +5766,6 @@ window.__scrollTopInstant();
 function closeFaq(){
 document.body.classList.remove("faq-open");
 window.scrollTo({ top: faqScrollY, left: 0, behavior: "instant" });
-document.getElementById("faq-open").focus();
 }
 document.getElementById("faq-open").addEventListener("click", openFaq);
 document.getElementById("faq-back").addEventListener("click", closeFaq);
@@ -7610,6 +7607,6 @@ if (window.__INITIAL_PAGE__ === "reasons" && !window.__entryUserInteracted) {
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v66-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v67-static / 2026-12-26</div>
 </body>
 </html>
