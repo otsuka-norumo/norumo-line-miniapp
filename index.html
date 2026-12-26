@@ -165,7 +165,7 @@ filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 3px rgba(255,2
 /* 黒い「他の車も見る」カード表示中は記号を白にする */
 body.stage-all .stage-arrow{ color:#fff;}
 body.stage-all .stage-arrow svg{ filter:drop-shadow(0 0 3px rgba(0,0,0,.45));}
-/* 輪の最後（ジムニーの次・スペーシアの前）：「他の車も見る」カード。
+/* 輪の最後（タントの次・ハスラーの前）：「他の車も見る」カード。
    写真と同じ大きさで出し、タップで一覧シートが開く。スライドで通り過ぎると次の車へ */
 .stage-all-card{
 display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
@@ -1161,7 +1161,7 @@ html{ scroll-behavior:auto;}
 <!-- 車名・納期・価格詳細 -->
 <div class="title-block">
 <div class="maker" id="maker">スズキ</div>
-<h1 id="car-title">スペーシア</h1>
+<h1 id="car-title">ハスラー</h1>
 <div class="delivery" id="delivery">納期目安：注文から1〜3か月</div>
 <button class="detail-toggle" id="detail-toggle" type="button" aria-expanded="false" aria-controls="detail-panel">
 価格詳細を見る
@@ -1285,7 +1285,7 @@ html{ scroll-behavior:auto;}
 <!-- 要約カードは「決まったもの」だけの5つ。期間・走行距離などの
      お金の条件は、下の価格詳細（お金の内訳）で出す -->
 <dl>
-<div class="d-row"><dt>車種</dt><dd id="f-car">スズキ スペーシア</dd></div>
+<div class="d-row"><dt>車種</dt><dd id="f-car">スズキ ハスラー</dd></div>
 <div class="d-row"><dt id="f-grade-label">グレード</dt><dd id="f-grade">HYBRID G</dd></div>
 <div class="d-row" id="f-color-row"><dt>色</dt><dd id="f-color">ソフトベージュメタリック</dd></div>
 <div class="d-row consult-only-row"><dt>期間</dt><dd id="f-term"></dd></div>
@@ -1791,7 +1791,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v71-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v72-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -3445,6 +3445,11 @@ var CARS = [
   "defaultGrade": 0
  }
 ];
+/* 車種の並び：安くて人気の順（店長決定 2026-12-26）。上部丸写真列・
+   車種一覧シート・写真スライドの輪・初期表示（CARS[0]）がこの順になる。
+   参照は全て車種IDかオブジェクトそのものなので、並び替えの影響はない */
+var CAR_ORDER = ["hustler", "taft", "jimny", "spacia", "nbox", "tanto"];
+CARS.sort(function(a, b){ return CAR_ORDER.indexOf(a.id) - CAR_ORDER.indexOf(b.id); });
 /* 期間は3年／5年／7年。基準額データは5年・7年のみのため、
    3年は5年基準額に概算調整（+¥3,300/月）を加えた概算表示 */
 var TERMS = [
@@ -6405,7 +6410,7 @@ sendConsult();
 });
 
 /* ============ 車種切り替え（1画面版） ============
-   入口画面はなく、開いた瞬間に見積もり画面（スペーシア・デフォルト条件）。
+   入口画面はなく、開いた瞬間に見積もり画面（ハスラー・デフォルト条件）。
    車種は画面内の横スクロールチップで切り替える。チップの月々は
    デフォルト条件（ベースグレード・7年・月1,000km・ナビ付き（マット・バイザーは月々に含まれる）・
    頭金0・ボーナス0・標準色）の概算で、2画面版の入口カードと同じ計算。
@@ -6680,8 +6685,8 @@ carChipEls.push({ el:b, car:car });
 
 /* ============ 大きい写真の横スライドで車種切り替え ============
    写真エリアを左右にスワイプ（マウスドラッグも可）すると切り替える。
-   輪は6車種＋「他の車も見る」カードの7枚で、ジムニーの次がカード、
-   カードの次が最初のスペーシアに戻る（逆方向も同様）。
+   輪は6車種＋「他の車も見る」カードの7枚で、タントの次がカード、
+   カードの次が最初のハスラーに戻る（逆方向も同様）。
    カードをタップすると一覧シートが開き、スライドで通り過ぎると次の車へ進む。
    touch-action:pan-y により縦スクロールはブラウザ側で処理され、ここでは
    横方向の動きが縦より大きい時だけ拾うので、縦スクロールと干渉しない。
@@ -7628,7 +7633,7 @@ var DOW = ["日","月","火","水","木","金","土"];
 
 // Estimate handed over from the estimate screen's 「来店予約する」.
 // Example values matching the estimate prototype's default
-// (スペーシア HYBRID G・7年・月1,000km・月々27,610円).
+// (ハスラー HYBRID G・7年・月1,000km・月々27,610円).
 // null when the customer arrives directly from the rich menu.
 var ESTIMATE = null;
 function estimateLine(){
@@ -8103,6 +8108,6 @@ if (window.__INITIAL_PAGE__ === "reasons" && !window.__entryUserInteracted) {
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v71-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v72-static / 2026-12-26</div>
 </body>
 </html>
