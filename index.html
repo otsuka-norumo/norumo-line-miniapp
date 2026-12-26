@@ -1273,7 +1273,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v60-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v61-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5203,6 +5203,12 @@ monthlyEl.innerHTML = m == null?
 "¥" + fmt(m) + "<small> /月（概算・税込）</small>";
 noteEl.textContent = quoteNotes(q).join(" ");
 }
+var now = new Date();
+var ymd = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+if (ymd >= 20261228 && ymd <= 20270106) {
+noteEl.textContent = (noteEl.textContent ? noteEl.textContent + " " : "") +
+"年末年始休業のため、お返事は1月7日以降になります。";
+}
 overlay.classList.add("open");
 document.body.style.overflow = "hidden";
 document.getElementById("close").focus();
@@ -7184,6 +7190,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v60-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v61-static / 2026-12-26</div>
 </body>
 </html>
