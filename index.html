@@ -1168,7 +1168,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v58-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v59-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -6204,6 +6204,7 @@ render();
 #reserve-app .phone-foot.compact .foot-summary .fs-main{display:inline;font-size:14px;margin:0 0 0 6px}
 #reserve-app .phone-foot.compact .cta{min-height:44px}
 #reserve-app .purposes.flash .purpose{animation:purposeFlash 1.2s ease}
+#reserve-app .dates.flash .date-btn:not(:disabled){animation:purposeFlash 1.2s ease}
 @keyframes purposeFlash{0%,100%{box-shadow:none}25%,60%{box-shadow:0 0 0 3px rgba(23,26,32,.35)}}
 </style>
 <script>
@@ -6227,7 +6228,7 @@ function estimateLine(){
   if (!ESTIMATE) return "";
   return ESTIMATE.line || (ESTIMATE.car + "｜" + ESTIMATE.cond + (ESTIMATE.monthly ? "｜月々" + ESTIMATE.monthly : "｜月々は相談で確認"));
 }
-var state = { purposeId:null, date:null, time:null, confirmed:false, resvNo:null, hasEstimate:false };
+var state = { purposeId:"shokai", date:null, time:"11:00", confirmed:false, resvNo:null, hasEstimate:false };
 var busyIntervals = [];
 var availabilityLoaded = false;
 function selectedPurpose(){ return PURPOSES.filter(function(p){ return p.id === state.purposeId; })[0] || null; }
@@ -6315,20 +6316,18 @@ function computeDefaultSlot(){
   }
   return null;
 }
-var defaultSlot = computeDefaultSlot();
-// Defaults: 目的は未選択（間違い予約防止）+ 翌営業日11:00。
+// Defaults: 目的「車選び相談」選択済み・日付は未選択（間違い予約防止）・時間11:00。
 // Date strip, time chips, confirmation card and bottom summary
 // all render from this state.
-state.date = defaultSlot ? defaultSlot.date
-  : dates.slice(1).filter(function(d){ return !isClosed(d); })[0] || dates[0];
-state.time = defaultSlot ? defaultSlot.time : null;
+state.date = null;
+state.time = "11:00";
 // First open slot on a given day for the currently selected purpose.
 function firstOpenTime(d){
   for (var i=0;i<TIMES.length;i++){ if (slotOpen(d, TIMES[i], i)) return TIMES[i]; }
   return null;
 }
 
-/* ---- purposes (exclusive single-select, 最初は未選択) ---- */
+/* ---- purposes (exclusive single-select, 車選び相談が初期選択) ---- */
 var plist = $("purposeList");
 function syncPurposeButtons(){
   Array.prototype.forEach.call(plist.children, function(el, i){
@@ -6347,7 +6346,7 @@ PURPOSES.forEach(function(p){
     state.purposeId = p.id;
     state.confirmed = false;
     syncPurposeButtons();
-    if (!state.time || !slotOpen(state.date, state.time, TIMES.indexOf(state.time))){
+    if (state.date && (!state.time || !slotOpen(state.date, state.time, TIMES.indexOf(state.time)))){
       state.time = firstOpenTime(state.date);
     }
     renderSlots();
@@ -6358,16 +6357,17 @@ PURPOSES.forEach(function(p){
   plist.appendChild(b);
 });
 syncPurposeButtons();
-function flashPurposes(){
-  plist.classList.remove("flash");
-  void plist.offsetWidth;
-  plist.classList.add("flash");
-  setTimeout(function(){ plist.classList.remove("flash"); }, 1300);
+function flashDates(){
+  var dg = $("dateGrid");
+  dg.classList.remove("flash");
+  void dg.offsetWidth;
+  dg.classList.add("flash");
+  setTimeout(function(){ dg.classList.remove("flash"); }, 1300);
 }
-function scrollToPurposes(){
-  var y = plist.getBoundingClientRect().top + window.scrollY - 70;
+function scrollToDates(){
+  var y = $("dateGrid").getBoundingClientRect().top + window.scrollY - 120;
   window.scrollTo({ top:Math.max(0, y), behavior:"smooth" });
-  flashPurposes();
+  flashDates();
 }
 // 目的選択後: 日付と時間が両方見える位置まで約0.8秒でゆっくり移動。
 // 選んだ目的が画面上部から消えない範囲で止める。
@@ -6411,7 +6411,11 @@ dates.forEach(function(d){
   dateGrid.appendChild(b);
 });
 function selectDate(d, scrollStrip){
-  state.date = d; state.time = firstOpenTime(d); state.confirmed = false;
+  state.date = d;
+  if (!state.time || !slotOpen(d, state.time, TIMES.indexOf(state.time))){
+    state.time = firstOpenTime(d);
+  }
+  state.confirmed = false;
   renderSlots(); refresh();
   if (scrollStrip) scrollStripToSelected(false);
 }
@@ -6422,13 +6426,13 @@ function scrollStripToSelected(smooth){
 }
 function renderSlots(){
   Array.prototype.forEach.call(dateGrid.querySelectorAll(".date-btn"), function(el){
-    el.classList.toggle("sel", +el.dataset.ts === state.date.getTime());
+    el.classList.toggle("sel", !!state.date && +el.dataset.ts === state.date.getTime());
   });
   slotGrid.innerHTML = "";
   TIMES.forEach(function(t, idx){
     var b = document.createElement("button");
     b.type = "button"; b.className = "slot"; b.textContent = t;
-    if (!slotOpen(state.date, t, idx)){
+    if (state.date ? !slotOpen(state.date, t, idx) : !slotFitsBlock(t)){
       b.disabled = true;
       b.setAttribute("aria-label", t + "（" + slotClosedReason(state.date, t, idx) + "）");
     } else {
@@ -6515,10 +6519,14 @@ function refresh(){
   $("cfImgKeiyaku").classList.toggle("hidden", state.purposeId !== "keiyaku");
   $("cfPurpose").textContent = purposeLabel();
   $("cfEstimate").textContent = state.hasEstimate ? "見積もり：" + estimateLine() : (state.purposeId === "keiyaku" ? "ご契約のお手続きを行います" : "来店して、実車を見ながら相談できます");
-  $("cfDateTime").textContent = fmtDate(state.date) + (state.time ? "　" + state.time + "〜" + endTime(state.time, totalMins()) + (state.purposeId ? "（" + durationLabel() + "）" : "") : "");
+  $("cfDateTime").textContent = state.date
+    ? fmtDate(state.date) + (state.time ? "　" + state.time + "〜" + endTime(state.time, totalMins()) + "（" + durationLabel() + "）" : "")
+    : "日付を選んでください" + (state.time ? "　" + state.time + "〜" : "");
   // Bottom bar: gray purpose/store line + big date/time, like the
   // estimate screen's price line. Button always enabled.
-  var fsMain = state.time
+  var fsMain = !state.date
+    ? "日付を選んでください" + (state.time ? " " + state.time + "〜" : "")
+    : state.time
     ? fmtDate(state.date) + " " + state.time + "〜"
     : fmtDate(state.date);
   if ($("bookFoot").classList.contains("compact") && state.purposeId){
@@ -6533,7 +6541,7 @@ function refresh(){
 
 /* ---- reserve: no confirmation screen, straight to done ---- */
 $("reserveBtn").addEventListener("click", function(){
-  if (!state.purposeId){ scrollToPurposes(); return; }
+  if (!state.date){ scrollToDates(); return; }
   var name = $("fName").value.trim();
   if (!name){
     $("formErr").textContent = "お名前を入力してください。";
@@ -6617,10 +6625,8 @@ function loadAvailability(keepSelection){
       if (!av) return;
       busyIntervals = av.busy || [];
       availabilityLoaded = true;
-      if (!keepSelection || !state.time || !slotOpen(state.date, state.time, TIMES.indexOf(state.time))){
-        var def = computeDefaultSlot();
-        if (def){ state.date = def.date; state.time = def.time; }
-        else if (state.date){ state.time = firstOpenTime(state.date); }
+      if (state.date && (!state.time || !slotOpen(state.date, state.time, TIMES.indexOf(state.time)))){
+        state.time = firstOpenTime(state.date);
       }
       renderSlots(); refresh(); scrollStripToSelected(false);
     })
@@ -6631,7 +6637,10 @@ window.__norumoOpenReserve = function(estimate){
   window.__CURRENT_VIEW__ = "reserve";
   ESTIMATE = estimate || null;
   state.hasEstimate = !!estimate;
-  state.purposeId = null;
+  state.purposeId = "shokai";
+  state.date = null;
+  state.time = "11:00";
+  state.confirmed = false;
   $("bookFoot").classList.remove("compact");
   syncPurposeButtons();
   $("scrBook").classList.remove("hidden");
@@ -6670,8 +6679,8 @@ loadAvailability(false);
 
 </script>
 <script>
-/* ?view=reserve 直接指定: 見積もり引き継ぎなし・目的は未選択・
-   翌営業日11:00初期選択（空き取得後に確定）で予約画面を開く */
+/* ?view=reserve 直接指定: 見積もり引き継ぎなし・目的は車選び相談・
+   日付は未選択・時間11:00で予約画面を開く */
 if (window.__applyEntryParams) window.__applyEntryParams();
 if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && window.__CURRENT_VIEW__ !== "reserve") {
   window.__initialReserveOpened = true;
@@ -6681,6 +6690,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v58-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v59-static / 2026-12-26</div>
 </body>
 </html>
