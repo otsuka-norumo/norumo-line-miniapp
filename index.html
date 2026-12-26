@@ -461,6 +461,10 @@ padding:6px 0 8px; margin-top:2px;
 margin:20px 0 0; text-align:center;
 font-size:16px; font-weight:700; letter-spacing:.02em;
 }
+.end-cta{ display:flex; gap:8px; margin-top:16px;}
+.end-cta .cta-btn{ min-height:52px;}
+.end-cta .cta-btn.primary{ background:#b70082; border-color:#b70082; color:#fff;}
+.end-cta .cta-btn.primary:hover{ background:#9a006e;}
 body.stage-all .final-sec{ opacity:.45;}
 .final-sec{ transition:opacity 200ms ease;}
 
@@ -472,7 +476,9 @@ background:rgba(255,255,255,.97); backdrop-filter:blur(10px);
 border-top:1px solid var(--line);
 padding:8px 16px calc(9px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
 display:flex; align-items:center; gap:8px;
+transition:transform 240ms ease;
 }
+.cta-bar.bar-hidden{ transform:translate(-50%,110%);}
 .cta-price{
 display:flex; align-items:center; justify-content:space-between; gap:12px;
 margin-bottom:0; font-size:13px; color:var(--sub); flex:none;
@@ -983,6 +989,13 @@ html{ scroll-behavior:auto;}
 </div>
 </div>
 <p class="final-next">この内容のまま、相談できます。</p>
+<div class="end-cta" id="end-cta">
+<button class="cta-btn" id="end-line" type="button">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" fill="currentColor"/></svg>
+LINEで相談
+</button>
+<button class="cta-btn primary" id="end-reserve" type="button">来店予約する</button>
+</div>
 </section>
 
 <div class="notes" id="notes">
@@ -1155,7 +1168,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v56-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v57-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5246,6 +5259,19 @@ document.getElementById("cta-line").addEventListener("click", function(){
 lineGenericConsult = false;
 openSheet();
 });
+document.getElementById("end-line").addEventListener("click", function(){
+lineGenericConsult = false;
+openSheet();
+});
+/* ページ内ボタンが見えている間は固定バーを退避させる（被らないように） */
+(function(){
+var endCta = document.getElementById("end-cta");
+var bar = document.querySelector(".cta-bar");
+if (!endCta || !bar || !("IntersectionObserver" in window)) return;
+new IntersectionObserver(function(entries){
+bar.classList.toggle("bar-hidden", entries[0].isIntersecting);
+}).observe(endCta);
+})();
 
 /* ============ 来店予約への遷移表示 ============
    予約画面そのものは別部隊制作。ここでは、見積もり内容を引き継ぎ、
@@ -5344,6 +5370,10 @@ window.__scrollTopInstant();
 document.getElementById("cta-reserve").focus();
 }
 document.getElementById("cta-reserve").addEventListener("click", function(){
+window.__metric("reserve");
+if (window.__norumoOpenReserve) window.__norumoOpenReserve(estimatePayload());
+});
+document.getElementById("end-reserve").addEventListener("click", function(){
 window.__metric("reserve");
 if (window.__norumoOpenReserve) window.__norumoOpenReserve(estimatePayload());
 });
@@ -6651,6 +6681,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v56-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v57-static / 2026-12-26</div>
 </body>
 </html>
