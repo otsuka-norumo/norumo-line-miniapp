@@ -353,6 +353,51 @@ font-size:11.5px; font-weight:600; color:var(--sub);
 .sum-bonus{ margin-top:3px; font-size:13.5px; color:var(--sub);}
 .sum-bonus b{ color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums;}
 .sum-bonus:empty{ display:none;}
+/* 保存・共有（Instagram風：月々のすぐ下・右側、アイコン＋文字） */
+.sum-actions{ display:flex; align-items:flex-start; justify-content:space-between; margin-top:8px; min-height:52px;}
+.saved-count-btn{
+align-self:center; background:var(--soft); border:0; border-radius:999px;
+padding:8px 14px; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer;
+}
+.sum-actions-right{ display:flex; gap:20px; margin-left:auto;}
+.icon-btn{
+background:none; border:0; padding:4px 2px; cursor:pointer; color:var(--ink);
+display:flex; flex-direction:column; align-items:center; gap:3px;
+font-size:12px; font-weight:600; line-height:1.2;
+}
+.icon-btn svg{ width:27px; height:27px;}
+.icon-btn.saved svg path{ fill:currentColor;}
+.save-toast{
+position:fixed; left:50%; bottom:calc(118px + env(safe-area-inset-bottom,0px));
+transform:translate(-50%,8px); z-index:70; background:var(--ink); color:#fff;
+border-radius:999px; padding:10px 18px; font-size:13.5px; font-weight:600;
+opacity:0; pointer-events:none; transition:opacity 200ms ease, transform 200ms ease;
+}
+.save-toast.show{ opacity:1; transform:translate(-50%,0);}
+/* 保存済み一覧・共有シート */
+.saved-item{
+display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+background:none; border:0; border-bottom:1px solid var(--line);
+padding:14px 0; cursor:pointer; color:var(--ink);
+}
+.saved-item img{ width:84px; height:auto; aspect-ratio:840/672; object-fit:contain; background:#fff; flex:none;}
+.saved-item-main{ flex:1; min-width:0;}
+.saved-item-name{ font-size:15px; font-weight:700; line-height:1.4;}
+.saved-item-sub{ margin-top:2px; font-size:12.5px; color:var(--sub); line-height:1.5;}
+.saved-item-monthly{ font-size:15px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;}
+.saved-item-badge{
+display:inline-block; margin-left:6px; vertical-align:2px; background:var(--ink); color:#fff;
+border-radius:999px; padding:1px 8px; font-size:11px; font-weight:700;
+}
+.saved-item-del{
+flex:none; background:none; border:0; color:var(--sub); font-size:12.5px;
+font-weight:600; padding:8px 2px; cursor:pointer;
+}
+.saved-empty{ margin:22px 0 6px; text-align:center; font-size:14px; color:var(--sub); line-height:1.8;}
+.share-link{
+margin-top:14px; background:var(--soft); border-radius:10px; padding:12px 14px;
+font-size:12px; line-height:1.6; color:var(--sub); word-break:break-all; text-align:left;
+}
 
 /* configurator sections（テスラ型の区切り）：
    項目（グレード・色・オプション・期間・走行距離・頭金・ボーナス）の
@@ -892,6 +937,19 @@ html{ scroll-behavior:auto;}
 <div class="sum-label" id="sum-label">月々コミコミ<span class="tax">概算・税込</span></div>
 <div class="sum-price" id="sum-price">月々 <span class="amount" id="amount">¥27,610</span></div>
 </div>
+<div class="sum-actions">
+<button class="saved-count-btn" id="saved-count" type="button" hidden>保存済み 0件</button>
+<div class="sum-actions-right">
+<button class="icon-btn" id="share-btn" type="button" aria-label="この見積もりを共有する">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 2 11 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2 15 22l-4-9-9-4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+共有
+</button>
+<button class="icon-btn" id="save-btn" type="button" aria-label="この見積もりを保存する" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+保存
+</button>
+</div>
+</div>
 <div class="sum-bonus" id="sum-bonus"></div>
 <div class="sum-bonus" id="sum-note"></div>
 </div>
@@ -1055,6 +1113,53 @@ LINEで相談
 </div>
 </div>
 
+<!-- 保存済み見積もり一覧 -->
+<div class="overlay" id="saved-overlay" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+<div class="sheet">
+<div class="grab" aria-hidden="true"></div>
+<h3 id="saved-title">保存済み</h3>
+<p class="s-sub">タップすると、その見積もりに戻れます。</p>
+<div id="saved-list"></div>
+<div class="actions">
+<button class="btn-ghost" id="saved-close" type="button">閉じる</button>
+</div>
+</div>
+</div>
+
+<!-- 共有シート -->
+<div class="overlay" id="share-overlay" role="dialog" aria-modal="true" aria-labelledby="share-title">
+<div class="sheet">
+<div class="grab" aria-hidden="true"></div>
+<h3 id="share-title">見積もりを共有</h3>
+<p class="s-sub">相手は同じ条件で開いて、そのまま見積もりできます。</p>
+<div class="confirm-card">
+<div class="confirm-top">
+<img id="share-img" alt="" width="840" height="672" />
+<div>
+<div class="confirm-car" id="share-car"></div>
+<div class="confirm-grade" id="share-grade"></div>
+</div>
+</div>
+<dl>
+<div class="d-row"><dt>色</dt><dd id="share-color"></dd></div>
+<div class="d-row"><dt>期間</dt><dd id="share-term"></dd></div>
+<div class="d-row"><dt>月々概算</dt><dd class="confirm-monthly" id="share-monthly"></dd></div>
+</dl>
+</div>
+<div class="share-link" id="share-link"></div>
+<div class="actions">
+<button class="btn-ghost" id="share-copy" type="button">リンクをコピー</button>
+<button class="btn-dark" id="share-line" type="button">LINEで送る</button>
+</div>
+<div class="actions" style="margin-top:10px">
+<button class="btn-ghost" id="share-close" type="button">閉じる</button>
+</div>
+<div class="copied" id="share-copied" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="save-toast" id="save-toast" aria-live="polite"></div>
+
 <!-- 送信状態表示 -->
 <div class="send-status" id="send-status" role="dialog" aria-modal="true" aria-labelledby="send-status-title">
 <div class="send-status-card">
@@ -1168,7 +1273,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v59-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v60-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -6010,6 +6115,395 @@ if (e.key !== "Escape") return;
 if (catalogOverlay.classList.contains("open")) closeCatalog();
 });
 
+
+/* ============ 保存・共有 ============
+   保存はこの端末のlocalStorageに見積もり条件を残し、閉じても戻れる。
+   共有は条件入りリンク（from=share）で、相手が同じ条件で開ける。
+   計測は既存経路の範囲で、保存・共有のタップを save / share イベントで送り
+   （GAS側ホワイトリスト追加で集計開始）、保存・共有経由の相談・予約は
+   入口 from=saved / from=share として既存の consult / reserve 集計に載る。 */
+var SAVED_KEY = "norumo_saved_estimates_v1";
+var savedList = loadSavedList();
+function loadSavedList(){
+try{
+var arr = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+if (!Array.isArray(arr)) return [];
+return arr.filter(function(x){ return x && x.carId; }).slice(0, 20);
+}catch(_e){ return []; }
+}
+function persistSavedList(){
+try{ localStorage.setItem(SAVED_KEY, JSON.stringify(savedList.slice(0, 20))); }catch(_e){}
+}
+function currentSnapshot(){
+var car = consultCar || state.car;
+var grade = consultCar? consultGrade(): currentGrade();
+var color = consultCar? consultColor(): currentColor();
+return {
+carId: car.id,
+consult: !!consultCar,
+gradeIdx: consultCar? (consultGradeIdxById[car.id] || 0): gradeIdxOf(car),
+colorIdx: consultCar? (consultColorIdxById[car.id] || 0): colorIdxByCar[car.id],
+termYears: state.term.years,
+mileageKm: state.mileage.km,
+down: state.down.amount,
+bonus: state.bonus.amount,
+opts: { navi:!!state.opts.navi, drarec:!!state.opts.drarec, etc:!!state.opts.etc },
+monthly: monthly(),
+maker: car.maker, name: car.name,
+gradeName: grade? grade.name: "",
+colorName: color? color.name: "",
+ts: Date.now()
+};
+}
+function snapshotKey(s){
+return [s.carId, s.consult? 1: 0, s.gradeIdx, s.colorIdx, s.termYears,
+s.mileageKm, s.down, s.bonus,
+(s.opts && s.opts.navi? 1: 0) + "" + (s.opts && s.opts.drarec? 1: 0) +
+(s.opts && s.opts.etc? 1: 0)].join("|");
+}
+function isCurrentSaved(){
+var k = snapshotKey(currentSnapshot());
+return savedList.some(function(x){ return snapshotKey(x) === k; });
+}
+var saveBtn = document.getElementById("save-btn");
+var savedCountBtn = document.getElementById("saved-count");
+function updateSaveUI(){
+if (!saveBtn) return;
+var saved = isCurrentSaved();
+saveBtn.classList.toggle("saved", saved);
+saveBtn.setAttribute("aria-pressed", saved? "true": "false");
+saveBtn.setAttribute("aria-label",
+saved? "保存済みの見積もり一覧を開く": "この見積もりを保存する");
+savedCountBtn.hidden = savedList.length === 0;
+savedCountBtn.textContent = "保存済み " + savedList.length + "件";
+}
+var toastTimer = null;
+function showSaveToast(msg){
+var el = document.getElementById("save-toast");
+el.textContent = msg;
+el.classList.add("show");
+if (toastTimer) clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2200);
+}
+function findCarBySnapshot(s){
+var found = null;
+CARS.forEach(function(c){ if (c.id === s.carId) found = { car:c, consult:false }; });
+if (!found) CONSULT_CARS.forEach(function(c){
+if (c.id === s.carId) found = { car:c, consult:true };
+});
+return found;
+}
+function applySnapshot(s, origin, initial){
+var found = findCarBySnapshot(s);
+if (!found) return false;
+var car = found.car;
+TERMS.forEach(function(t){ if (t.years === s.termYears) state.term = t; });
+MILEAGES.forEach(function(m){ if (m.km === s.mileageKm) state.mileage = m; });
+DOWNS.forEach(function(d){ if (d.amount === s.down) state.down = d; });
+BONUSES.forEach(function(b){ if (b.amount === s.bonus) state.bonus = b; });
+if (s.opts) state.opts = {
+navi:!!s.opts.navi, drarec:!!s.opts.drarec, etc:!!s.opts.etc };
+showAllCard = false;
+state.view = "exterior";
+var gradeIdx = Math.min(Math.max(s.gradeIdx || 0, 0),
+(car.grades? car.grades.length - 1: 0));
+var colorIdx = s.colorIdx || 0;
+if (car.grades && car.grades[gradeIdx] &&
+car.grades[gradeIdx].colors.indexOf(colorIdx) < 0)
+colorIdx = car.grades[gradeIdx].colors[0];
+if (found.consult){
+consultCar = car;
+consultGradeIdxById[car.id] = gradeIdx;
+consultColorIdxById[car.id] = colorIdx;
+carChipEls.forEach(function(o){ o.el.setAttribute("aria-checked", "false"); });
+} else {
+consultCar = null;
+state.car = car;
+gradeIdxByCar[car.id] = gradeIdx;
+colorIdxByCar[car.id] = colorIdx;
+carChipEls.forEach(function(o){
+o.el.setAttribute("aria-checked", o.car === car? "true": "false");
+});
+}
+if (origin) window.__ENTRY_FROM__ = origin;
+if (!initial){
+suppressDiff = true;
+render();
+suppressDiff = false;
+if (typeof updateStageNav === "function") updateStageNav();
+window.scrollTo({ top:0, behavior: reduceMotion? "auto": "smooth" });
+}
+return true;
+}
+/* 保存済み一覧シート */
+var savedOverlay = document.getElementById("saved-overlay");
+var savedLastFocus = null;
+function snapshotThumb(s){
+var found = findCarBySnapshot(s);
+if (!found) return "";
+return found.car.img || "";
+}
+function renderSavedList(){
+var wrap = document.getElementById("saved-list");
+wrap.innerHTML = "";
+if (!savedList.length){
+var p = document.createElement("p");
+p.className = "saved-empty";
+p.textContent = "保存した見積もりは、まだありません。";
+wrap.appendChild(p);
+return;
+}
+var curKey = snapshotKey(currentSnapshot());
+savedList.forEach(function(s, i){
+var row = document.createElement("div");
+row.style.display = "flex";
+row.style.alignItems = "center";
+var b = document.createElement("button");
+b.type = "button";
+b.className = "saved-item";
+b.style.flex = "1";
+var img = document.createElement("img");
+img.alt = "";
+img.width = 840; img.height = 672;
+var thumb = snapshotThumb(s);
+if (thumb) img.src = thumb; else img.hidden = true;
+b.appendChild(img);
+var main = document.createElement("span");
+main.className = "saved-item-main";
+var nm = document.createElement("span");
+nm.className = "saved-item-name";
+nm.textContent = (s.maker? s.maker + " ": "") + (s.name || "") +
+(s.gradeName? " " + s.gradeName: "");
+if (snapshotKey(s) === curKey){
+var badge = document.createElement("span");
+badge.className = "saved-item-badge";
+badge.textContent = "表示中";
+nm.appendChild(badge);
+}
+main.appendChild(nm);
+var sub = document.createElement("span");
+sub.className = "saved-item-sub";
+sub.textContent = [s.colorName, s.termYears + "年",
+"月" + fmt(s.mileageKm || 1000) + "km"].filter(Boolean).join(" ／ ");
+main.appendChild(document.createElement("br"));
+main.appendChild(sub);
+b.appendChild(main);
+var mo = document.createElement("span");
+mo.className = "saved-item-monthly";
+mo.textContent = s.monthly == null? "相談時に確認": "¥" + fmt(s.monthly);
+b.appendChild(mo);
+b.addEventListener("click", function(){
+closeSavedSheet();
+applySnapshot(s, "saved");
+});
+row.appendChild(b);
+var del = document.createElement("button");
+del.type = "button";
+del.className = "saved-item-del";
+del.textContent = "削除";
+del.setAttribute("aria-label", (s.name || "見積もり") + "の保存を削除");
+del.addEventListener("click", function(){
+savedList.splice(i, 1);
+persistSavedList();
+renderSavedList();
+updateSaveUI();
+});
+row.appendChild(del);
+wrap.appendChild(row);
+});
+}
+function openSavedSheet(){
+savedLastFocus = document.activeElement;
+renderSavedList();
+savedOverlay.classList.add("open");
+document.body.style.overflow = "hidden";
+document.getElementById("saved-close").focus();
+}
+function closeSavedSheet(){
+savedOverlay.classList.remove("open");
+document.body.style.overflow = "";
+if (savedLastFocus) savedLastFocus.focus();
+}
+document.getElementById("saved-close").addEventListener("click", closeSavedSheet);
+savedOverlay.addEventListener("click", function(e){
+if (e.target === savedOverlay) closeSavedSheet();
+});
+savedCountBtn.addEventListener("click", openSavedSheet);
+saveBtn.addEventListener("click", function(){
+if (isCurrentSaved()){ openSavedSheet(); return; }
+savedList.unshift(currentSnapshot());
+savedList = savedList.slice(0, 20);
+persistSavedList();
+updateSaveUI();
+window.__metric("save");
+showSaveToast("保存しました");
+});
+/* 共有：条件入りリンク。相手は同じ条件で開いて変えられる */
+function shareLink(s){
+var opts = [];
+if (s.opts && s.opts.navi) opts.push("navi");
+if (s.opts && s.opts.drarec) opts.push("drarec");
+if (s.opts && s.opts.etc) opts.push("etc");
+var q = ["view=estimate", "from=share", "env=published",
+"car=" + encodeURIComponent(s.carId),
+"g=" + (s.gradeIdx || 0), "c=" + (s.colorIdx || 0),
+"term=" + s.termYears, "km=" + s.mileageKm,
+"down=" + s.down, "bonus=" + s.bonus,
+"opts=" + (opts.join(",") || "none")].join("&");
+return "https://miniapp.line.me/2013312108-V7twRseo?" + q;
+}
+function shareText(s){
+var lines = ["ノルモの見積もり",
+(s.maker? s.maker + " ": "") + s.name + (s.gradeName? " " + s.gradeName: "")];
+if (s.colorName) lines.push("色：" + s.colorName);
+lines.push("期間：" + s.termYears + "年 ／ 月" + fmt(s.mileageKm || 1000) + "km");
+lines.push(s.monthly == null? "月々：相談時に確認":
+"月々 ¥" + fmt(s.monthly) + "（概算・税込）");
+lines.push("同じ条件で見積もりできます");
+lines.push(shareLink(s));
+return lines.join("\n");
+}
+var shareOverlay = document.getElementById("share-overlay");
+var shareLastFocus = null;
+var shareSnapshot = null;
+function openShareSheet(){
+shareLastFocus = document.activeElement;
+shareSnapshot = currentSnapshot();
+var s = shareSnapshot;
+var img = document.getElementById("share-img");
+if (consultCar){
+img.hidden = !consultCar.img;
+if (consultCar.img){ img.src = consultCar.img; img.alt = consultImgAlt(consultCar); }
+} else {
+img.hidden = false;
+(function(el, src){ window.__resolveAsset(src, function(uri){ el.src = uri; }); })(
+img, stageImageSrc(state.car, currentGrade(), currentColor()));
+img.alt = s.maker + " " + s.name + " " + s.gradeName + " " + s.colorName;
+}
+document.getElementById("share-car").textContent = s.maker + " " + s.name;
+document.getElementById("share-grade").textContent =
+s.gradeName || "グレード・色は相談時に確認";
+document.getElementById("share-color").textContent = s.colorName || "相談時に確認";
+document.getElementById("share-term").textContent =
+s.termYears + "年（" + (s.termYears * 12) + "回）";
+document.getElementById("share-monthly").innerHTML = s.monthly == null?
+"相談時に確認": "¥" + fmt(s.monthly) + "<small> /月（概算・税込）</small>";
+document.getElementById("share-link").textContent = shareLink(s);
+document.getElementById("share-copied").textContent = "";
+shareOverlay.classList.add("open");
+document.body.style.overflow = "hidden";
+document.getElementById("share-line").focus();
+}
+function closeShareSheet(){
+shareOverlay.classList.remove("open");
+document.body.style.overflow = "";
+if (shareLastFocus) shareLastFocus.focus();
+}
+document.getElementById("share-btn").addEventListener("click", function(){
+window.__metric("share");
+openShareSheet();
+});
+document.getElementById("share-close").addEventListener("click", closeShareSheet);
+shareOverlay.addEventListener("click", function(e){
+if (e.target === shareOverlay) closeShareSheet();
+});
+document.getElementById("share-line").addEventListener("click", function(){
+var text = shareText(shareSnapshot || currentSnapshot());
+var note = document.getElementById("share-copied");
+function fallback(){
+/* shareTargetPickerが使えない環境ではLINEの共有画面を開く */
+try{
+window.open("https://line.me/R/share?text=" + encodeURIComponent(text), "_blank");
+note.textContent = "LINEの共有画面を開きました。";
+}catch(_e){
+note.textContent = "送れませんでした。リンクをコピーしてお使いください。";
+}
+}
+if (window.liff && liff.shareTargetPicker){
+liff.shareTargetPicker([{ type:"text", text:text }]).then(function(res){
+if (res && res.status === "success"){
+note.textContent = "送信しました。";
+closeShareSheet();
+showSaveToast("送信しました");
+}
+/* キャンセル時はシートを開いたままにする */
+}).catch(fallback);
+} else {
+fallback();
+}
+});
+document.getElementById("share-copy").addEventListener("click", function(){
+var link = shareLink(shareSnapshot || currentSnapshot());
+var note = document.getElementById("share-copied");
+function done(){ note.textContent = "コピーしました。"; }
+function manual(){
+var ta = document.createElement("textarea");
+ta.value = link;
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try{ document.execCommand("copy"); done(); }
+catch(_e){ note.textContent = "コピーできませんでした。リンクを長押ししてください。"; }
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(link).then(done).catch(manual);
+} else manual();
+});
+document.addEventListener("keydown", function(e){
+if (e.key !== "Escape") return;
+if (savedOverlay.classList.contains("open")) closeSavedSheet();
+if (shareOverlay.classList.contains("open")) closeShareSheet();
+});
+/* 条件が変わるたび、しおりの塗り／保存済み件数を合わせる */
+var renderWithoutSaveUI = render;
+render = function(){
+renderWithoutSaveUI();
+updateSaveUI();
+};
+/* 共有リンクで開かれたら、同じ条件を復元してから初回描画する */
+(function restoreFromShareLink(){
+var found = {};
+function ingest(query){
+if (!query) return;
+query.replace(/^\?/, "").split("&").forEach(function(pair){
+if (!pair) return;
+var kv = pair.split("=");
+var k = kv[0], v = kv.slice(1).join("=");
+try{ v = decodeURIComponent(v.replace(/\+/g, " ")); }catch(_e){}
+if (k && found[k] == null) found[k] = v;
+});
+}
+try{
+ingest(window.location.search || "");
+var st = found["liff.state"] || "";
+if (st){
+var q = st.indexOf("?");
+ingest(q >= 0? st.slice(q + 1): "");
+}
+if (window.location.hash && window.location.hash.indexOf("=") >= 0)
+ingest(window.location.hash.replace(/^#\??/, ""));
+}catch(_e){}
+if (!found.car) return;
+function num(v, d){ var n = parseInt(v, 10); return isNaN(n)? d: n; }
+var optList = String(found.opts || "").split(",");
+applySnapshot({
+carId: found.car,
+gradeIdx: num(found.g, 0),
+colorIdx: num(found.c, 0),
+termYears: num(found.term, 7),
+mileageKm: num(found.km, 1000),
+down: num(found.down, 0),
+bonus: num(found.bonus, 0),
+opts: {
+navi: optList.indexOf("navi") >= 0,
+drarec: optList.indexOf("drarec") >= 0,
+etc: optList.indexOf("etc") >= 0
+}
+}, null, true);
+})();
+
 renderCatalog();
 render();
 })();
@@ -6690,6 +7184,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v59-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v60-static / 2026-12-26</div>
 </body>
 </html>
