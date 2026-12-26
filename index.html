@@ -905,7 +905,7 @@ html{ scroll-behavior:auto;}
 <div class="title-block">
 <div class="maker" id="maker">スズキ</div>
 <h1 id="car-title">スペーシア</h1>
-<div class="delivery" id="delivery">納期目安：注文から1〜2か月</div>
+<div class="delivery" id="delivery">納期目安：注文から1〜3か月</div>
 <button class="detail-toggle" id="detail-toggle" type="button" aria-expanded="false" aria-controls="detail-panel">
 価格詳細を見る
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1021,7 +1021,7 @@ html{ scroll-behavior:auto;}
 <div class="d-row consult-only-row"><dt>ボーナス加算</dt><dd id="f-bonus-amount"></dd></div>
 <div class="d-row consult-only-row"><dt>オプション</dt><dd id="f-opts-consult"></dd></div>
 <div class="d-row f-monthly"><dt id="f-monthly-label">月々概算</dt><dd id="f-monthly">¥27,610<small> /月（税込）</small></dd></div>
-<div class="d-row"><dt id="f-delivery-label">納期目安</dt><dd id="f-delivery">注文から1〜2か月</dd></div>
+<div class="d-row"><dt id="f-delivery-label">納期目安</dt><dd id="f-delivery">注文から1〜3か月</dd></div>
 </dl>
 <div class="final-detail-head">
 <button class="detail-toggle final-detail-toggle" id="final-detail-toggle" type="button" aria-expanded="false" aria-controls="final-detail-panel">
@@ -1273,7 +1273,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v61-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v62-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -4598,6 +4598,45 @@ diffTimer = null;
 function priceText(v){
 return v == null? "相談時に確認": "¥" + fmt(v) + " /月";
 }
+/* 納期目安（車種ごと）。不明は null＝「ご相談ください」 */
+var DELIVERY_BY_NAME = {
+"タント":"1〜2か月","タントカスタム":"1〜2か月","タントファンクロス":"1〜2か月",
+"タフト":"1〜2か月","ムーヴキャンバス":"1〜2か月","ムーヴ":"1〜2か月",
+"アトレー":"1〜2か月","ハイゼットカーゴ":"1〜2か月",
+"スペーシア":"1〜3か月","スペーシアカスタム":"1〜3か月","スペーシアギア":"1〜3か月",
+"ハスラー":"1〜3か月","ラパン":"1〜3か月","ラパンLC":"1〜3か月",
+"ワゴンRスマイル":"1〜3か月","ライズ":"1〜3か月","ルーミー":"1〜3か月",
+"ステップワゴン":"1〜3か月","N-BOXカスタム":"1〜3か月","N-BOXJOY":"1〜3か月",
+"N-BOX":"3か月","フリード":"3か月",
+"ソリオ":"3〜5か月","エブリイ":"3〜5か月","エブリイワゴン":"3〜5か月","ジムニー":"3〜5か月",
+"シエンタ":"4〜5か月","ヤリスクロス":"5か月","ヴォクシー":"5か月"
+};
+function deliveryFor(car, grade){
+if (!car) return null;
+var name = String(car.name || "").replace(/\s+/g, "");
+var g = grade? String(grade.name || ""): "";
+if (car.id === "nbox"){
+if (g === "N-BOX CUSTOM" || g === "N-BOX CUSTOM ターボ" || g.indexOf("コーディネート") >= 0) return DELIVERY_BY_NAME["N-BOXカスタム"];
+if (g.indexOf("N-BOX JOY") === 0 || g.indexOf("JOY") === 0) return DELIVERY_BY_NAME["N-BOXJOY"];
+return DELIVERY_BY_NAME["N-BOX"];
+}
+if (car.id === "spacia" && g.indexOf("カスタム ") === 0) return DELIVERY_BY_NAME["スペーシアカスタム"];
+if (car.id === "tanto" && g.indexOf("カスタム") === 0) return DELIVERY_BY_NAME["タントカスタム"];
+if (car.id === "tanto" && g.indexOf("ファンクロス") === 0) return DELIVERY_BY_NAME["タントファンクロス"];
+return DELIVERY_BY_NAME[name] || null;
+}
+function deliveryHeading(car, grade){
+var v = deliveryFor(car, grade);
+return v? "納期目安：注文から" + v: "納期はご相談ください";
+}
+function deliveryValue(car, grade){
+var v = deliveryFor(car, grade);
+return v? "注文から" + v: "ご相談ください";
+}
+function deliveryMessage(car, grade){
+var v = deliveryFor(car, grade);
+return v? "納期目安：注文から" + v + "\n": "納期：ご相談ください\n";
+}
 /* ============ 金額を出さない車種（相談で確認） ============
    グレード・色データがある車は、既存6車種と同じグレード欄・カラー欄で選べる。
    金額の場所には「月々は相談で確認」、納期は「納期は相談で確認」と出し、
@@ -4758,7 +4797,7 @@ viewChipsEl.classList.remove("all-card");
 document.getElementById("maker").textContent =
 consultCar.maker + " ／ " + consultCar.type;
 document.getElementById("car-title").textContent = consultCar.name;
-document.getElementById("delivery").textContent = "納期は相談で確認";
+document.getElementById("delivery").textContent = deliveryHeading(consultCar, grade);
 document.getElementById("option-note").textContent =
 "マット・バイザーは月々に含まれています。";
 if (grade){
@@ -4887,8 +4926,8 @@ amount? "月々概算": "月々";
 document.getElementById("f-monthly").innerHTML = amount?
 (m == null? "相談時に確認": "¥" + fmt(m) + "<small> /月（税込）</small>"):
 "月々は聞いてみて";
-document.getElementById("f-delivery-label").textContent = "納期";
-document.getElementById("f-delivery").textContent = "納期は相談で確認";
+document.getElementById("f-delivery-label").textContent = "納期目安";
+document.getElementById("f-delivery").textContent = deliveryValue(consultCar, grade);
 document.getElementById("consult-note-text").textContent =
 "※ " + consultCar.name + "の写真は" +
 (!consultCar.img? "汎用シルエットです。":
@@ -4897,9 +4936,11 @@ consultCar.imgKind === "generated"?
 "代表画像です。選んだグレード・色とは異なる場合があります。") +
 (consultCar.id === "move-canbus"?
 "インテリアセレクションは特別仕様車のみです。": "") +
+(deliveryFor(consultCar, grade)?
+(amount? "": grade? "月々は相談時に確認します。": "月々・グレード・色は相談時に確認します。"):
 (amount? "納期は相談時に確認します。":
 grade? "月々・納期は相談時に確認します。":
-"月々・納期・グレード・色は相談時に確認します。") +
+"月々・納期・グレード・色は相談時に確認します。")) +
 "選んだ条件は「LINEで相談」「来店予約する」へ引き継がれます。";
 if (amount){
 document.getElementById("cta-amount").innerHTML = m == null?
@@ -4937,7 +4978,7 @@ document.getElementById("sum-price").innerHTML =
 document.getElementById("f-grade-label").textContent = "グレード";
 document.getElementById("f-monthly-label").textContent = "月々概算";
 document.getElementById("f-delivery-label").textContent = "納期目安";
-document.getElementById("f-delivery").textContent = "注文から1〜2か月";
+document.getElementById("f-delivery").textContent = deliveryValue(state.car, currentGrade());
 if (renderedCar !== state.car) buildGrades();
 buildColors();
 var q = currentQuote();
@@ -4968,7 +5009,7 @@ document.getElementById("delivery").textContent =
 } else {
 document.getElementById("maker").textContent = state.car.maker + " ／ " + state.car.type;
 document.getElementById("car-title").textContent = state.car.name;
-document.getElementById("delivery").textContent = "納期目安：注文から1〜2か月";
+document.getElementById("delivery").textContent = deliveryHeading(state.car, grade);
 }
 /* 選択状態と各選択肢の金額 */
 gradeOptEls.forEach(function(o, i){
@@ -5106,7 +5147,7 @@ yenMan(state.bonus.amount) + "（年2回" +
 "月々コミコミ：この組み合わせは相談時に確認をお願いします\n":
 "月々コミコミ：¥" + fmt(cm) + "（概算・税込、任意保険別）\n") +
 cnotes +
-"納期：相談で確認\n" +
+deliveryMessage(consultCar, cGrade) +
 "この内容で相談したいです。";
 }
 return "【相談】\n" +
@@ -5122,7 +5163,7 @@ return "【相談】\n" +
 "ボーナス加算：" + (state.bonus.amount > 0?
 yenMan(state.bonus.amount) + "（年2回）": "なし") + "\n" +
 "月々：相談で確認\n" +
-"納期：相談で確認\n" +
+deliveryMessage(consultCar, cGrade) +
 "この内容で相談したいです。";
 }
 var q = currentQuote();
@@ -5143,7 +5184,7 @@ yenMan(state.bonus.amount) + "（年2回" +
 "月々コミコミ：この組み合わせは相談時に確認をお願いします\n":
 "月々コミコミ：¥" + fmt(m) + "（概算・税込、任意保険別）\n") +
 notes +
-"納期目安：注文から1〜2か月\n" +
+deliveryMessage(state.car, currentGrade()) +
 "この内容で相談したいです。";
 }
 
@@ -5442,8 +5483,8 @@ rGrade? colorLabel(rColor): "相談時に確認します";
 document.getElementById("r-cond").textContent =
 state.term.years + "年（" + state.term.count + "回）／ " + mileageLabel(state.mileage) +
 (isAmountConsult()? " ／ " + driveOf(consultCar): "");
-document.getElementById("r-delivery-label").textContent = "納期";
-document.getElementById("r-delivery").textContent = "相談で確認";
+document.getElementById("r-delivery-label").textContent = "納期目安";
+document.getElementById("r-delivery").textContent = deliveryValue(consultCar, rGrade);
 } else {
 /* 引き継ぎカードの写真は、表示中のビューに関わらず外観（選択色）を使う */
 (function(el, src){ window.__resolveAsset(src, function(uri){ el.src = uri; }); })(rImg, stageImageSrc(state.car, currentGrade(), currentColor()));
@@ -5460,7 +5501,7 @@ document.getElementById("r-cond").textContent =
 state.term.years + "年（" + state.term.count + "回）／ " + mileageLabel(state.mileage) +
 " ／ " + driveOf(state.car);
 document.getElementById("r-delivery-label").textContent = "納期目安";
-document.getElementById("r-delivery").textContent = "注文から1〜2か月";
+document.getElementById("r-delivery").textContent = deliveryValue(state.car, currentGrade());
 }
 document.getElementById("r-opts").textContent =
 optNames.length? optNames.join("・"): "なし";
@@ -7190,6 +7231,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v61-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v62-static / 2026-12-26</div>
 </body>
 </html>
