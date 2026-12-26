@@ -846,13 +846,40 @@ font-size:15px; font-weight:600;}
 .rv-reviews{ padding:10px;}
 .rv-review{ padding:22px 18px 18px;}
 }
-/* 入口: 月々サマリー直下に静かに1つだけ（価格詳細リンクと同じ下線テキスト形） */
-.reasons-entry{ text-align:center; margin-top:20px;}
-.reasons-entry button{ font-size:14px; font-weight:600; color:var(--ink);
-border-bottom:1px solid var(--ink); padding:6px 1px; min-height:40px;
-display:inline-flex; align-items:center; gap:5px;}
-.reasons-entry button svg{ width:14px; height:14px; flex:none;}
-.reasons-entry button:active{ opacity:.6;}
+/* 丸入口（v64）: 納期・口コミ・よくある質問。白面＋薄いグレーの輪＋黒アイコン */
+.hl-row{ display:flex; justify-content:center; gap:28px; margin-top:22px;}
+.hl-item{ background:none; border:0; padding:0; cursor:pointer; color:var(--ink);
+display:flex; flex-direction:column; align-items:center; gap:7px; font:inherit;}
+.hl-ring{ width:58px; height:58px; border-radius:50%; background:#fff;
+border:1px solid #d8d8dc; display:flex; align-items:center; justify-content:center;}
+.hl-ring svg{ width:25px; height:25px;}
+.hl-label{ font-size:12.5px; font-weight:600; line-height:1.2;}
+.hl-item:active{ opacity:.6;}
+.hl-item.seen{ color:var(--faint);}
+body.faq-open .page, body.faq-open .cta-bar, body.faq-open .return-btn{ display:none;}
+.faq-view{ display:none; max-width:560px; margin:0 auto; min-height:100dvh;
+padding:0 24px calc(56px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+body.faq-open .faq-view{ display:block;}
+.faq-view h2{ margin:28px 0 8px; font-size:30px; font-weight:700; letter-spacing:-.01em;}
+.faq-item{ border-bottom:1px solid var(--line);}
+.faq-q{ width:100%; background:none; border:0; padding:20px 2px; cursor:pointer;
+display:flex; justify-content:space-between; align-items:center; gap:16px;
+text-align:left; font:inherit; font-size:16px; font-weight:700; color:var(--ink); line-height:1.5;}
+.faq-q svg{ width:16px; height:16px; flex:none; color:var(--sub); transition:transform 200ms ease;}
+.faq-item.open .faq-q svg{ transform:rotate(180deg);}
+.faq-a{ display:none; padding:0 2px 22px; font-size:14.5px; line-height:1.9; color:var(--sub);}
+.faq-item.open .faq-a{ display:block;}
+.faq-a p{ margin:0 0 12px;} .faq-a p:last-child{ margin-bottom:0;}
+.faq-a a{ color:var(--ink); font-weight:600;}
+.faq-back{ display:block; margin:36px auto 0; background:none; border:0; cursor:pointer;
+font:inherit; font-size:15px; font-weight:600; color:var(--ink);
+border-bottom:1px solid var(--ink); padding:6px 1px;}
+.delivery-main{ margin:8px 0 4px; text-align:center; font-size:19px; font-weight:700; line-height:1.6;}
+.delivery-notes{ margin:18px 0 4px; padding:0; list-style:none;}
+.delivery-notes li{ position:relative; padding:14px 2px 14px 18px; border-top:1px solid var(--line);
+font-size:14.5px; line-height:1.8; color:var(--sub);}
+.delivery-notes li::before{ content:""; position:absolute; left:2px; top:23px;
+width:7px; height:7px; border-radius:50%; background:var(--brand,#b70082);}
 
 /* preview sheet */
 .overlay{
@@ -1035,9 +1062,17 @@ html{ scroll-behavior:auto;}
 <div class="sum-bonus" id="sum-note"></div>
 </div>
 
-<!-- カーリースを選んだ理由への入口（1つだけ静かに） -->
-<div class="reasons-entry">
-<button id="reasons-open" type="button" aria-haspopup="true">カーリースを選んだ理由<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+<!-- 丸入口（v64）: 納期・口コミ・よくある質問 -->
+<div class="hl-row">
+<button class="hl-item" id="delivery-open" type="button" aria-haspopup="true">
+<span class="hl-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+<span class="hl-label">納期</span></button>
+<button class="hl-item" id="reasons-open" type="button" aria-haspopup="true">
+<span class="hl-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z"/></svg></span>
+<span class="hl-label">口コミ</span></button>
+<button class="hl-item" id="faq-open" type="button" aria-haspopup="true">
+<span class="hl-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 12v1.2"/><circle cx="12" cy="16.6" r=".4" fill="currentColor"/></svg></span>
+<span class="hl-label">よくある質問</span></button>
 </div>
 
 <!-- グレード -->
@@ -1315,6 +1350,30 @@ LINEで相談
 </div>
 
 
+<!-- よくある質問（v64）: norumo.shopのFAQ文言そのまま、審査リンクのみ外す -->
+<div class="faq-view" id="faq-view" aria-labelledby="faq-title">
+<button class="rv-back" id="faq-back-top" type="button">‹ 見積もりに戻る</button>
+<h2 id="faq-title">よくある質問</h2>
+<div id="faq-list"></div>
+<button class="faq-back" id="faq-back" type="button">見積もりに戻る</button>
+</div>
+
+<!-- 納期シート（v64） -->
+<div class="overlay" id="delivery-overlay" role="dialog" aria-modal="true" aria-labelledby="delivery-title">
+<div class="sheet">
+<div class="grab" aria-hidden="true"></div>
+<h3 id="delivery-title">納期</h3>
+<p class="delivery-main" id="delivery-main"></p>
+<ul class="delivery-notes">
+<li>グレード・色によって、変わることがあります。</li>
+<li>最新の目安は、相談のときに確認できます。</li>
+</ul>
+<div class="actions">
+<button class="btn-dark" id="delivery-close" type="button">見積もりに戻る</button>
+</div>
+</div>
+</div>
+
 <!-- カーリースを選んだ理由（v63）: 納車写真6枚（加工済み）とGoogle口コミを交互に。
      写真のお客様と口コミ投稿者は別人。固定バーは出さない -->
 <div class="reasons-view" id="reasons-view" aria-labelledby="rv-title">
@@ -1487,7 +1546,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v63-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v64-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5651,6 +5710,76 @@ document.getElementById("reasons-consult").addEventListener("click", function(){
 lineGenericConsult = false;
 openSheet();
 });
+/* よくある質問（v64）・納期シート・丸入口の既読グレー */
+var FAQ_ITEMS = [
+["カーリースとは？","<p>カーリースは、月々定額でご希望の新車に乗れるサービスです。ご契約期間中の車検や税金、メンテナンスも含まれた月額費用ですので、急な出費を抑えて、安心してお車にお乗りいただけます。</p>"],
+["車を購入する場合と、ノルモのカーリースはどちらが得ですか？","<p>車両代と車検・メンテナンス・税金などの維持費を含めたコミコミの総額費用を比較するとノルモのカーリースがお得です。</p><p><a href=\"https://norumo.shop/#comparison\" target=\"_blank\" rel=\"noopener\">コミコミ総額費用を徹底比較</a></p>"],
+["期間中に、乗り換えはできますか？","<p>リース車を査定させていただき、その時点の残価を精算することで、乗り換え可能です。</p><p>例えば、７年プランの途中、５年目でのお乗り換えなどができます。</p><p>査定価格によっては、差額精算が必要になります。</p>"],
+["走行距離の制限はありますか？","<p>走行距離は、月間／1,000km、1,500km、2,000km、2,500km～などお選びいただけます。</p><p>ホームページに掲載の価格は月間1,000km（年間12,000km）で計算しています。</p>"],
+["契約の走行距離を超えた場合や、キズ・凹みは、どうなりますか？","<p>契約満了時に、お車の査定をいたします。超過走行やキズによりお車の価値が下がった分を精算いただく場合がございます。</p>"],
+["事故の時は、どうなりますか？","<p>事故が発生した場合は、当社指定のメンテナンス工場にて修理を行います。</p><p>修理費用はリース料には含まれておらず、お客様のご負担となります。ただし、リース専用自動車保険にご加入いただければ、修理時・全損時ともに保険で対応することで、お客様の自己負担は0円となります。</p><p>また、事故があっても月額リース料金が途中で上がることもありませんので、ご安心ください。</p><p>リース満了時は、「乗り換え」「返却」「再リース」「買い取り」からお選びいただけますが、「返却」「乗り換え」の場合、車両の修理状態が、満了時の査定に影響することがあります。査定により、追加費用が発生することがありますので、事故が発生した際は、必ず当社指定工場で修理を行ってください。</p><p>「買い取り」「再リース」の場合の金額は、契約時に設定した残価に基づいて決まりますので、事故によって、買い取り価格が変動することはありません。</p>"],
+["自動車任意保険はどうしたらいいですか？","<p>月額料金に任意保険は含まれておりませんが、ノルモでは多くのお客様がセットで選ばれる「カーリース専用自動車保険」をオプションでご用意しております。</p><p>１年更新の自動車保険とは異なり、3年間の複数年契約となります。最大のメリットは、万が一事故を起こして保険を使用しても、次の更新まで3年間保険料が上がらず「定額」のままである点です。</p><p>また、窓口をノルモにお任せいただくことで、事故や故障時の緊急連絡先も一本化されます。「リース会社」「保険会社」「修理工場」が連携して対応するため、万が一のトラブル時もスムーズな対応が可能になります。お客様の用途に合わせて最適なプランをご提案いたします。</p>"],
+["契約から納車まで、どれ位かかりますか？","<p>ご契約から納車までは、通常１ヶ月〜３ヶ月ほどです。</p><p>※人気車種や新型モデルなどは２ヶ月〜８ヶ月ほどかかる場合もあります。</p><p>例）スズキ・ハスラー２ヶ月程度待ち</p>"],
+["残価設定クレジット（残クレ）とカーリースの 違いは？","<p>残クレの欠点を改良したのが、ノルモのカーリース。</p><p>コミコミの内容と全損時のリスクが違います。</p><p>『残クレで、車検の時に結構お金がかかったんです。』</p><p>残クレは、基本的にはクルマだけ。車検パックなどを追加しても、自賠責保険、重量税、印紙代などが別途必要です。ノルモのカーリースはぜんぶコミコミ。さらに毎年の自動車までコミコミです。</p><p>『台風や事故で車が全損、残クレの支払いが残ってしまった』</p><p>カーリースは自動車保険に、リースカー車両特約を追加することで、全損時の残リース料も全額補償できます。</p><p>残クレとカーリースは、似ているようで中身は全然違う！単純に月額料金だけでなく、買った後の、車検や税金、事故の時などまで、比較してみると良いと思います。</p>"],
+["カーローンとカーリースの違いは？","<p>Aカーローンは車両購入代金を借入れて、使用期間中の車検やメンテナンス、税金・自賠責・等は、別途お支払いが必要です。カーリースは、全部コミコミです。月額リース料の他に、車検代や税金の支払いはありません。</p>"],
+["カーリースを利用できる対象者は？","<p>個人・個人事業主・法人、いずれの方もご利用いただけます。</p>"],
+["車種は選べますか？","<p>国内メーカーの新車から自由にお選びいただけます。</p><p>※一部お取り扱いできない車種もございます。</p>"],
+["オプションやボディカラーも選べますか？","<p>オプションやボディカラーは自由にご選択いただけます。</p>"],
+["リース期間の設定方法は？","<p>軽自動車は、３年・５年・７年のリース期間が選べます。</p><p>普通車は、５年・７年が選べます。</p><p>当店では、途中で乗り換えも可能なため、7年リースで月々のお支払い金額を低くおさえて乗っていただくことをおススメしています。</p>"],
+["中古車もリースの対象となりますか？","<p>中古車価格が、高騰しているため、現在中古車の取扱いを中止しております。</p>"],
+["残存価格（残価）とは？","<p>リース満了時の車両売却予想価格のことです。残存価格を設定することにより、月額リース料が軽減します。尚、残存価格は予想市場価格に基づきカーリース会社が決定します。</p>"],
+["審査はありますか？","<p>norumoカーリースはオリエントコーポレーションと提携・協力して事業展開をしており、ご契約前にオリエントコーポレーションの審査があります。店舗にご来店いただくか、こちらからも仮審査ができます。審査結果によっては、ご希望に添えない場合があります。</p><p>webで簡単norumoリース仮審査サービスはこちら</p>"],
+["ナンバープレートはどうなりますか？","<p>ナンバープレートは購入した場合と同様です。レンタカーのように『わ』ナンバーになることはありません。</p>"],
+["故障や不調の時は、どうすれば良いですか？","<p>ご契約期間中は、２４時間対応のロードサービスが利用できます。パンクやバッテリ上がりなど、急なトラブルの際もご心配はありません。また、メーカー保証＆オリジナル部品保証も付帯しております。</p>"],
+["途中で解約はできますか？","<p>やむ終えない事情で解約が必要となった場合は、店舗までご相談ください。解約されたい場合は、中途解約金が発生いたします。</p><p>中途解約金＝（残期間分リース料）+（事務手数料）+（残存価格）-（未経過費用）-（車両査定価格）</p>"]
+];
+(function(){
+var list = document.getElementById("faq-list");
+FAQ_ITEMS.forEach(function(item){
+var wrap = document.createElement("div"); wrap.className = "faq-item";
+var btn = document.createElement("button"); btn.type = "button"; btn.className = "faq-q";
+btn.setAttribute("aria-expanded","false");
+var span = document.createElement("span"); span.textContent = item[0]; btn.appendChild(span);
+btn.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+var ans = document.createElement("div"); ans.className = "faq-a"; ans.innerHTML = item[1];
+btn.addEventListener("click", function(){
+var open = wrap.classList.toggle("open");
+btn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+wrap.appendChild(btn); wrap.appendChild(ans); list.appendChild(wrap);
+});
+var faqScrollY = 0;
+function openFaq(){
+faqScrollY = window.scrollY;
+document.getElementById("faq-open").classList.add("seen");
+document.body.classList.add("faq-open");
+window.__scrollTopInstant();
+}
+function closeFaq(){
+document.body.classList.remove("faq-open");
+window.scrollTo({ top: faqScrollY, left: 0, behavior: "instant" });
+document.getElementById("faq-open").focus();
+}
+document.getElementById("faq-open").addEventListener("click", openFaq);
+document.getElementById("faq-back").addEventListener("click", closeFaq);
+document.getElementById("faq-back-top").addEventListener("click", closeFaq);
+document.getElementById("reasons-open").addEventListener("click", function(){
+this.classList.add("seen");
+});
+var dOverlay = document.getElementById("delivery-overlay");
+document.getElementById("delivery-open").addEventListener("click", function(){
+this.classList.add("seen");
+var t = document.getElementById("delivery").textContent || "";
+var main = document.getElementById("delivery-main");
+if (t.indexOf("注文から") >= 0) main.textContent = t.replace("納期目安：","") + "が目安です。";
+else main.textContent = "納期は、ご相談ください。";
+dOverlay.classList.add("open");
+});
+function closeDelivery(){ dOverlay.classList.remove("open"); }
+document.getElementById("delivery-close").addEventListener("click", closeDelivery);
+dOverlay.addEventListener("click", function(e){ if (e.target === dOverlay) closeDelivery(); });
+})();
+
 /* ページ内ボタンが見えている間は固定バーを退避させる（被らないように） */
 (function(){
 var endCta = document.getElementById("end-cta");
@@ -7467,6 +7596,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v63-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v64-static / 2026-12-26</div>
 </body>
 </html>
