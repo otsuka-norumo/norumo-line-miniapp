@@ -1546,7 +1546,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v64-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v65-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -1609,13 +1609,13 @@ window.__parseEntryParams = function(){
     if (state){
       var q = state.indexOf("?");
       var pathPart = (q >= 0 ? state.slice(0, q) : state).replace(/^\//, "").split("/")[0].toLowerCase();
-      if ((pathPart === "reserve" || pathPart === "estimate") && found.view == null) found.view = pathPart;
+      if ((pathPart === "reserve" || pathPart === "estimate" || pathPart === "reasons" || pathPart === "faq") && found.view == null) found.view = pathPart;
       ingest(q >= 0 ? state.slice(q + 1) : "");
     }
     // 2次リダイレクト後の /exec/reserve 形式
     var seg = (window.location.pathname || "").split("/").filter(Boolean).pop() || "";
     seg = seg.toLowerCase();
-    if ((seg === "reserve" || seg === "estimate") && found.view == null) found.view = seg;
+    if ((seg === "reserve" || seg === "estimate" || seg === "reasons" || seg === "faq") && found.view == null) found.view = seg;
     if (window.location.hash && window.location.hash.indexOf("=") >= 0){
       ingest(window.location.hash.replace(/^#\??/, ""));
     }
@@ -1623,7 +1623,7 @@ window.__parseEntryParams = function(){
   var view = String(found.view || found.page || "").trim().toLowerCase();
   var env = String(found.env || "").trim().toLowerCase();
   return {
-    view: (view === "reserve" || view === "estimate") ? view : null,
+    view: (view === "reserve" || view === "estimate" || view === "reasons" || view === "faq") ? view : null,
     from: found.from ? window.__sanitizeEntryFrom(found.from) : null,
     env: (env === "published" || env === "dev" || env === "review") ? env : null
   };
@@ -1638,14 +1638,14 @@ window.__applyEntryParams = function(){
      落ちる場合があるため、予約指定を短時間だけ保持して再読込後に復元する。
      見積もり明示（?view=estimate）で消去し、復元は1回だけ・90秒以内。 */
   try{
-    if (p.view === "reserve" || window.__INITIAL_PAGE__ === "reserve"){
-      if (p.view !== "estimate") sessionStorage.setItem("norumo_entry_view", JSON.stringify({view:"reserve", ts:Date.now()}));
+    if (p.view === "reserve" || p.view === "reasons" || p.view === "faq" || window.__INITIAL_PAGE__ === "reserve" || window.__INITIAL_PAGE__ === "reasons" || window.__INITIAL_PAGE__ === "faq"){
+      if (p.view !== "estimate") sessionStorage.setItem("norumo_entry_view", JSON.stringify({view:(p.view || window.__INITIAL_PAGE__), ts:Date.now()}));
     }
     if (p.view === "estimate") sessionStorage.removeItem("norumo_entry_view");
-    if (!p.view && window.__INITIAL_PAGE__ !== "reserve"){
+    if (!p.view && window.__INITIAL_PAGE__ === "estimate"){
       var saved = JSON.parse(sessionStorage.getItem("norumo_entry_view") || "null");
-      if (saved && saved.view === "reserve" && Date.now() - saved.ts < 90000){
-        p.view = "reserve";
+      if (saved && (saved.view === "reserve" || saved.view === "reasons" || saved.view === "faq") && Date.now() - saved.ts < 90000){
+        p.view = saved.view;
         sessionStorage.removeItem("norumo_entry_view");
       }
     }
@@ -7588,7 +7588,11 @@ loadAvailability(false);
 /* ?view=reserve 直接指定: 見積もり引き継ぎなし・目的は車選び相談・
    日付は未選択・時間11:00で予約画面を開く */
 if (window.__applyEntryParams) window.__applyEntryParams();
-if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && window.__CURRENT_VIEW__ !== "reserve") {
+if (window.__INITIAL_PAGE__ === "reasons" && !window.__entryUserInteracted) {
+  var rb = document.getElementById("reasons-open"); if (rb) rb.click();
+} else if (window.__INITIAL_PAGE__ === "faq" && !window.__entryUserInteracted) {
+  var fb = document.getElementById("faq-open"); if (fb) fb.click();
+} else if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && window.__CURRENT_VIEW__ !== "reserve") {
   window.__initialReserveOpened = true;
   window.__norumoOpenReserve(null);
 } else if (window.__CURRENT_VIEW__ === "reserve") {
@@ -7596,6 +7600,6 @@ if (window.__INITIAL_PAGE__ === "reserve" && window.__norumoOpenReserve && windo
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v64-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v65-static / 2026-12-26</div>
 </body>
 </html>
