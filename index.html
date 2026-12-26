@@ -1546,7 +1546,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v65-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v66-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -5388,10 +5388,16 @@ var overlay = document.getElementById("overlay");
 /* 一覧の一番下「気になる車が見つからない時は、LINEで相談」から来た時は、
    今の見積もりではなく、車が見つからなかった相談として送る */
 var lineGenericConsult = false;
+var reasonsGenericConsult = false;
+var estimateVisited = window.__INITIAL_PAGE__ !== "reasons";
 var copied = document.getElementById("copied");
 var lastFocus = null;
 
 function messageText(){
+if (reasonsGenericConsult){
+return "【相談】\n" +
+"口コミを見て、相談したいです。";
+}
 if (lineGenericConsult){
 return "【相談】\n" +
 "気になる車が見つかりませんでした。\n" +
@@ -5474,10 +5480,10 @@ var termEl = document.getElementById("confirm-term");
 var monthlyEl = document.getElementById("confirm-monthly");
 var noteEl = document.getElementById("confirm-note");
 noteEl.textContent = "";
-if (lineGenericConsult){
+if (reasonsGenericConsult || lineGenericConsult){
 img.hidden = true;
-carEl.textContent = "他の車も含めて相談";
-gradeEl.textContent = "気になる車が見つからなかった場合も、相談できます。";
+carEl.textContent = reasonsGenericConsult ? "口コミを見て相談" : "他の車も含めて相談";
+gradeEl.textContent = reasonsGenericConsult ? "車が決まっていなくても、相談できます。" : "気になる車が見つからなかった場合も、相談できます。";
 colorEl.textContent = "相談時に確認";
 termEl.textContent = "相談時に確認";
 monthlyEl.textContent = "相談時に確認";
@@ -5577,7 +5583,7 @@ if (window.google && google.script && google.script.run){
 google.script.run.withFailureHandler(function(){}).recordConsult({
 key:key, phase:phase, from:(window.__diagFrom ? window.__diagFrom(diagSuffix || phase) : (window.__ENTRY_FROM__ || "direct")),
 name:(window.__lineAuth && window.__lineAuth.displayName) || "",
-estimate: lineGenericConsult ? null : estimatePayload()
+estimate: (lineGenericConsult || reasonsGenericConsult) ? null : estimatePayload()
 });
 }
 }catch(_e){}
@@ -5682,10 +5688,12 @@ Promise.race([
 }
 document.getElementById("cta-line").addEventListener("click", function(){
 lineGenericConsult = false;
+reasonsGenericConsult = false;
 openSheet();
 });
 document.getElementById("end-line").addEventListener("click", function(){
 lineGenericConsult = false;
+reasonsGenericConsult = false;
 openSheet();
 });
 /* カーリースを選んだ理由（v63）: 入口は月々サマリー直下に1つ。
@@ -5699,6 +5707,7 @@ window.__scrollTopInstant();
 document.getElementById("reasons-back").focus();
 }
 function closeReasons(){
+estimateVisited = true;
 document.body.classList.remove("reasons-open");
 window.scrollTo({ top: reasonsScrollY, left: 0, behavior: "instant" });
 document.getElementById("reasons-open").focus();
@@ -5708,6 +5717,7 @@ document.getElementById("reasons-back").addEventListener("click", closeReasons);
 document.getElementById("reasons-monthly").addEventListener("click", closeReasons);
 document.getElementById("reasons-consult").addEventListener("click", function(){
 lineGenericConsult = false;
+reasonsGenericConsult = !estimateVisited;
 openSheet();
 });
 /* よくある質問（v64）・納期シート・丸入口の既読グレー */
@@ -7600,6 +7610,6 @@ if (window.__INITIAL_PAGE__ === "reasons" && !window.__entryUserInteracted) {
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v65-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v66-static / 2026-12-26</div>
 </body>
 </html>
