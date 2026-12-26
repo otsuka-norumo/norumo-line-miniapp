@@ -440,6 +440,13 @@ box-shadow:inset 0 0 0 1px var(--ink);
 flex:none; font-size:14px; color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap;
 }
 .opt[aria-checked="true"] .o-price{ color:var(--ink); font-weight:600;}
+.opt[hidden]{ display:none;}
+/* グレード松竹梅（v71）: 最初は3枚だけ、残りは小さなボタンで開く */
+.grade-more{
+justify-self:center; background:none; border:none; cursor:pointer;
+font-size:13.5px; color:var(--sub); padding:8px 16px; min-height:40px;
+}
+.grade-more:hover{ color:var(--ink);}
 
 /* option toggles */
 .opt .o-right{ display:flex; align-items:center; gap:12px; flex:none;}
@@ -1784,7 +1791,7 @@ window.__diag = { perm:"-", scope:"-", sendErr:"-", profile:"-" };
 window.__updateDiag = function(){
   var el = document.getElementById("diag-line"); if (!el) return;
   var a = window.__lineAuth || {};
-  el.textContent = "v70-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
+  el.textContent = "v71-static / view:" + (window.__INITIAL_PAGE__ || "-") + "/" + (window.__CURRENT_VIEW__ || "-") + " / from:" + (window.__ENTRY_FROM__ || "-") + " / inClient:" + !!a.inClient + " / ctx:" + (a.contextType || "-") +
     " / env:" + (a.liffEnv || "-") + " / init:" + (a.initDone ? (a.liffEnv ? "ok" : "ng") : "...") +
     ((a.initErrors && a.initErrors.length) ? " [" + a.initErrors.join(",") + "]" : "") +
     " / scope:" + window.__diag.scope + " / perm:" + window.__diag.perm + " / profile:" + window.__diag.profile +
@@ -4859,10 +4866,87 @@ viewChipEls.push({ el:b, view:view });
 });
 
 var gradesEl = document.getElementById("grades");
-function buildGrades(){
+/* グレード松竹梅（v71）: 最初に見せる3つ（梅・竹・松の順）。
+   割り当ては grade-matsutakeume-proposal.md（店長承認済み）。
+   ここに無い車種（スペーシア ギア等）と3つ以下の車種は全部見せる */
+var GRADE_FEATURED = {
+spacia:["HYBRID G","HYBRID X","カスタム HYBRID XS"],
+nbox:["N-BOX","ファッションスタイル","N-BOX CUSTOM"],
+tanto:["L","X","カスタム X"],
+hustler:["HYBRID G","HYBRID X","タフワイルド"],
+taft:["X","G","G“ラギッド ベンチャー”"],
+jimny:["XG","XL","XC"],
+"move-canbus":["ストライプス X","ストライプス G","セオリー G"],
+move:["L","X","G"],
+"wagonr-smile":["G","HYBRID S","HYBRID X"],
+"delica-mini":["G","G Premium","T Premium"],
+lapin:["HYBRID G","HYBRID X","LC HYBRID X"],
+solio:["HYBRID MG","HYBRID MX","HYBRID MZ"],
+roomy:["X","G","カスタムG"],
+freed:["AIR 6人乗り","AIR EX 6人乗り","e:HEV AIR EX 6人乗り"],
+sienta:["ガソリンX 7人乗り","ガソリンG 7人乗り","ハイブリッドZ 7人乗り"],
+stepwgn:["AIR","AIR EX","SPADA"],
+voxy:["S-G 8人乗り","S-G 7人乗り","S-Z 7人乗り"],
+raize:["X","G","Z"],
+"yaris-cross":["X","G","Z"],
+yaris:["ガソリンX（1.0L）","ガソリンG（1.5L）","ハイブリッドZ"],
+probox:["ガソリン G","ハイブリッド GX","ハイブリッド F"],
+every:["バン PA","バン JOIN","ワゴン PZターボ 標準ルーフ"],
+atrai:["X","RS","デッキバン"],
+"hijet-cargo":["スペシャル","デラックス","クルーズ"]
+};
+var gradesExpanded = false;
+var gradeMoreBtn = null;
+function gradeOrder(car){
+var featured = [], rest = [];
+var names = GRADE_FEATURED[car.id];
+if (!names || car.grades.length <= 3){
+car.grades.forEach(function(g, i){ featured.push(i); });
+return { featured:featured, rest:rest };
+}
+names.forEach(function(name){
+car.grades.forEach(function(g, i){ if (g.name === name) featured.push(i); });
+});
+car.grades.forEach(function(g, i){
+if (featured.indexOf(i) < 0) rest.push(i);
+});
+return { featured:featured, rest:rest };
+}
+function applyGradeVisibility(){
+gradeOptEls.forEach(function(o){
+if (o.folded) o.el.hidden = !gradesExpanded;
+});
+if (gradeMoreBtn){
+gradeMoreBtn.textContent = gradesExpanded? "閉じる": "他のグレードを見る ›";
+gradeMoreBtn.setAttribute("aria-expanded", gradesExpanded? "true": "false");
+}
+}
+/* 松竹梅3枚→「他のグレードを見る」→残りの順に並べる。
+   選択中が畳んだ側にある時は、最初から開いた状態にする */
+function buildGradeCards(car, selectedIdx, makeCard){
 gradesEl.innerHTML = "";
 gradeOptEls = [];
-state.car.grades.forEach(function(grade, i){
+gradeMoreBtn = null;
+var order = gradeOrder(car);
+gradesExpanded = order.rest.indexOf(selectedIdx) >= 0;
+order.featured.forEach(function(i){ makeCard(i, false); });
+if (order.rest.length){
+var b = document.createElement("button");
+b.type = "button";
+b.className = "grade-more";
+b.addEventListener("click", function(){
+gradesExpanded = !gradesExpanded;
+applyGradeVisibility();
+});
+gradesEl.appendChild(b);
+gradeMoreBtn = b;
+order.rest.forEach(function(i){ makeCard(i, true); });
+}
+applyGradeVisibility();
+}
+function buildGrades(){
+buildGradeCards(state.car, gradeIdxOf(state.car), function(i, folded){
+var grade = state.car.grades[i];
 var b = makeOpt(gradesEl, grade.name, grade.sub,
 function(){
 /* スペーシア ギアは金額データが無いため、選んだら条件選択（相談で確認）の画面へ移る。
@@ -4890,6 +4974,9 @@ preloadImage(photoFor(state.car, grade, state.car.colors[idx], state.view).src);
 }
 b.addEventListener("pointerenter", intentPreload);
 b.addEventListener("focus", intentPreload);
+var opt = gradeOptEls[gradeOptEls.length - 1];
+opt.gradeIdx = i;
+opt.folded = folded;
 });
 renderedCar = state.car;
 }
@@ -5240,11 +5327,13 @@ renderedConsultId = consultCar.id;
 renderedConsultColorKey = null;
 renderedCar = null;
 renderedColorKey = null;
-gradesEl.innerHTML = "";
-gradeOptEls = [];
-consultCar.grades.forEach(function(grade, i){
-makeOpt(gradesEl, grade.name, "",
+buildGradeCards(consultCar, consultGradeIdxById[consultCar.id] || 0,
+function(i, folded){
+makeOpt(gradesEl, consultCar.grades[i].name, "",
 function(){ consultGradeIdxById[consultCar.id] = i; render();}, gradeOptEls);
+var opt = gradeOptEls[gradeOptEls.length - 1];
+opt.gradeIdx = i;
+opt.folded = folded;
 });
 }
 function buildConsultColors(){
@@ -5314,11 +5403,11 @@ document.getElementById("option-note").textContent =
 if (grade){
 buildConsultGrades();
 buildConsultColors();
-gradeOptEls.forEach(function(o, i){
+gradeOptEls.forEach(function(o){
 o.el.setAttribute("aria-checked",
-i === (consultGradeIdxById[consultCar.id] || 0)? "true": "false");
+o.gradeIdx === (consultGradeIdxById[consultCar.id] || 0)? "true": "false");
 o.price.textContent = amount?
-priceText(consultMonthlyWith({ grade:consultCar.grades[i]})): "相談で確認";
+priceText(consultMonthlyWith({ grade:consultCar.grades[o.gradeIdx]})): "相談で確認";
 });
 colorOptEls.forEach(function(o){
 o.el.setAttribute("aria-checked",
@@ -5523,9 +5612,9 @@ document.getElementById("car-title").textContent = state.car.name;
 document.getElementById("delivery").textContent = deliveryHeading(state.car, grade);
 }
 /* 選択状態と各選択肢の金額 */
-gradeOptEls.forEach(function(o, i){
-o.el.setAttribute("aria-checked", i === gradeIdxOf(state.car)? "true": "false");
-o.price.textContent = priceText(monthlyWith({ grade:state.car.grades[i]}));
+gradeOptEls.forEach(function(o){
+o.el.setAttribute("aria-checked", o.gradeIdx === gradeIdxOf(state.car)? "true": "false");
+o.price.textContent = priceText(monthlyWith({ grade:state.car.grades[o.gradeIdx]}));
 });
 colorOptEls.forEach(function(o){
 o.el.setAttribute("aria-checked",
@@ -5998,6 +6087,7 @@ if (id === "tanto"){
 car.grades.forEach(function(g, i){
 if (g.name.indexOf("カスタム") >= 0){ gradeIdxByCar[car.id] = i; }
 });
+renderedCar = null;
 render();
 }
 window.__scrollTopInstant();
@@ -6528,6 +6618,7 @@ function selectConsult(item, opts){
 opts = opts || {};
 window.__metric("car_select");
 consultCar = item;
+renderedConsultId = null;
 showAllCard = false;
 state.view = "exterior";
 if (item.grades){
@@ -7047,6 +7138,8 @@ o.el.setAttribute("aria-checked", o.car === car? "true": "false");
 }
 if (origin) window.__ENTRY_FROM__ = origin;
 if (!initial){
+renderedCar = null;
+renderedConsultId = null;
 suppressDiff = true;
 render();
 suppressDiff = false;
@@ -8010,6 +8103,6 @@ if (window.__INITIAL_PAGE__ === "reasons" && !window.__entryUserInteracted) {
 }
 </script>
 
-<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v70-static / 2026-12-26</div>
+<div style="text-align:center;font-size:11px;color:#b9bbbf;padding:18px 0 90px" id="diag-line">v71-static / 2026-12-26</div>
 </body>
 </html>
